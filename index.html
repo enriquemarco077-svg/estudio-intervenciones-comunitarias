@@ -127,6 +127,18 @@ canvas.game{display:block;width:100%;height:auto;background:var(--surface2);bord
 .dpad button{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;font-size:1.15rem;font-weight:800;padding:0}
 .dpad button:active{background:var(--teal-soft)}
 .dpad .up{grid-column:2}.dpad .left{grid-column:1}.dpad .down{grid-column:2}.dpad .right{grid-column:3}
+.tt-controls{display:flex;gap:22px;align-items:flex-start;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.tt-controls .dpad{margin-top:8px}
+.joy{position:relative;width:126px;height:126px;border-radius:50%;background:var(--surface2);border:2px solid var(--line);touch-action:none;flex:none;box-shadow:inset 0 2px 10px rgba(28,42,38,.14);cursor:grab}
+.joy-knob{position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;background:var(--teal);transform:translate(-50%,-50%);box-shadow:var(--shadow);pointer-events:none}
+.fx-banner{margin-top:10px;padding:11px 12px;border-radius:10px;font-weight:800;font-size:1.05rem;text-align:center;background:var(--surface);border:2px solid currentColor}
+.fs-zone{border-radius:12px}
+.fs-zone:fullscreen{background:var(--bg);padding:14px;overflow:auto}
+#bkStage:fullscreen canvas.game{width:min(97vw,118vh);margin:0 auto}
+#ttStage:fullscreen canvas.game{width:min(97vw,100vh);margin:0 auto}
+.fs-zone.fakefs{position:fixed;inset:0;z-index:80;background:var(--bg);padding:12px;overflow:auto}
+#bkStage.fakefs canvas.game{width:min(97vw,118vh);margin:0 auto}
+#ttStage.fakefs canvas.game{width:min(97vw,100vh);margin:0 auto}
 .sw{width:44px;height:44px;min-height:44px;border-radius:50%;border:3px solid var(--line);padding:0;cursor:pointer}
 .sw.sel{border-color:var(--ink)}
 .shp{width:48px;height:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.2rem;padding:0;cursor:pointer}
@@ -253,6 +265,7 @@ canvas.game{display:block;width:100%;height:auto;background:var(--surface2);bord
   <div class="sec-head"><span class="num">7</span><h2>Rompebloques de estudio</h2></div>
   <p class="sec-sub">El clásico juego de la pelotita y la paleta, con el temario dentro. Mueve la paleta con el dedo, el ratón o las flechas ← →. Al romper un bloque especial cae un poder: para quedártelo tienes que contestar bien una pregunta. Si fallas, no te lo dan y puede caerte un castigo (nerf). Si la pelota se te va, pierdes una vida. Cada nivel tiene más bloques y la pelota va más rápida.</p>
   <div class="card">
+    <div class="fs-zone" id="bkStage">
     <div class="game-hud"><span>Nivel: <b id="bkLevel">1</b></span><span>Vidas: <b id="bkLives">3</b></span><span>Bloques rotos: <b id="bkBroken">0</b></span><span>Aciertos: <b id="bkRight">0</b></span><span>Fallos: <b id="bkWrongN">0</b></span></div>
     <div class="game-wrap"><canvas class="game" id="bkCanvas" width="720" height="480"></canvas></div>
     <div id="bkQuiz" class="hidden">
@@ -270,14 +283,16 @@ canvas.game{display:block;width:100%;height:auto;background:var(--surface2);bord
     <div class="btn-row">
       <button class="btn" id="bkStart">▶ Jugar</button>
       <button class="btn secondary" id="bkPause" disabled>Pausar</button>
+      <button class="btn ghost" id="bkFs">⛶ Pantalla completa</button>
     </div>
-    <p style="font-size:.88rem;color:var(--muted);margin:12px 0 0"><strong>Poderes:</strong> ↔ paleta ancha · ●● multibola · 🐌 pelota lenta · ❤ vida extra. <strong>Nerfs si fallas:</strong> paleta chica, pelota rápida o pierdes una vida. Al terminar ves qué preguntas fallaste para repasarlas.</p>
+    </div>
+    <p style="font-size:.88rem;color:var(--muted);margin:12px 0 0"><strong>Poderes:</strong> ↔ paleta ancha · ●● multibola · 🐌 pelota lenta · ❤ vida extra · 🛡 piso salvavidas (la pelota rebota en el suelo) · 🧲 imán (la pelota se pega a la paleta; toca el tablero o pulsa espacio para soltarla) · 👻 pelota fantasma que atraviesa bloques · 🔵 pelota grande. <strong>Nerfs si fallas:</strong> paleta chica, pelota rápida, pierdes una vida, pelota chica, paleta temblorosa, oscuridad por unos segundos o una fila extra de bloques. Cuando contestes, la pantalla te dice en grande qué poder ganaste o qué nerf te cayó antes de seguir jugando. Al terminar ves qué preguntas fallaste para repasarlas.</p>
   </div>
 </section>
 
 <section id="territorio">
   <div class="sec-head"><span class="num">8</span><h2>Territorio de colores</h2></div>
-  <p class="sec-sub">Pinta y roba territorio estilo paper.io: sales de tu zona dejando una estela, y al regresar todo lo que encierres se vuelve tuyo. La regla de oro es la estela: si un bot cruza tu estela antes de que cierres el territorio, <strong>mueres y pierdes una vida</strong> — y tú puedes hacer exactamente lo mismo: cruza la estela de un bot y <strong>el bot muere y pierde todo su territorio</strong>. Los 3 bots también pintan, te roban zonas y te pueden matar así, no solo quitarte pintura. Cada cierto tiempo aparece un ítem en el mapa: al recogerlo te sale una pregunta del temario — si aciertas te llevas el poder (💣 bomba de pintura, ⚡ velocidad, 🛡 escudo o ↔ estela ancha); si fallas, pierdes un pedazo de tu territorio o te cae un nerf. Antes de jugar, personaliza tu monito: nombre, color y forma. Gana quien tenga más territorio cuando se acabe el tiempo.</p>
+  <p class="sec-sub">Pinta y roba territorio estilo paper.io: sales de tu zona dejando una estela, y al regresar todo lo que encierres se vuelve tuyo. La regla de oro es la estela: si un bot cruza tu estela antes de que cierres el territorio, <strong>mueres y pierdes una vida</strong> — y tú puedes hacer exactamente lo mismo: cruza la estela de un bot y <strong>el bot muere y pierde todo su territorio</strong>. Los 3 bots también pintan, te roban zonas y te pueden matar así, no solo quitarte pintura. Cada cierto tiempo aparece un ítem en el mapa: al recogerlo te sale una pregunta del temario — si aciertas te llevas el poder (💣 bomba de pintura, ⚡ velocidad, 🛡 escudo, ↔ estela ancha, ❤ vida extra, ❄️ bots congelados, 🌱 expansión o 🌀 teletransporte); si fallas, pierdes un pedazo de tu territorio o te cae un nerf. Antes de jugar, personaliza tu monito: nombre, color y forma. Gana quien tenga más territorio cuando se acabe el tiempo.</p>
   <div class="card">
     <div style="border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px;background:var(--surface2)">
       <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
@@ -292,14 +307,21 @@ canvas.game{display:block;width:100%;height:auto;background:var(--surface2);bord
         </div>
       </div>
     </div>
+    <div class="fs-zone" id="ttStage">
     <div class="game-hud"><span>Tu territorio: <b id="ttPct">0%</b></span><span>Tiempo: <b id="ttTime">90</b></span><span>Vidas: <b id="ttLives">3</b></span><span>Aciertos: <b id="ttRight">0</b></span><span>Fallos: <b id="ttWrongN">0</b></span></div>
     <div class="game-hud" id="ttBoard" style="margin-top:-4px"></div>
     <div class="game-wrap"><canvas class="game" id="ttCanvas" width="720" height="540"></canvas></div>
-    <div class="dpad" aria-label="Controles de dirección">
-      <button class="up" id="ttUp" aria-label="Arriba">↑</button>
-      <button class="left" id="ttLeft" aria-label="Izquierda">←</button>
-      <button class="down" id="ttDown" aria-label="Abajo">↓</button>
-      <button class="right" id="ttRight" aria-label="Derecha">→</button>
+    <div class="tt-controls">
+      <div>
+        <div class="joy" id="ttJoy" role="application" aria-label="Joystick: arrastra para mover a tu monito"><div class="joy-knob" id="ttJoyKnob"></div></div>
+        <div style="text-align:center;font-size:.8rem;color:var(--muted);margin-top:6px;font-weight:700">Joystick — arrastra para moverte</div>
+      </div>
+      <div class="dpad" aria-label="Controles de dirección">
+        <button class="up" id="ttUp" aria-label="Arriba">↑</button>
+        <button class="left" id="ttLeft" aria-label="Izquierda">←</button>
+        <button class="down" id="ttDown" aria-label="Abajo">↓</button>
+        <button class="right" id="ttRight" aria-label="Derecha">→</button>
+      </div>
     </div>
     <div id="ttQuiz" class="hidden">
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px"><span class="chip" id="ttQuizTema"></span><span style="font-weight:700" id="ttQuizKind"></span></div>
@@ -316,8 +338,10 @@ canvas.game{display:block;width:100%;height:auto;background:var(--surface2);bord
     <div class="btn-row">
       <button class="btn" id="ttStart">▶ Jugar</button>
       <button class="btn secondary" id="ttPause" disabled>Pausar</button>
+      <button class="btn ghost" id="ttFs">⛶ Pantalla completa</button>
     </div>
-    <p style="font-size:.88rem;color:var(--muted);margin:12px 0 0">Controles: flechas del teclado, WASD, deslizar el dedo sobre el tablero o los botones de dirección. <strong>Poderes:</strong> 💣 bomba que pinta un círculo grande de tu color · ⚡ velocidad · 🛡 escudo que te protege la estela · ↔ estela ancha que pinta el doble. <strong>Si fallas:</strong> pierdes 3% de tu territorio, o te cae un nerf: lento 🐌 o controles invertidos 🔀 por unos segundos. Y recuerda la regla de la estela: si un bot te la cruza mueres tú; si tú cruzas la de un bot, muere él y pierde todo su territorio.</p>
+    </div>
+    <p style="font-size:.88rem;color:var(--muted);margin:12px 0 0">Controles: el <strong>joystick</strong> (arrastra con el dedo o el ratón), flechas del teclado, WASD, deslizar el dedo sobre el tablero o los botones de dirección. <strong>Poderes:</strong> 💣 bomba que pinta un círculo grande de tu color · ⚡ velocidad · 🛡 escudo que te protege la estela · ↔ estela ancha que pinta el doble · ❤ vida extra · ❄️ bots congelados · 🌱 expansión que pinta todo el borde de tu territorio · 🌀 teletransporte a una zona libre con territorio nuevo. <strong>Si fallas:</strong> pierdes 3% de tu territorio, o te cae un nerf: lento 🐌, controles invertidos 🔀, congelado 🧊 por unos segundos, bots veloces 😈 u estela borrada ✂️. Ojo: los controles invertidos son un nerf que dura 6 segundos y la pantalla te lo avisa en grande — no es un error del juego. Cuando contestes, antes de seguir jugando la pantalla te dice qué poder ganaste o qué nerf te cayó. Y recuerda la regla de la estela: si un bot te la cruza mueres tú; si tú cruzas la de un bot, muere él y pierde todo su territorio.</p>
   </div>
 </section>
 
@@ -723,13 +747,13 @@ function gameReviewHTML(wrongList){
     return '<p style="border-top:1px solid var(--line);padding-top:8px"><strong>'+w.q+'</strong><br><span style="color:var(--muted)">Respuesta correcta: '+w.o[w.c]+'. '+w.e+'</span></p>';
   }).join('');
 }
-function gameAsk(prefix, q, kindText, onDone){
+function gameAsk(prefix, q, kindText, onAnswer, onDone){
   el(prefix+'QuizTema').textContent=q.t;
   el(prefix+'QuizKind').textContent=kindText;
   el(prefix+'QuizQ').textContent=q.q;
   var fb=el(prefix+'QuizFb'); fb.className='feedback'; fb.innerHTML='';
   var go=el(prefix+'QuizGo'); go.disabled=true;
-  var answered=false, result=false;
+  var answered=false, result=false, finished=false;
   var opts=q.o.map(function(txt,i){return {txt:txt, ok:i===q.c};});
   shuffle(opts);
   var box=el(prefix+'QuizOpts'); box.innerHTML='';
@@ -741,14 +765,21 @@ function gameAsk(prefix, q, kindText, onDone){
       all.forEach(function(x){x.disabled=true;});
       if(op.ok){ b.classList.add('correct'); }
       else{ b.classList.add('wrong'); all.forEach(function(x){ if(x.textContent===q.o[q.c]) x.classList.add('correct'); }); }
+      var fx = onAnswer ? onAnswer(op.ok) : '';
       fb.className='feedback show '+(op.ok?'ok':'bad');
-      fb.innerHTML='<strong>'+(op.ok?'✓ Correcto. ':'✗ No exactamente. ')+'</strong>'+q.e;
+      fb.innerHTML='<strong>'+(op.ok?'✓ Correcto. ':'✗ No exactamente. ')+'</strong>'+q.e+(fx? '<div class="fx-banner">'+fx+'</div>' : '');
       go.disabled=false;
+      go.focus();
     });
     box.appendChild(b);
   });
   el(prefix+'Quiz').classList.remove('hidden');
-  go.onclick=function(){ el(prefix+'Quiz').classList.add('hidden'); onDone(result); };
+  go.onclick=function(){
+    if(finished)return; finished=true;
+    go.blur();
+    el(prefix+'Quiz').classList.add('hidden');
+    onDone(result);
+  };
 }
 
 /* ===== Juego 7: Rompebloques ===== */
@@ -757,7 +788,11 @@ var bkCv=el('bkCanvas'), bkCtx=bkCv.getContext('2d');
 var bkState='idle', bkLevel=1, bkLives=3, bkBroken=0, bkRight=0, bkWrong=0, bkWrongList=[], bkUsedQ=[];
 var bkPaddle={x:BK_W/2, w:110, base:110, timer:0};
 var bkBalls=[], bkBricks=[], bkDrops=[], bkSlowT=0, bkFastT=0, bkKeys={left:false,right:false}, bkLast=0;
-var BK_POWERS=[['wide','↔ Paleta ancha'],['multi','●● Multibola'],['slow','🐌 Pelota lenta'],['life','❤ Vida extra']];
+var bkShieldT=0, bkMagnetT=0, bkGhostT=0, bkBigT=0, bkSmallT=0, bkShakeT=0, bkDarkT=0;
+var bkParts=[], bkMsg='', bkMsgT=0;
+var BK_POWERS=[['wide','↔ Paleta ancha'],['multi','●● Multibola'],['slow','🐌 Pelota lenta'],['life','❤ Vida extra'],['shield','🛡 Piso salvavidas'],['magnet','🧲 Imán'],['ghost','👻 Pelota fantasma'],['big','🔵 Pelota grande']];
+function bkBallR(){ return bkBigT>0?13:(bkSmallT>0?5:8); }
+function bkSetMsg(m){ bkMsg=m; bkMsgT=2.6; }
 function bkRR(x,y,w,h,r){ bkCtx.beginPath(); bkCtx.moveTo(x+r,y); bkCtx.arcTo(x+w,y,x+w,y+h,r); bkCtx.arcTo(x+w,y+h,x,y+h,r); bkCtx.arcTo(x,y+h,x,y,r); bkCtx.arcTo(x,y,x+w,y,r); bkCtx.closePath(); }
 function bkSpeed(){ var f=1; if(bkSlowT>0)f*=0.65; if(bkFastT>0)f*=1.35; return (290+(bkLevel-1)*35)*f; }
 function bkHud(){ el('bkLevel').textContent=bkLevel; el('bkLives').textContent=bkLives; el('bkBroken').textContent=bkBroken; el('bkRight').textContent=bkRight; el('bkWrongN').textContent=bkWrong; }
@@ -769,6 +804,7 @@ function bkBuildLevel(){
   for(var r=0;r<rows;r++) for(var c=0;c<cols;c++)
     bkBricks.push({x:mx+c*(bw+gap), y:top+r*(bh+gap), w:bw, h:bh, alive:true, special:Math.random()<0.22, color:colors[r%colors.length]});
   bkPaddle.x=BK_W/2; bkPaddle.w=bkPaddle.base; bkPaddle.timer=0; bkSlowT=0; bkFastT=0;
+  bkShieldT=0; bkMagnetT=0; bkGhostT=0; bkBigT=0; bkSmallT=0; bkShakeT=0; bkDarkT=0; bkParts=[]; bkMsg=''; bkMsgT=0;
   bkBalls.push({x:BK_W/2, y:BK_H-60, dx:0.6, dy:-0.8, stuck:true});
 }
 function bkDraw(){
@@ -778,17 +814,51 @@ function bkDraw(){
     bkCtx.fillStyle=b.special?'#c97b1e':b.color; bkRR(b.x,b.y,b.w,b.h,5); bkCtx.fill();
     if(b.special){ bkCtx.fillStyle='#fff'; bkCtx.font='bold 15px "Public Sans",sans-serif'; bkCtx.textAlign='center'; bkCtx.fillText('★', b.x+b.w/2, b.y+17); }
   });
+  if(bkDarkT>0){ bkCtx.fillStyle='rgba(10,12,18,.52)'; bkCtx.fillRect(0,0,BK_W,BK_H-44); }
   bkDrops.forEach(function(d){
     bkCtx.beginPath(); bkCtx.arc(d.x,d.y,13,0,Math.PI*2); bkCtx.fillStyle='#f7e8d3'; bkCtx.fill(); bkCtx.strokeStyle='#c97b1e'; bkCtx.lineWidth=2; bkCtx.stroke();
     bkCtx.font='14px sans-serif'; bkCtx.textAlign='center'; bkCtx.fillText(d.emoji, d.x, d.y+5);
   });
   var py=BK_H-26;
+  if(bkShieldT>0){ bkCtx.fillStyle='#1f6f8b'; bkRR(4,BK_H-9,BK_W-8,6,3); bkCtx.fill(); }
   bkCtx.fillStyle= bkPaddle.timer>0 && bkPaddle.w<bkPaddle.base ? '#b3402e' : '#0d7377';
   bkRR(bkPaddle.x-bkPaddle.w/2, py, bkPaddle.w, 12, 6); bkCtx.fill();
+  var brad=bkBallR();
   bkBalls.forEach(function(b){
-    bkCtx.beginPath(); bkCtx.arc(b.x,b.y,8,0,Math.PI*2); bkCtx.fillStyle='#e2574c'; bkCtx.fill(); bkCtx.strokeStyle='#7c241c'; bkCtx.lineWidth=1.5; bkCtx.stroke();
+    bkCtx.save(); if(bkGhostT>0) bkCtx.globalAlpha=0.55;
+    bkCtx.beginPath(); bkCtx.arc(b.x,b.y,brad,0,Math.PI*2); bkCtx.fillStyle='#e2574c'; bkCtx.fill(); bkCtx.strokeStyle='#7c241c'; bkCtx.lineWidth=1.5; bkCtx.stroke();
+    bkCtx.restore();
   });
+  bkParts.forEach(function(p){
+    bkCtx.globalAlpha=Math.max(0,Math.min(1,p.life*2.2)); bkCtx.fillStyle=p.color; bkCtx.fillRect(p.x-2.5,p.y-2.5,5,5);
+  });
+  bkCtx.globalAlpha=1;
   bkCtx.textAlign='center';
+  var fxList=[];
+  if(bkPaddle.timer>0) fxList.push((bkPaddle.w>bkPaddle.base?'↔':'💥')+' paleta '+Math.ceil(bkPaddle.timer/1000)+'s');
+  if(bkSlowT>0)fxList.push('🐌 '+Math.ceil(bkSlowT/1000)+'s');
+  if(bkFastT>0)fxList.push('⚡ '+Math.ceil(bkFastT/1000)+'s');
+  if(bkShieldT>0)fxList.push('🛡 '+Math.ceil(bkShieldT/1000)+'s');
+  if(bkMagnetT>0)fxList.push('🧲 '+Math.ceil(bkMagnetT/1000)+'s');
+  if(bkGhostT>0)fxList.push('👻 '+Math.ceil(bkGhostT/1000)+'s');
+  if(bkBigT>0)fxList.push('🔵 '+Math.ceil(bkBigT/1000)+'s');
+  if(bkSmallT>0)fxList.push('🔹 '+Math.ceil(bkSmallT/1000)+'s');
+  if(bkShakeT>0)fxList.push('🫨 '+Math.ceil(bkShakeT/1000)+'s');
+  if(bkDarkT>0)fxList.push('🌑 '+Math.ceil(bkDarkT/1000)+'s');
+  if(fxList.length && (bkState==='play'||bkState==='pause')){
+    bkCtx.font='bold 12px "Public Sans",sans-serif'; bkCtx.textAlign='left';
+    var ftxt='Efectos: '+fxList.join(' · ');
+    var fw=bkCtx.measureText(ftxt).width+18;
+    bkCtx.fillStyle='rgba(28,42,38,.82)'; bkCtx.fillRect(8,6,fw,22);
+    bkCtx.fillStyle='#fff'; bkCtx.fillText(ftxt,17,21);
+    bkCtx.textAlign='center';
+  }
+  if(bkMsgT>0 && bkMsg && bkState==='play'){
+    bkCtx.font='bold 15px "Public Sans",sans-serif';
+    var mw=bkCtx.measureText(bkMsg).width+28;
+    bkCtx.fillStyle='rgba(28,42,38,.85)'; bkCtx.fillRect((BK_W-mw)/2,34,mw,30);
+    bkCtx.fillStyle='#fff'; bkCtx.fillText(bkMsg,BK_W/2,54);
+  }
   if(bkState==='idle'){ bkCtx.fillStyle='rgba(28,42,38,.78)'; bkCtx.fillRect(0,0,BK_W,BK_H); bkCtx.fillStyle='#fff'; bkCtx.font='bold 26px "Lora",serif'; bkCtx.fillText('Rompebloques de estudio', BK_W/2, BK_H/2-8); bkCtx.font='17px "Public Sans",sans-serif'; bkCtx.fillText('Pulsa ▶ Jugar para empezar', BK_W/2, BK_H/2+24); }
   else if(bkState==='pause'){ bkCtx.fillStyle='rgba(28,42,38,.55)'; bkCtx.fillRect(0,0,BK_W,BK_H); bkCtx.fillStyle='#fff'; bkCtx.font='bold 24px "Lora",serif'; bkCtx.fillText('En pausa', BK_W/2, BK_H/2); }
   else if(bkState==='quiz'){ bkCtx.fillStyle='rgba(28,42,38,.45)'; bkCtx.fillRect(0,0,BK_W,BK_H); bkCtx.fillStyle='#fff'; bkCtx.font='bold 22px "Lora",serif'; bkCtx.fillText('¡Poder atrapado! Contesta la pregunta 👇', BK_W/2, BK_H/2); }
@@ -796,35 +866,56 @@ function bkDraw(){
 function bkLoseLife(){
   bkLives--; bkHud();
   if(bkLives<=0){ bkGameOver(); return; }
+  bkSetMsg('💔 ¡Se fue la pelota! Te quedan '+bkLives+(bkLives===1?' vida':' vidas'));
   bkDrops=[]; bkBalls=[{x:bkPaddle.x, y:BK_H-60, dx:0.6, dy:-0.8, stuck:true}];
 }
 function bkApplyPower(type){
-  if(type==='wide'){ bkPaddle.w=168; bkPaddle.timer=12000; }
-  else if(type==='multi'){
+  if(type==='wide'){ bkPaddle.w=168; bkPaddle.timer=12000; bkSetMsg('↔ ¡Paleta ancha!'); return '🎁 Tu poder: ↔ PALETA ANCHA por 12 segundos'; }
+  if(type==='multi'){
     var flying=bkBalls.filter(function(b){return !b.stuck;});
     flying.forEach(function(b){
       if(bkBalls.length>=3)return;
       var a=0.6, dx=b.dx*Math.cos(a)-b.dy*Math.sin(a), dy=b.dx*Math.sin(a)+b.dy*Math.cos(a);
       bkBalls.push({x:b.x, y:b.y, dx:dx, dy:dy, stuck:false});
     });
+    bkSetMsg('●● ¡Multibola!');
+    return '🎁 Tu poder: ●● MULTIBOLA — pelotas extra en juego';
   }
-  else if(type==='slow'){ bkSlowT=9000; }
-  else if(type==='life'){ bkLives=Math.min(5,bkLives+1); }
+  if(type==='slow'){ bkSlowT=9000; bkSetMsg('🐌 ¡Pelota lenta!'); return '🎁 Tu poder: 🐌 PELOTA LENTA por 9 segundos'; }
+  if(type==='life'){ bkLives=Math.min(5,bkLives+1); bkSetMsg('❤ ¡Vida extra!'); return '🎁 Tu poder: ❤ VIDA EXTRA'; }
+  if(type==='shield'){ bkShieldT=15000; bkSetMsg('🛡 ¡Piso salvavidas!'); return '🎁 Tu poder: 🛡 PISO SALVAVIDAS por 15 segundos — la pelota rebota en el suelo'; }
+  if(type==='magnet'){ bkMagnetT=10000; bkSetMsg('🧲 ¡Imán activado!'); return '🎁 Tu poder: 🧲 IMÁN por 10 segundos — la pelota se pega a la paleta; toca el tablero o pulsa espacio para soltarla'; }
+  if(type==='ghost'){ bkGhostT=8000; bkSetMsg('👻 ¡Pelota fantasma!'); return '🎁 Tu poder: 👻 PELOTA FANTASMA por 8 segundos — atraviesa y rompe bloques sin rebotar'; }
+  if(type==='big'){ bkBigT=10000; bkSmallT=0; bkSetMsg('🔵 ¡Pelota grande!'); return '🎁 Tu poder: 🔵 PELOTA GRANDE por 10 segundos'; }
+  return '';
 }
 function bkApplyNerf(){
-  var n=['narrow','fast','life'][Math.floor(Math.random()*3)];
-  if(n==='narrow'){ bkPaddle.w=64; bkPaddle.timer=10000; }
-  else if(n==='fast'){ bkFastT=9000; }
-  else { bkLives--; }
-  return n;
+  var n=['narrow','fast','life','small','shake','dark','row'][Math.floor(Math.random()*7)];
+  if(n==='narrow'){ bkPaddle.w=64; bkPaddle.timer=10000; bkSetMsg('💥 ¡Paleta chica!'); return '💥 Tu nerf: PALETA CHICA por 10 segundos'; }
+  if(n==='fast'){ bkFastT=9000; bkSetMsg('💥 ¡Pelota rápida!'); return '💥 Tu nerf: ⚡ PELOTA RÁPIDA por 9 segundos'; }
+  if(n==='small'){ bkSmallT=10000; bkBigT=0; bkSetMsg('💥 ¡Pelota chica!'); return '💥 Tu nerf: 🔹 PELOTA CHICA por 10 segundos'; }
+  if(n==='shake'){ bkShakeT=8000; bkSetMsg('💥 🫨 ¡Paleta temblorosa!'); return '💥 Tu nerf: 🫨 PALETA TEMBLOROSA por 8 segundos'; }
+  if(n==='dark'){ bkDarkT=5000; bkSetMsg('💥 🌑 ¡Oscuridad!'); return '💥 Tu nerf: 🌑 OSCURIDAD por 5 segundos — casi no se ven los bloques'; }
+  if(n==='row'){
+    var colors=['#0d7377','#2e7d4f','#c97b1e','#1f6f8b','#7a4a8c','#b3402e','#3f7a4e'];
+    var gap=6, mx=24, bw=(BK_W-mx*2-gap*8)/9;
+    for(var c=0;c<9;c++) bkBricks.push({x:mx+c*(bw+gap), y:36, w:bw, h:22, alive:true, special:false, color:colors[Math.floor(Math.random()*colors.length)]});
+    bkSetMsg('💥 🧱 ¡Fila extra de bloques!');
+    return '💥 Tu nerf: 🧱 FILA EXTRA de bloques por romper';
+  }
+  bkLives--; bkSetMsg('💥 💔 ¡Menos una vida!');
+  return '💥 Tu nerf: 💔 PIERDES UNA VIDA';
 }
 function bkAskPower(drop){
   bkState='quiz';
   var q=gamePickQ(bkUsedQ);
   gameAsk('bk', q, 'Poder en juego: '+drop.label+' — contesta bien para quedártelo; si fallas, cae un nerf.', function(ok){
-    if(ok){ bkRight++; bkApplyPower(drop.type); }
-    else{ bkWrong++; bkWrongList.push(q); bkApplyNerf(); }
+    var fx;
+    if(ok){ bkRight++; fx=bkApplyPower(drop.type); }
+    else{ bkWrong++; bkWrongList.push(q); fx=bkApplyNerf(); }
     bkHud();
+    return fx;
+  }, function(){
     if(bkLives<=0){ bkGameOver(); return; }
     bkState='play';
   });
@@ -833,29 +924,42 @@ function bkUpdate(dt){
   if(bkPaddle.timer>0){ bkPaddle.timer-=dt*1000; if(bkPaddle.timer<=0) bkPaddle.w=bkPaddle.base; }
   if(bkSlowT>0)bkSlowT-=dt*1000;
   if(bkFastT>0)bkFastT-=dt*1000;
+  if(bkShieldT>0)bkShieldT-=dt*1000;
+  if(bkMagnetT>0)bkMagnetT-=dt*1000;
+  if(bkGhostT>0)bkGhostT-=dt*1000;
+  if(bkBigT>0)bkBigT-=dt*1000;
+  if(bkSmallT>0)bkSmallT-=dt*1000;
+  if(bkShakeT>0)bkShakeT-=dt*1000;
+  if(bkDarkT>0)bkDarkT-=dt*1000;
+  if(bkMsgT>0)bkMsgT-=dt;
+  for(var pi=bkParts.length-1;pi>=0;pi--){ var pp=bkParts[pi]; pp.life-=dt; pp.x+=pp.vx*dt; pp.y+=pp.vy*dt; pp.vy+=300*dt; if(pp.life<=0)bkParts.splice(pi,1); }
   var ps=560*dt;
   if(bkKeys.left)bkPaddle.x-=ps;
   if(bkKeys.right)bkPaddle.x+=ps;
+  if(bkShakeT>0)bkPaddle.x+=(Math.random()*2-1)*170*dt;
   bkPaddle.x=Math.max(bkPaddle.w/2, Math.min(BK_W-bkPaddle.w/2, bkPaddle.x));
-  var py=BK_H-26, spd=bkSpeed();
+  var py=BK_H-26, spd=bkSpeed(), brad=bkBallR();
   for(var i=bkBalls.length-1;i>=0;i--){
     var b=bkBalls[i];
-    if(b.stuck){ b.x=bkPaddle.x; b.y=py-12; continue; }
+    if(b.stuck){ b.x=bkPaddle.x; b.y=py-brad-4; continue; }
     var pvx=b.x, pvy=b.y;
     b.x+=b.dx*spd*dt; b.y+=b.dy*spd*dt;
-    if(b.x<9){b.x=9;b.dx=Math.abs(b.dx);}
-    if(b.x>BK_W-9){b.x=BK_W-9;b.dx=-Math.abs(b.dx);}
-    if(b.y<9){b.y=9;b.dy=Math.abs(b.dy);}
-    if(b.dy>0 && b.y+8>=py && b.y<py+16 && Math.abs(b.x-bkPaddle.x)<=bkPaddle.w/2+8){
+    if(b.x<brad){b.x=brad;b.dx=Math.abs(b.dx);}
+    if(b.x>BK_W-brad){b.x=BK_W-brad;b.dx=-Math.abs(b.dx);}
+    if(b.y<brad){b.y=brad;b.dy=Math.abs(b.dy);}
+    if(bkShieldT>0 && b.dy>0 && b.y+brad>=BK_H-10){ b.y=BK_H-10-brad; b.dy=-Math.abs(b.dy); }
+    if(b.dy>0 && b.y+brad>=py && b.y<py+16 && Math.abs(b.x-bkPaddle.x)<=bkPaddle.w/2+brad){
+      if(bkMagnetT>0){ b.stuck=true; b.x=bkPaddle.x; b.y=py-brad-4; continue; }
       var rel=Math.max(-1,Math.min(1,(b.x-bkPaddle.x)/(bkPaddle.w/2)));
-      var ang=rel*1.05; b.dx=Math.sin(ang); b.dy=-Math.cos(ang); b.y=py-11;
+      var ang=rel*1.05; b.dx=Math.sin(ang); b.dy=-Math.cos(ang); b.y=py-brad-3;
     }
     for(var j=0;j<bkBricks.length;j++){
-      var br=bkBricks[j]; if(!br.alive)continue;
-      if(b.x+8>br.x && b.x-8<br.x+br.w && b.y+8>br.y && b.y-8<br.y+br.h){
-        br.alive=false; bkBroken++;
-        if(pvx+8<=br.x || pvx-8>=br.x+br.w) b.dx=-b.dx; else b.dy=-b.dy;
-        if(br.special){ var pw=BK_POWERS[Math.floor(Math.random()*BK_POWERS.length)]; bkDrops.push({x:br.x+br.w/2, y:br.y+br.h, type:pw[0], label:pw[1], emoji:pw[0]==='wide'?'↔':pw[0]==='multi'?'●':pw[0]==='slow'?'🐌':'❤'}); }
+      var brk=bkBricks[j]; if(!brk.alive)continue;
+      if(b.x+brad>brk.x && b.x-brad<brk.x+brk.w && b.y+brad>brk.y && b.y-brad<brk.y+brk.h){
+        brk.alive=false; bkBroken++;
+        for(var s=0;s<7;s++) bkParts.push({x:b.x, y:b.y, vx:(Math.random()*2-1)*130, vy:(Math.random()*2-1)*130-40, life:0.45+Math.random()*0.3, color:brk.special?'#c97b1e':brk.color});
+        if(bkGhostT<=0){ if(pvx+brad<=brk.x || pvx-brad>=brk.x+brk.w) b.dx=-b.dx; else b.dy=-b.dy; }
+        if(brk.special){ var pw=BK_POWERS[Math.floor(Math.random()*BK_POWERS.length)]; bkDrops.push({x:brk.x+brk.w/2, y:brk.y+brk.h, type:pw[0], label:pw[1], emoji:{wide:'↔',multi:'●',slow:'🐌',life:'❤',shield:'🛡',magnet:'🧲',ghost:'👻',big:'🔵'}[pw[0]]}); }
         break;
       }
     }
@@ -870,7 +974,7 @@ function bkUpdate(dt){
     if(dr.y>BK_H+20) bkDrops.splice(d,1);
   }
   var anyAlive=false; for(var k=0;k<bkBricks.length;k++) if(bkBricks[k].alive){anyAlive=true;break;}
-  if(!anyAlive){ bkLevel++; bkBuildLevel(); }
+  if(!anyAlive){ bkLevel++; bkBuildLevel(); bkSetMsg('⭐ ¡Nivel '+bkLevel+'! La pelota va más rápida.'); }
   bkHud();
 }
 function bkLoop(ts){
@@ -890,6 +994,7 @@ function bkGameOver(){
   bkDraw();
 }
 el('bkStart').addEventListener('click',function(){
+  this.blur();
   bkLevel=1; bkLives=3; bkBroken=0; bkRight=0; bkWrong=0; bkWrongList=[]; bkUsedQ=[];
   el('bkEnd').classList.add('hidden'); el('bkQuiz').classList.add('hidden');
   bkBuildLevel(); bkHud(); bkState='play'; bkLast=0;
@@ -897,6 +1002,7 @@ el('bkStart').addEventListener('click',function(){
   requestAnimationFrame(bkLoop);
 });
 el('bkPause').addEventListener('click',function(){
+  this.blur();
   if(bkState==='play'){ bkState='pause'; this.textContent='Seguir'; bkDraw(); }
   else if(bkState==='pause'){ bkState='play'; this.textContent='Pausar'; }
 });
@@ -925,11 +1031,12 @@ var ttCv=el('ttCanvas'), ttCtx=ttCv.getContext('2d');
 var ttState='idle', ttOwner=[], ttTrailGrid=[], ttEnts=[], ttItem=null, ttItemTimer=6;
 var ttTimeLeft=90, ttLives=3, ttRight=0, ttWrong=0, ttWrongList=[], ttUsedQ=[];
 var ttSpeedT=0, ttSlowT=0, ttInvertT=0, ttLast=0, ttMsg='', ttMsgT=0, ttBoardT=0;
+var ttFreezeT=0, ttFrozenT=0, ttBotsFastT=0;
 var ttColor='#0d7377', ttShape='circle', ttName='Tú';
 var TT_COLORS=[['#0d7377','Turquesa'],['#1f6f8b','Azul'],['#2e7d4f','Verde'],['#c2517f','Rosa'],['#35507a','Marino'],['#4a5aa0','Índigo']];
 var TT_SHAPES=[['circle','●'],['square','■'],['triangle','▲'],['diamond','◆'],['star','★']];
 var TT_BOTS=[['Dengue','#b3402e'],['Estrés','#c97b1e'],['Sedentarismo','#6d8a1e']];
-var TT_ITEMS=[['bomb','💣 Bomba de pintura','💣'],['speed','⚡ Velocidad','⚡'],['shield','🛡 Escudo de estela','🛡'],['wide','↔ Estela ancha','↔']];
+var TT_ITEMS=[['bomb','💣 Bomba de pintura','💣'],['speed','⚡ Velocidad','⚡'],['shield','🛡 Escudo de estela','🛡'],['wide','↔ Estela ancha','↔'],['life','❤ Vida extra','❤'],['freeze','❄️ Bots congelados','❄️'],['expand','🌱 Expansión','🌱'],['tele','🌀 Teletransporte','🌀']];
 function ttDrawShape(c,x,y,r,color,shape){
   c.beginPath();
   if(shape==='square'){ c.rect(x-r*0.85,y-r*0.85,r*1.7,r*1.7); }
@@ -989,7 +1096,7 @@ function ttSetup(){
   var spots=[[4,4,1,0],[TT_C-5,4,0,1],[TT_C-5,TT_R-5,-1,0]];
   TT_BOTS.forEach(function(b,i){ var s=spots[i]; ttEnts.push(ttMakeEnt(i+1,b[0],b[1],s[0],s[1],s[2],s[3],false)); ttClaimBlock(s[0],s[1],i+1); });
   ttItem=null; ttItemTimer=6; ttTimeLeft=90; ttLives=3; ttRight=0; ttWrong=0; ttWrongList=[]; ttUsedQ=[];
-  ttSpeedT=0; ttSlowT=0; ttInvertT=0; ttMsg=''; ttMsgT=0;
+  ttSpeedT=0; ttSlowT=0; ttInvertT=0; ttMsg=''; ttMsgT=0; ttFreezeT=0; ttFrozenT=0; ttBotsFastT=0;
 }
 function ttPct(id){ var n=0; for(var i=0;i<TT_N;i++) if(ttOwner[i]===id)n++; return n/TT_N*100; }
 function ttHud(){
@@ -1111,6 +1218,7 @@ function ttMove(e,dt){
   if(!e.alive)return;
   var sp=e.speed;
   if(e.isPlayer){ if(ttSpeedT>0)sp*=1.35; if(ttSlowT>0)sp*=0.62; }
+  else if(ttBotsFastT>0){ sp*=1.4; }
   if(e.shieldT>0)e.shieldT-=dt*1000;
   if(e.wideT>0)e.wideT-=dt*1000;
   var pcx=Math.floor(e.x), pcy=Math.floor(e.y);
@@ -1143,37 +1251,83 @@ function ttApplyItem(type){
       ttOwner[idx]=0;
     }
     ttSetMsg('💣 ¡Bomba de pintura! Un círculo grande ahora es tuyo.');
+    ttHud();
+    return '🎁 Tu poder: 💣 BOMBA DE PINTURA — un círculo grande ahora es tuyo';
   }
-  else if(type==='speed'){ ttSpeedT=8000; ttSetMsg('⚡ ¡Velocidad por 8 segundos!'); }
-  else if(type==='shield'){ p.shieldT=10000; ttSetMsg('🛡 ¡Escudo! Te protege la estela por 10 segundos.'); }
-  else if(type==='wide'){ p.wideT=10000; ttSetMsg('↔ ¡Estela ancha por 10 segundos!'); }
+  if(type==='speed'){ ttSpeedT=8000; ttSetMsg('⚡ ¡Velocidad por 8 segundos!'); ttHud(); return '🎁 Tu poder: ⚡ VELOCIDAD por 8 segundos'; }
+  if(type==='shield'){ p.shieldT=10000; ttSetMsg('🛡 ¡Escudo! Te protege la estela por 10 segundos.'); ttHud(); return '🎁 Tu poder: 🛡 ESCUDO — tu estela está protegida 10 segundos'; }
+  if(type==='wide'){ p.wideT=10000; ttSetMsg('↔ ¡Estela ancha por 10 segundos!'); ttHud(); return '🎁 Tu poder: ↔ ESTELA ANCHA por 10 segundos — pintas el doble'; }
+  if(type==='life'){ ttLives=Math.min(5,ttLives+1); ttSetMsg('❤ ¡Vida extra!'); ttHud(); return '🎁 Tu poder: ❤ VIDA EXTRA'; }
+  if(type==='freeze'){ ttFreezeT=5000; ttSetMsg('❄️ ¡Bots congelados por 5 segundos! Pinta sin peligro.'); ttHud(); return '🎁 Tu poder: ❄️ BOTS CONGELADOS por 5 segundos — pinta sin peligro'; }
+  if(type==='expand'){
+    var ring=[];
+    for(var i=0;i<TT_N;i++) if(ttOwner[i]===0){
+      var ex=i%TT_C, ey=(i/TT_C)|0;
+      for(var ddy=-1;ddy<=1;ddy++) for(var ddx=-1;ddx<=1;ddx++){
+        var nx=ex+ddx, ny=ey+ddy; if(nx<0||ny<0||nx>=TT_C||ny>=TT_R)continue;
+        var ni=ny*TT_C+nx; if(ttOwner[ni]!==0 && ring.indexOf(ni)<0) ring.push(ni);
+      }
+    }
+    ring.forEach(function(ni){
+      if(ttTrailGrid[ni]>=0 && ttTrailGrid[ni]!==0){ var v=ttEnts[ttTrailGrid[ni]]; var ti=v.trail.indexOf(ni); if(ti>=0)v.trail.splice(ti,1); }
+      if(ttTrailGrid[ni]===0) ttTrailGrid[ni]=-1;
+      ttOwner[ni]=0;
+    });
+    ttSetMsg('🌱 ¡Expansión! Todo el borde de tu territorio creció.');
+    ttHud();
+    return '🎁 Tu poder: 🌱 EXPANSIÓN — todo el borde de tu territorio creció';
+  }
+  if(type==='tele'){
+    ttClearTrail(p);
+    for(var t=0;t<80;t++){
+      var tx=3+Math.floor(Math.random()*(TT_C-6)), ty=3+Math.floor(Math.random()*(TT_R-6));
+      if(ttOwner[ty*TT_C+tx]===-1){
+        ttClaimBlock(tx,ty,0); p.x=tx+0.5; p.y=ty+0.5; p.shieldT=Math.max(p.shieldT,1500);
+        break;
+      }
+    }
+    ttSetMsg('🌀 ¡Teletransporte! Apareciste en una zona libre con territorio nuevo.');
+    ttHud();
+    return '🎁 Tu poder: 🌀 TELETRANSPORTE — apareciste en una zona libre con territorio nuevo';
+  }
   ttHud();
+  return '';
 }
 function ttApplyPenalty(){
-  var n=['territory','invert','slow'][Math.floor(Math.random()*3)];
+  var p=ttEnts[0];
+  var n=['territory','invert','slow','frozen','botsfast','trailcut'][Math.floor(Math.random()*6)];
+  if(n==='trailcut' && !p.trail.length) n='slow';
   if(n==='territory'){
     var cells=[]; for(var i=0;i<TT_N;i++) if(ttOwner[i]===0)cells.push(i);
     var remove=Math.min(Math.max(0,cells.length-20), Math.round(TT_N*0.03));
-    var hx=ttEnts[0].homeX, hy=ttEnts[0].homeY;
+    var hx=p.homeX, hy=p.homeY;
     cells.sort(function(a,b){
       var ax=a%TT_C-hx, ay=((a/TT_C)|0)-hy, bx=b%TT_C-hx, by=((b/TT_C)|0)-hy;
       return (bx*bx+by*by)-(ax*ax+ay*ay);
     });
     for(var k=0;k<remove;k++) ttOwner[cells[k]]=-1;
     ttSetMsg('✗ Fallaste: pierdes un pedazo de tu territorio (−3%).');
+    ttHud();
+    return '💥 Tu nerf: 🗺️ PIERDES 3% de tu territorio';
   }
-  else if(n==='invert'){ ttInvertT=6000; ttSetMsg('✗ Fallaste: 🔀 controles invertidos por 6 segundos.'); }
-  else { ttSlowT=6000; ttSetMsg('✗ Fallaste: 🐌 vas lento por 6 segundos.'); }
+  if(n==='invert'){ ttInvertT=6000; ttSetMsg('✗ Fallaste: 🔀 ¡controles invertidos por 6 segundos! Es un nerf, aprovéchalo con cuidado.'); ttHud(); return '💥 Tu nerf: 🔀 CONTROLES INVERTIDOS por 6 segundos — izquierda y derecha se cambian, es el nerf, no un error'; }
+  if(n==='frozen'){ ttFrozenT=2500; ttSetMsg('✗ Fallaste: 🧊 ¡quedas congelado 2.5 segundos!'); ttHud(); return '💥 Tu nerf: 🧊 CONGELADO por 2.5 segundos — no te puedes mover'; }
+  if(n==='botsfast'){ ttBotsFastT=8000; ttSetMsg('✗ Fallaste: 😈 ¡los bots van más rápido por 8 segundos!'); ttHud(); return '💥 Tu nerf: 😈 BOTS VELOCES por 8 segundos'; }
+  if(n==='trailcut'){ ttClearTrail(p); ttSetMsg('✗ Fallaste: ✂️ tu estela se borró y pierdes lo que no cerraste.'); ttHud(); return '💥 Tu nerf: ✂️ ESTELA BORRADA — pierdes el territorio que no habías cerrado'; }
+  ttSlowT=6000; ttSetMsg('✗ Fallaste: 🐌 vas lento por 6 segundos.');
   ttHud();
-  return n;
+  return '💥 Tu nerf: 🐌 LENTO por 6 segundos';
 }
 function ttAskItem(item){
   ttState='quiz';
   var q=gamePickQ(ttUsedQ);
   gameAsk('tt', q, 'Ítem: '+item.label+' — contesta bien para quedártelo; si fallas, pierdes territorio o te cae un nerf.', function(ok){
-    if(ok){ ttRight++; ttApplyItem(item.type); }
-    else{ ttWrong++; ttWrongList.push(q); ttApplyPenalty(); }
+    var fx;
+    if(ok){ ttRight++; fx=ttApplyItem(item.type); }
+    else{ ttWrong++; ttWrongList.push(q); fx=ttApplyPenalty(); }
     ttHud();
+    return fx;
+  }, function(){
     if(ttState==='quiz') ttState='play';
   });
 }
@@ -1183,11 +1337,16 @@ function ttUpdate(dt){
   if(ttSpeedT>0)ttSpeedT-=dt*1000;
   if(ttSlowT>0)ttSlowT-=dt*1000;
   if(ttInvertT>0)ttInvertT-=dt*1000;
+  if(ttFreezeT>0)ttFreezeT-=dt*1000;
+  if(ttFrozenT>0)ttFrozenT-=dt*1000;
+  if(ttBotsFastT>0)ttBotsFastT-=dt*1000;
   if(ttMsgT>0)ttMsgT-=dt;
   if(!ttItem){ ttItemTimer-=dt; if(ttItemTimer<=0){ ttSpawnItem(); ttItemTimer=9; } }
   for(var i=0;i<ttEnts.length;i++){
     var e=ttEnts[i];
     if(!e.alive){ e.respawn-=dt; if(e.respawn<=0){ e.alive=true; e.x=e.homeX+0.5; e.y=e.homeY+0.5; e.dir={x:e.homeDX,y:e.homeDY}; e.trail=[]; e.mode='out'; ttClaimBlock(e.homeX,e.homeY,e.id); } continue; }
+    if(!e.isPlayer && ttFreezeT>0) continue;
+    if(e.isPlayer && ttFrozenT>0) continue;
     ttMove(e,dt);
     if(ttState!=='play')return;
   }
@@ -1227,8 +1386,31 @@ function ttDraw(){
     ttCtx.font='bold 11px "Public Sans",sans-serif'; ttCtx.textAlign='center';
     ttCtx.lineWidth=3; ttCtx.strokeStyle='rgba(255,253,248,.9)';
     ttCtx.strokeText(e.name,hx,hy-14); ttCtx.fillStyle='#1c2a26'; ttCtx.fillText(e.name,hx,hy-14);
+    if(!e.isPlayer&&ttFreezeT>0){ ttCtx.font='13px sans-serif'; ttCtx.fillText('❄️',hx+13,hy-9); }
+    if(e.isPlayer&&ttFrozenT>0){ ttCtx.font='16px sans-serif'; ttCtx.fillText('🧊',hx,hy-27); }
   });
-  if(ttInvertT>0 && ttState==='play'){ ttCtx.fillStyle='#b3402e'; ttCtx.font='bold 15px "Public Sans",sans-serif'; ttCtx.textAlign='left'; ttCtx.fillText('🔀 ¡Controles invertidos!',10,22); }
+  if(ttInvertT>0 && ttState==='play'){
+    ttCtx.font='bold 15px "Public Sans",sans-serif'; ttCtx.textAlign='center';
+    var iw=ttCtx.measureText('🔀 ¡CONTROLES INVERTIDOS!').width+26;
+    ttCtx.fillStyle='#b3402e'; ttCtx.fillRect((TT_W-iw)/2,44,iw,28);
+    ttCtx.fillStyle='#fff'; ttCtx.fillText('🔀 ¡CONTROLES INVERTIDOS!',TT_W/2,63);
+  }
+  var tfx=[];
+  if(ttSpeedT>0)tfx.push('⚡ '+Math.ceil(ttSpeedT/1000)+'s');
+  if(ttEnts.length&&ttEnts[0].shieldT>0)tfx.push('🛡 '+Math.ceil(ttEnts[0].shieldT/1000)+'s');
+  if(ttEnts.length&&ttEnts[0].wideT>0)tfx.push('↔ '+Math.ceil(ttEnts[0].wideT/1000)+'s');
+  if(ttSlowT>0)tfx.push('🐌 '+Math.ceil(ttSlowT/1000)+'s');
+  if(ttFrozenT>0)tfx.push('🧊 '+Math.ceil(ttFrozenT/1000)+'s');
+  if(ttFreezeT>0)tfx.push('❄️ bots '+Math.ceil(ttFreezeT/1000)+'s');
+  if(ttBotsFastT>0)tfx.push('😈 '+Math.ceil(ttBotsFastT/1000)+'s');
+  if(tfx.length && (ttState==='play'||ttState==='pause')){
+    ttCtx.font='bold 12px "Public Sans",sans-serif'; ttCtx.textAlign='left';
+    var ttxt='Efectos: '+tfx.join(' · ');
+    var tfw=ttCtx.measureText(ttxt).width+18;
+    ttCtx.fillStyle='rgba(28,42,38,.82)'; ttCtx.fillRect(8,TT_H-30,tfw,22);
+    ttCtx.fillStyle='#fff'; ttCtx.fillText(ttxt,17,TT_H-15);
+    ttCtx.textAlign='center';
+  }
   if(ttMsgT>0 && ttMsg){
     ttCtx.font='bold 15px "Public Sans",sans-serif';
     var w=ttCtx.measureText(ttMsg).width+28;
@@ -1260,6 +1442,7 @@ function ttGameOver(reason){
   ttBoard(); ttDraw();
 }
 el('ttStart').addEventListener('click',function(){
+  this.blur();
   ttSetup();
   el('ttEnd').classList.add('hidden'); el('ttQuiz').classList.add('hidden');
   ttState='play'; ttLast=0; ttHud(); ttBoard();
@@ -1267,6 +1450,7 @@ el('ttStart').addEventListener('click',function(){
   requestAnimationFrame(ttLoop);
 });
 el('ttPause').addEventListener('click',function(){
+  this.blur();
   if(ttState==='play'){ ttState='pause'; this.textContent='Seguir'; ttDraw(); }
   else if(ttState==='pause'){ ttState='play'; this.textContent='Pausar'; }
 });
@@ -1288,6 +1472,23 @@ document.addEventListener('keydown',function(e){
 [['ttUp',0,-1],['ttDown',0,1],['ttLeft',-1,0],['ttRight',1,0]].forEach(function(cfg){
   el(cfg[0]).addEventListener('pointerdown',function(ev){ ev.preventDefault(); ttSetDir(cfg[1],cfg[2]); });
 });
+/* Joystick de Territorio: arrastra en cualquier dirección para moverte */
+var ttJoy=el('ttJoy'), ttKnob=el('ttJoyKnob'), ttJoyId=null;
+function ttJoyMove(e){
+  var r=ttJoy.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+  var dx=e.clientX-cx, dy=e.clientY-cy, max=r.width/2-12;
+  var d=Math.sqrt(dx*dx+dy*dy);
+  if(d>max){ dx=dx/d*max; dy=dy/d*max; d=max; }
+  ttKnob.style.transform='translate(calc(-50% + '+dx+'px), calc(-50% + '+dy+'px))';
+  if(d>13){
+    if(Math.abs(dx)>Math.abs(dy)) ttSetDir(dx>0?1:-1,0); else ttSetDir(0,dy>0?1:-1);
+  }
+}
+ttJoy.addEventListener('pointerdown',function(e){ ttJoyId=e.pointerId; try{ ttJoy.setPointerCapture(e.pointerId); }catch(err){} ttJoyMove(e); e.preventDefault(); });
+ttJoy.addEventListener('pointermove',function(e){ if(ttJoyId===e.pointerId) ttJoyMove(e); });
+function ttJoyEnd(e){ if(ttJoyId===e.pointerId){ ttJoyId=null; ttKnob.style.transform='translate(-50%,-50%)'; } }
+ttJoy.addEventListener('pointerup',ttJoyEnd);
+ttJoy.addEventListener('pointercancel',ttJoyEnd);
 var ttTouch=null;
 ttCv.addEventListener('touchstart',function(e){ ttTouch={x:e.touches[0].clientX, y:e.touches[0].clientY}; },{passive:true});
 ttCv.addEventListener('touchend',function(e){
@@ -1295,6 +1496,21 @@ ttCv.addEventListener('touchend',function(e){
   var dx=e.changedTouches[0].clientX-ttTouch.x, dy=e.changedTouches[0].clientY-ttTouch.y;
   if(Math.abs(dx)>24||Math.abs(dy)>24){ if(Math.abs(dx)>Math.abs(dy)) ttSetDir(dx>0?1:-1,0); else ttSetDir(0,dy>0?1:-1); }
   ttTouch=null;
+});
+/* Pantalla completa para los dos juegos (con respaldo si el navegador la bloquea) */
+function fsToggle(zone, btn){
+  if(btn) btn.blur();
+  if(document.fullscreenElement){ document.exitFullscreen(); return; }
+  if(zone.classList.contains('fakefs')){ zone.classList.remove('fakefs'); return; }
+  if(zone.requestFullscreen){
+    var p=zone.requestFullscreen();
+    if(p&&p.catch) p.catch(function(){ zone.classList.add('fakefs'); });
+  } else { zone.classList.add('fakefs'); }
+}
+el('bkFs').addEventListener('click',function(){ fsToggle(el('bkStage'), this); });
+el('ttFs').addEventListener('click',function(){ fsToggle(el('ttStage'), this); });
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){ var f=document.querySelector('.fs-zone.fakefs'); if(f) f.classList.remove('fakefs'); }
 });
 ttSetup(); ttHud(); ttBoard(); ttPreviewDraw(); ttDraw();
 </script>
