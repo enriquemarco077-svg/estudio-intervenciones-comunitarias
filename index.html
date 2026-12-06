@@ -118,6 +118,19 @@ th{background:var(--teal-soft);color:var(--teal-dark)}
 footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.88rem}
 .stat{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:.92rem}
 .stat b{color:var(--teal-dark)}
+/* Juegos (canvas) */
+.game-wrap{position:relative}
+canvas.game{display:block;width:100%;height:auto;background:var(--surface2);border:1px solid var(--line);border-radius:12px;touch-action:none}
+.game-hud{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 10px;font-size:.92rem}
+.game-hud b{color:var(--teal-dark)}
+.dpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,52px);gap:6px;justify-content:center;margin-top:12px}
+.dpad button{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;font-size:1.15rem;font-weight:800;padding:0}
+.dpad button:active{background:var(--teal-soft)}
+.dpad .up{grid-column:2}.dpad .left{grid-column:1}.dpad .down{grid-column:2}.dpad .right{grid-column:3}
+.sw{width:44px;height:44px;min-height:44px;border-radius:50%;border:3px solid var(--line);padding:0;cursor:pointer}
+.sw.sel{border-color:var(--ink)}
+.shp{width:48px;height:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.2rem;padding:0;cursor:pointer}
+.shp.sel{border-color:var(--teal);background:var(--teal-soft)}
 .hidden{display:none!important}
 </style>
 </head>
@@ -126,7 +139,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:v
 <header class="hero">
   <div class="kicker">Enfermería comunitaria y salud laboral</div>
   <h1>Planificación de intervenciones comunitarias y laborales</h1>
-  <p>Todo tu material de estudio en un solo lugar, con seis formas distintas de repasarlo. Cada método cubre el contenido completo: si lo dominas en uno, lo dominas en todos.</p>
+  <p>Todo tu material de estudio en un solo lugar, con ocho formas distintas de repasarlo. Cada método cubre el contenido completo: si lo dominas en uno, lo dominas en todos.</p>
   <div class="sources"><strong>Fuentes (solo estas dos):</strong> el documento <em>Planificación de intervenciones comunitarias y laborales</em> y la presentación <em>Diseño de programa y plan de trabajo para el cuidado de la salud</em> (Mtra. Luz Alejandra Salmerón Guzmán · LEO. Adela Lezama Ruíz). Todas las preguntas, respuestas y definiciones están tomadas tal cual de ahí.</div>
 </header>
 
@@ -138,12 +151,14 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:v
   <a href="#podcast">🎧 Podcast</a>
   <a href="#memorama">🧠 Memorama</a>
   <a href="#casos">📂 Casos</a>
+  <a href="#juego">🧱 Rompebloques</a>
+  <a href="#territorio">🎨 Territorio</a>
   <a href="#resumen">⚡ Repaso final</a>
 </nav>
 
 <section id="temario">
   <div class="sec-head"><span class="num">·</span><h2>Temario completo — verifica que no se te vaya nada</h2></div>
-  <p class="sec-sub">Toca cada tema para ver sus subtemas. Todo esto aparece en las tarjetas, el quiz, la ruleta, el podcast, el memorama y los casos.</p>
+  <p class="sec-sub">Toca cada tema para ver sus subtemas. Todo esto aparece en las tarjetas, el quiz, la ruleta, el podcast, el memorama, los casos y los dos juegos.</p>
   <div class="temario" id="temarioList"></div>
 </section>
 
@@ -232,6 +247,78 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:v
   <div class="sec-head"><span class="num">6</span><h2>Casos prácticos</h2></div>
   <p class="sec-sub">Los 4 casos de tus fuentes: dos del documento (dengue y oficina) y dos de la presentación (diabetes tipo 2 y ergonomía en planta). Cada caso trae además una pregunta de <strong>“Aplica el temario”</strong> que ejercita los demás temas (enfoques, niveles de prevención, indicadores, difusión, ética y papel de enfermería) sobre ese mismo escenario, con respuestas tomadas de las listas del documento y la presentación. Responde mentalmente y luego despliega la respuesta.</p>
   <div id="casosList"></div>
+</section>
+
+<section id="juego">
+  <div class="sec-head"><span class="num">7</span><h2>Rompebloques de estudio</h2></div>
+  <p class="sec-sub">El clásico juego de la pelotita y la paleta, con el temario dentro. Mueve la paleta con el dedo, el ratón o las flechas ← →. Al romper un bloque especial cae un poder: para quedártelo tienes que contestar bien una pregunta. Si fallas, no te lo dan y puede caerte un castigo (nerf). Si la pelota se te va, pierdes una vida. Cada nivel tiene más bloques y la pelota va más rápida.</p>
+  <div class="card">
+    <div class="game-hud"><span>Nivel: <b id="bkLevel">1</b></span><span>Vidas: <b id="bkLives">3</b></span><span>Bloques rotos: <b id="bkBroken">0</b></span><span>Aciertos: <b id="bkRight">0</b></span><span>Fallos: <b id="bkWrongN">0</b></span></div>
+    <div class="game-wrap"><canvas class="game" id="bkCanvas" width="720" height="480"></canvas></div>
+    <div id="bkQuiz" class="hidden">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px"><span class="chip" id="bkQuizTema"></span><span style="font-weight:700" id="bkQuizKind"></span></div>
+      <div class="quiz-q" id="bkQuizQ"></div>
+      <div id="bkQuizOpts"></div>
+      <div class="feedback" id="bkQuizFb"></div>
+      <div class="btn-row"><button class="btn" id="bkQuizGo" disabled>Seguir jugando →</button></div>
+    </div>
+    <div id="bkEnd" class="hidden">
+      <div class="score-big" id="bkScore"></div>
+      <p id="bkMsg"></p>
+      <div id="bkReview"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="bkStart">▶ Jugar</button>
+      <button class="btn secondary" id="bkPause" disabled>Pausar</button>
+    </div>
+    <p style="font-size:.88rem;color:var(--muted);margin:12px 0 0"><strong>Poderes:</strong> ↔ paleta ancha · ●● multibola · 🐌 pelota lenta · ❤ vida extra. <strong>Nerfs si fallas:</strong> paleta chica, pelota rápida o pierdes una vida. Al terminar ves qué preguntas fallaste para repasarlas.</p>
+  </div>
+</section>
+
+<section id="territorio">
+  <div class="sec-head"><span class="num">8</span><h2>Territorio de colores</h2></div>
+  <p class="sec-sub">Pinta y roba territorio estilo paper.io: sales de tu zona dejando una estela, y al regresar todo lo que encierres se vuelve tuyo. La regla de oro es la estela: si un bot cruza tu estela antes de que cierres el territorio, <strong>mueres y pierdes una vida</strong> — y tú puedes hacer exactamente lo mismo: cruza la estela de un bot y <strong>el bot muere y pierde todo su territorio</strong>. Los 3 bots también pintan, te roban zonas y te pueden matar así, no solo quitarte pintura. Cada cierto tiempo aparece un ítem en el mapa: al recogerlo te sale una pregunta del temario — si aciertas te llevas el poder (💣 bomba de pintura, ⚡ velocidad, 🛡 escudo o ↔ estela ancha); si fallas, pierdes un pedazo de tu territorio o te cae un nerf. Antes de jugar, personaliza tu monito: nombre, color y forma. Gana quien tenga más territorio cuando se acabe el tiempo.</p>
+  <div class="card">
+    <div style="border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px;background:var(--surface2)">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
+        <canvas id="ttPreview" width="72" height="72" style="width:72px;height:72px;border-radius:12px;background:var(--surface);border:1px solid var(--line)" aria-hidden="true"></canvas>
+        <div style="flex:1;min-width:230px">
+          <label for="ttName" style="font-weight:700;font-size:.9rem">Nombre de tu monito</label>
+          <input id="ttName" type="text" maxlength="12" value="Tú" autocomplete="off" style="display:block;width:100%;margin:6px 0 10px;font-family:inherit;font-size:.95rem;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);min-height:44px">
+          <div style="font-weight:700;font-size:.9rem;margin-bottom:6px">Color</div>
+          <div id="ttColors" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"></div>
+          <div style="font-weight:700;font-size:.9rem;margin-bottom:6px">Forma</div>
+          <div id="ttShapes" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+        </div>
+      </div>
+    </div>
+    <div class="game-hud"><span>Tu territorio: <b id="ttPct">0%</b></span><span>Tiempo: <b id="ttTime">90</b></span><span>Vidas: <b id="ttLives">3</b></span><span>Aciertos: <b id="ttRight">0</b></span><span>Fallos: <b id="ttWrongN">0</b></span></div>
+    <div class="game-hud" id="ttBoard" style="margin-top:-4px"></div>
+    <div class="game-wrap"><canvas class="game" id="ttCanvas" width="720" height="540"></canvas></div>
+    <div class="dpad" aria-label="Controles de dirección">
+      <button class="up" id="ttUp" aria-label="Arriba">↑</button>
+      <button class="left" id="ttLeft" aria-label="Izquierda">←</button>
+      <button class="down" id="ttDown" aria-label="Abajo">↓</button>
+      <button class="right" id="ttRight" aria-label="Derecha">→</button>
+    </div>
+    <div id="ttQuiz" class="hidden">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px"><span class="chip" id="ttQuizTema"></span><span style="font-weight:700" id="ttQuizKind"></span></div>
+      <div class="quiz-q" id="ttQuizQ"></div>
+      <div id="ttQuizOpts"></div>
+      <div class="feedback" id="ttQuizFb"></div>
+      <div class="btn-row"><button class="btn" id="ttQuizGo" disabled>Seguir jugando →</button></div>
+    </div>
+    <div id="ttEnd" class="hidden">
+      <div class="score-big" id="ttScore"></div>
+      <p id="ttMsg"></p>
+      <div id="ttReview"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="ttStart">▶ Jugar</button>
+      <button class="btn secondary" id="ttPause" disabled>Pausar</button>
+    </div>
+    <p style="font-size:.88rem;color:var(--muted);margin:12px 0 0">Controles: flechas del teclado, WASD, deslizar el dedo sobre el tablero o los botones de dirección. <strong>Poderes:</strong> 💣 bomba que pinta un círculo grande de tu color · ⚡ velocidad · 🛡 escudo que te protege la estela · ↔ estela ancha que pinta el doble. <strong>Si fallas:</strong> pierdes 3% de tu territorio, o te cae un nerf: lento 🐌 o controles invertidos 🔀 por unos segundos. Y recuerda la regla de la estela: si un bot te la cruza mueres tú; si tú cruzas la de un bot, muere él y pierde todo su territorio.</p>
+  </div>
 </section>
 
 <section id="resumen">
@@ -623,6 +710,593 @@ el('resumenTablas').innerHTML = RESUMEN.map(function(tb){
   return '<h3 style="margin:18px 0 8px;font-size:1.08rem">'+tb[0]+'</h3><div class="tbl-wrap"><table><tbody>'+
   tb[1].map(function(r){return '<tr><th style="width:34%">'+r[0]+'</th><td>'+r[1]+'</td></tr>';}).join('')+'</tbody></table></div>';
 }).join('');
+
+/* ===== Utilidad para preguntas de los juegos ===== */
+function gamePickQ(used){
+  var pool=[]; for(var i=0;i<QUIZ.length;i++) if(used.indexOf(i)<0) pool.push(i);
+  if(!pool.length){ used.length=0; for(var j=0;j<QUIZ.length;j++) pool.push(j); }
+  var idx=pool[Math.floor(Math.random()*pool.length)]; used.push(idx); return QUIZ[idx];
+}
+function gameReviewHTML(wrongList){
+  if(!wrongList.length) return '<p>Sin errores. 🎉</p>';
+  return '<p><strong>Preguntas que fallaste — a repasar:</strong></p>'+wrongList.map(function(w){
+    return '<p style="border-top:1px solid var(--line);padding-top:8px"><strong>'+w.q+'</strong><br><span style="color:var(--muted)">Respuesta correcta: '+w.o[w.c]+'. '+w.e+'</span></p>';
+  }).join('');
+}
+function gameAsk(prefix, q, kindText, onDone){
+  el(prefix+'QuizTema').textContent=q.t;
+  el(prefix+'QuizKind').textContent=kindText;
+  el(prefix+'QuizQ').textContent=q.q;
+  var fb=el(prefix+'QuizFb'); fb.className='feedback'; fb.innerHTML='';
+  var go=el(prefix+'QuizGo'); go.disabled=true;
+  var answered=false, result=false;
+  var opts=q.o.map(function(txt,i){return {txt:txt, ok:i===q.c};});
+  shuffle(opts);
+  var box=el(prefix+'QuizOpts'); box.innerHTML='';
+  opts.forEach(function(op){
+    var b=document.createElement('button'); b.className='opt'; b.textContent=op.txt;
+    b.addEventListener('click',function(){
+      if(answered)return; answered=true; result=op.ok;
+      var all=box.querySelectorAll('.opt');
+      all.forEach(function(x){x.disabled=true;});
+      if(op.ok){ b.classList.add('correct'); }
+      else{ b.classList.add('wrong'); all.forEach(function(x){ if(x.textContent===q.o[q.c]) x.classList.add('correct'); }); }
+      fb.className='feedback show '+(op.ok?'ok':'bad');
+      fb.innerHTML='<strong>'+(op.ok?'✓ Correcto. ':'✗ No exactamente. ')+'</strong>'+q.e;
+      go.disabled=false;
+    });
+    box.appendChild(b);
+  });
+  el(prefix+'Quiz').classList.remove('hidden');
+  go.onclick=function(){ el(prefix+'Quiz').classList.add('hidden'); onDone(result); };
+}
+
+/* ===== Juego 7: Rompebloques ===== */
+var BK_W=720, BK_H=480;
+var bkCv=el('bkCanvas'), bkCtx=bkCv.getContext('2d');
+var bkState='idle', bkLevel=1, bkLives=3, bkBroken=0, bkRight=0, bkWrong=0, bkWrongList=[], bkUsedQ=[];
+var bkPaddle={x:BK_W/2, w:110, base:110, timer:0};
+var bkBalls=[], bkBricks=[], bkDrops=[], bkSlowT=0, bkFastT=0, bkKeys={left:false,right:false}, bkLast=0;
+var BK_POWERS=[['wide','↔ Paleta ancha'],['multi','●● Multibola'],['slow','🐌 Pelota lenta'],['life','❤ Vida extra']];
+function bkRR(x,y,w,h,r){ bkCtx.beginPath(); bkCtx.moveTo(x+r,y); bkCtx.arcTo(x+w,y,x+w,y+h,r); bkCtx.arcTo(x+w,y+h,x,y+h,r); bkCtx.arcTo(x,y+h,x,y,r); bkCtx.arcTo(x,y,x+w,y,r); bkCtx.closePath(); }
+function bkSpeed(){ var f=1; if(bkSlowT>0)f*=0.65; if(bkFastT>0)f*=1.35; return (290+(bkLevel-1)*35)*f; }
+function bkHud(){ el('bkLevel').textContent=bkLevel; el('bkLives').textContent=bkLives; el('bkBroken').textContent=bkBroken; el('bkRight').textContent=bkRight; el('bkWrongN').textContent=bkWrong; }
+function bkBuildLevel(){
+  bkBricks=[]; bkDrops=[]; bkBalls=[];
+  var rows=Math.min(3+bkLevel,7), cols=9, gap=6, mx=24, top=64;
+  var bw=(BK_W-mx*2-gap*(cols-1))/cols, bh=22;
+  var colors=['#0d7377','#2e7d4f','#c97b1e','#1f6f8b','#7a4a8c','#b3402e','#3f7a4e'];
+  for(var r=0;r<rows;r++) for(var c=0;c<cols;c++)
+    bkBricks.push({x:mx+c*(bw+gap), y:top+r*(bh+gap), w:bw, h:bh, alive:true, special:Math.random()<0.22, color:colors[r%colors.length]});
+  bkPaddle.x=BK_W/2; bkPaddle.w=bkPaddle.base; bkPaddle.timer=0; bkSlowT=0; bkFastT=0;
+  bkBalls.push({x:BK_W/2, y:BK_H-60, dx:0.6, dy:-0.8, stuck:true});
+}
+function bkDraw(){
+  bkCtx.clearRect(0,0,BK_W,BK_H);
+  bkBricks.forEach(function(b){
+    if(!b.alive)return;
+    bkCtx.fillStyle=b.special?'#c97b1e':b.color; bkRR(b.x,b.y,b.w,b.h,5); bkCtx.fill();
+    if(b.special){ bkCtx.fillStyle='#fff'; bkCtx.font='bold 15px "Public Sans",sans-serif'; bkCtx.textAlign='center'; bkCtx.fillText('★', b.x+b.w/2, b.y+17); }
+  });
+  bkDrops.forEach(function(d){
+    bkCtx.beginPath(); bkCtx.arc(d.x,d.y,13,0,Math.PI*2); bkCtx.fillStyle='#f7e8d3'; bkCtx.fill(); bkCtx.strokeStyle='#c97b1e'; bkCtx.lineWidth=2; bkCtx.stroke();
+    bkCtx.font='14px sans-serif'; bkCtx.textAlign='center'; bkCtx.fillText(d.emoji, d.x, d.y+5);
+  });
+  var py=BK_H-26;
+  bkCtx.fillStyle= bkPaddle.timer>0 && bkPaddle.w<bkPaddle.base ? '#b3402e' : '#0d7377';
+  bkRR(bkPaddle.x-bkPaddle.w/2, py, bkPaddle.w, 12, 6); bkCtx.fill();
+  bkBalls.forEach(function(b){
+    bkCtx.beginPath(); bkCtx.arc(b.x,b.y,8,0,Math.PI*2); bkCtx.fillStyle='#e2574c'; bkCtx.fill(); bkCtx.strokeStyle='#7c241c'; bkCtx.lineWidth=1.5; bkCtx.stroke();
+  });
+  bkCtx.textAlign='center';
+  if(bkState==='idle'){ bkCtx.fillStyle='rgba(28,42,38,.78)'; bkCtx.fillRect(0,0,BK_W,BK_H); bkCtx.fillStyle='#fff'; bkCtx.font='bold 26px "Lora",serif'; bkCtx.fillText('Rompebloques de estudio', BK_W/2, BK_H/2-8); bkCtx.font='17px "Public Sans",sans-serif'; bkCtx.fillText('Pulsa ▶ Jugar para empezar', BK_W/2, BK_H/2+24); }
+  else if(bkState==='pause'){ bkCtx.fillStyle='rgba(28,42,38,.55)'; bkCtx.fillRect(0,0,BK_W,BK_H); bkCtx.fillStyle='#fff'; bkCtx.font='bold 24px "Lora",serif'; bkCtx.fillText('En pausa', BK_W/2, BK_H/2); }
+  else if(bkState==='quiz'){ bkCtx.fillStyle='rgba(28,42,38,.45)'; bkCtx.fillRect(0,0,BK_W,BK_H); bkCtx.fillStyle='#fff'; bkCtx.font='bold 22px "Lora",serif'; bkCtx.fillText('¡Poder atrapado! Contesta la pregunta 👇', BK_W/2, BK_H/2); }
+}
+function bkLoseLife(){
+  bkLives--; bkHud();
+  if(bkLives<=0){ bkGameOver(); return; }
+  bkDrops=[]; bkBalls=[{x:bkPaddle.x, y:BK_H-60, dx:0.6, dy:-0.8, stuck:true}];
+}
+function bkApplyPower(type){
+  if(type==='wide'){ bkPaddle.w=168; bkPaddle.timer=12000; }
+  else if(type==='multi'){
+    var flying=bkBalls.filter(function(b){return !b.stuck;});
+    flying.forEach(function(b){
+      if(bkBalls.length>=3)return;
+      var a=0.6, dx=b.dx*Math.cos(a)-b.dy*Math.sin(a), dy=b.dx*Math.sin(a)+b.dy*Math.cos(a);
+      bkBalls.push({x:b.x, y:b.y, dx:dx, dy:dy, stuck:false});
+    });
+  }
+  else if(type==='slow'){ bkSlowT=9000; }
+  else if(type==='life'){ bkLives=Math.min(5,bkLives+1); }
+}
+function bkApplyNerf(){
+  var n=['narrow','fast','life'][Math.floor(Math.random()*3)];
+  if(n==='narrow'){ bkPaddle.w=64; bkPaddle.timer=10000; }
+  else if(n==='fast'){ bkFastT=9000; }
+  else { bkLives--; }
+  return n;
+}
+function bkAskPower(drop){
+  bkState='quiz';
+  var q=gamePickQ(bkUsedQ);
+  gameAsk('bk', q, 'Poder en juego: '+drop.label+' — contesta bien para quedártelo; si fallas, cae un nerf.', function(ok){
+    if(ok){ bkRight++; bkApplyPower(drop.type); }
+    else{ bkWrong++; bkWrongList.push(q); bkApplyNerf(); }
+    bkHud();
+    if(bkLives<=0){ bkGameOver(); return; }
+    bkState='play';
+  });
+}
+function bkUpdate(dt){
+  if(bkPaddle.timer>0){ bkPaddle.timer-=dt*1000; if(bkPaddle.timer<=0) bkPaddle.w=bkPaddle.base; }
+  if(bkSlowT>0)bkSlowT-=dt*1000;
+  if(bkFastT>0)bkFastT-=dt*1000;
+  var ps=560*dt;
+  if(bkKeys.left)bkPaddle.x-=ps;
+  if(bkKeys.right)bkPaddle.x+=ps;
+  bkPaddle.x=Math.max(bkPaddle.w/2, Math.min(BK_W-bkPaddle.w/2, bkPaddle.x));
+  var py=BK_H-26, spd=bkSpeed();
+  for(var i=bkBalls.length-1;i>=0;i--){
+    var b=bkBalls[i];
+    if(b.stuck){ b.x=bkPaddle.x; b.y=py-12; continue; }
+    var pvx=b.x, pvy=b.y;
+    b.x+=b.dx*spd*dt; b.y+=b.dy*spd*dt;
+    if(b.x<9){b.x=9;b.dx=Math.abs(b.dx);}
+    if(b.x>BK_W-9){b.x=BK_W-9;b.dx=-Math.abs(b.dx);}
+    if(b.y<9){b.y=9;b.dy=Math.abs(b.dy);}
+    if(b.dy>0 && b.y+8>=py && b.y<py+16 && Math.abs(b.x-bkPaddle.x)<=bkPaddle.w/2+8){
+      var rel=Math.max(-1,Math.min(1,(b.x-bkPaddle.x)/(bkPaddle.w/2)));
+      var ang=rel*1.05; b.dx=Math.sin(ang); b.dy=-Math.cos(ang); b.y=py-11;
+    }
+    for(var j=0;j<bkBricks.length;j++){
+      var br=bkBricks[j]; if(!br.alive)continue;
+      if(b.x+8>br.x && b.x-8<br.x+br.w && b.y+8>br.y && b.y-8<br.y+br.h){
+        br.alive=false; bkBroken++;
+        if(pvx+8<=br.x || pvx-8>=br.x+br.w) b.dx=-b.dx; else b.dy=-b.dy;
+        if(br.special){ var pw=BK_POWERS[Math.floor(Math.random()*BK_POWERS.length)]; bkDrops.push({x:br.x+br.w/2, y:br.y+br.h, type:pw[0], label:pw[1], emoji:pw[0]==='wide'?'↔':pw[0]==='multi'?'●':pw[0]==='slow'?'🐌':'❤'}); }
+        break;
+      }
+    }
+    if(b.y>BK_H+16) bkBalls.splice(i,1);
+  }
+  if(!bkBalls.length){ bkLoseLife(); return; }
+  for(var d=bkDrops.length-1;d>=0;d--){
+    var dr=bkDrops[d]; dr.y+=150*dt;
+    if(dr.y>=py-8 && dr.y<=py+20 && Math.abs(dr.x-bkPaddle.x)<=bkPaddle.w/2+12){
+      bkDrops.splice(d,1); bkAskPower(dr); return;
+    }
+    if(dr.y>BK_H+20) bkDrops.splice(d,1);
+  }
+  var anyAlive=false; for(var k=0;k<bkBricks.length;k++) if(bkBricks[k].alive){anyAlive=true;break;}
+  if(!anyAlive){ bkLevel++; bkBuildLevel(); }
+  bkHud();
+}
+function bkLoop(ts){
+  if(bkState==='idle'||bkState==='over')return;
+  var dt=Math.min(0.033, bkLast? (ts-bkLast)/1000 : 0); bkLast=ts;
+  if(bkState==='play') bkUpdate(dt);
+  bkDraw();
+  requestAnimationFrame(bkLoop);
+}
+function bkGameOver(){
+  bkState='over';
+  el('bkScore').textContent='Nivel '+bkLevel+' · '+bkBroken+' bloques';
+  el('bkMsg').textContent='Aciertos: '+bkRight+' · Fallos: '+bkWrong+'. '+(bkWrong? 'Repasa las preguntas de abajo y vuelve a intentarlo.' : '¡Partida perfecta en preguntas!');
+  el('bkReview').innerHTML=gameReviewHTML(bkWrongList);
+  el('bkEnd').classList.remove('hidden');
+  el('bkPause').disabled=true; el('bkStart').textContent='↻ Jugar otra vez';
+  bkDraw();
+}
+el('bkStart').addEventListener('click',function(){
+  bkLevel=1; bkLives=3; bkBroken=0; bkRight=0; bkWrong=0; bkWrongList=[]; bkUsedQ=[];
+  el('bkEnd').classList.add('hidden'); el('bkQuiz').classList.add('hidden');
+  bkBuildLevel(); bkHud(); bkState='play'; bkLast=0;
+  el('bkPause').disabled=false; el('bkPause').textContent='Pausar'; this.textContent='↻ Reiniciar';
+  requestAnimationFrame(bkLoop);
+});
+el('bkPause').addEventListener('click',function(){
+  if(bkState==='play'){ bkState='pause'; this.textContent='Seguir'; bkDraw(); }
+  else if(bkState==='pause'){ bkState='play'; this.textContent='Pausar'; }
+});
+function bkPointer(clientX){
+  var r=bkCv.getBoundingClientRect();
+  bkPaddle.x=Math.max(bkPaddle.w/2, Math.min(BK_W-bkPaddle.w/2, (clientX-r.left)/r.width*BK_W));
+}
+bkCv.addEventListener('mousemove',function(e){ bkPointer(e.clientX); });
+bkCv.addEventListener('touchmove',function(e){ bkPointer(e.touches[0].clientX); e.preventDefault(); },{passive:false});
+bkCv.addEventListener('click',function(){ if(bkState==='play') bkBalls.forEach(function(b){ b.stuck=false; }); });
+document.addEventListener('keydown',function(e){
+  if(bkState!=='play'&&bkState!=='pause')return;
+  if(e.key==='ArrowLeft'){ bkKeys.left=true; e.preventDefault(); }
+  if(e.key==='ArrowRight'){ bkKeys.right=true; e.preventDefault(); }
+  if(e.key===' '){ bkBalls.forEach(function(b){ b.stuck=false; }); }
+});
+document.addEventListener('keyup',function(e){
+  if(e.key==='ArrowLeft')bkKeys.left=false;
+  if(e.key==='ArrowRight')bkKeys.right=false;
+});
+bkBuildLevel(); bkHud(); bkDraw();
+
+/* ===== Juego 8: Territorio de colores ===== */
+var TT_C=48, TT_R=36, TT_CELL=15, TT_W=720, TT_H=540, TT_N=TT_C*TT_R;
+var ttCv=el('ttCanvas'), ttCtx=ttCv.getContext('2d');
+var ttState='idle', ttOwner=[], ttTrailGrid=[], ttEnts=[], ttItem=null, ttItemTimer=6;
+var ttTimeLeft=90, ttLives=3, ttRight=0, ttWrong=0, ttWrongList=[], ttUsedQ=[];
+var ttSpeedT=0, ttSlowT=0, ttInvertT=0, ttLast=0, ttMsg='', ttMsgT=0, ttBoardT=0;
+var ttColor='#0d7377', ttShape='circle', ttName='Tú';
+var TT_COLORS=[['#0d7377','Turquesa'],['#1f6f8b','Azul'],['#2e7d4f','Verde'],['#c2517f','Rosa'],['#35507a','Marino'],['#4a5aa0','Índigo']];
+var TT_SHAPES=[['circle','●'],['square','■'],['triangle','▲'],['diamond','◆'],['star','★']];
+var TT_BOTS=[['Dengue','#b3402e'],['Estrés','#c97b1e'],['Sedentarismo','#6d8a1e']];
+var TT_ITEMS=[['bomb','💣 Bomba de pintura','💣'],['speed','⚡ Velocidad','⚡'],['shield','🛡 Escudo de estela','🛡'],['wide','↔ Estela ancha','↔']];
+function ttDrawShape(c,x,y,r,color,shape){
+  c.beginPath();
+  if(shape==='square'){ c.rect(x-r*0.85,y-r*0.85,r*1.7,r*1.7); }
+  else if(shape==='triangle'){ c.moveTo(x,y-r); c.lineTo(x+r*0.95,y+r*0.8); c.lineTo(x-r*0.95,y+r*0.8); c.closePath(); }
+  else if(shape==='diamond'){ c.moveTo(x,y-r); c.lineTo(x+r*0.85,y); c.lineTo(x,y+r); c.lineTo(x-r*0.85,y); c.closePath(); }
+  else if(shape==='star'){ for(var i=0;i<10;i++){ var a=-Math.PI/2+i*Math.PI/5, rr=i%2? r*0.5 : r; var px=x+Math.cos(a)*rr, py=y+Math.sin(a)*rr; if(i===0)c.moveTo(px,py); else c.lineTo(px,py); } c.closePath(); }
+  else { c.arc(x,y,r,0,Math.PI*2); }
+  c.fillStyle=color; c.fill(); c.strokeStyle='rgba(255,255,255,.9)'; c.lineWidth=2; c.stroke();
+  c.fillStyle='#fff';
+  c.beginPath(); c.arc(x-r*0.34,y-r*0.12,r*0.17,0,Math.PI*2); c.arc(x+r*0.34,y-r*0.12,r*0.17,0,Math.PI*2); c.fill();
+  c.fillStyle='#1c2a26';
+  c.beginPath(); c.arc(x-r*0.34,y-r*0.1,r*0.085,0,Math.PI*2); c.arc(x+r*0.34,y-r*0.1,r*0.085,0,Math.PI*2); c.fill();
+}
+function ttPreviewDraw(){
+  var c=el('ttPreview').getContext('2d');
+  c.clearRect(0,0,72,72);
+  ttDrawShape(c,36,32,17,ttColor,ttShape);
+  c.fillStyle='#1c2a26'; c.font='bold 11px "Public Sans",sans-serif'; c.textAlign='center';
+  c.fillText(ttName||'Tú',36,64);
+}
+var ttColorsEl=el('ttColors');
+TT_COLORS.forEach(function(cc){
+  var b=document.createElement('button'); b.className='sw'+(cc[0]===ttColor?' sel':''); b.style.background=cc[0]; b.title=cc[1]; b.setAttribute('aria-label','Color '+cc[1]);
+  b.addEventListener('click',function(){
+    ttColor=cc[0]; for(var i=0;i<ttColorsEl.children.length;i++)ttColorsEl.children[i].classList.remove('sel'); b.classList.add('sel');
+    if(ttEnts.length)ttEnts[0].color=ttColor; ttPreviewDraw(); ttDraw();
+  });
+  ttColorsEl.appendChild(b);
+});
+var ttShapesEl=el('ttShapes');
+TT_SHAPES.forEach(function(sh){
+  var b=document.createElement('button'); b.className='shp'+(sh[0]===ttShape?' sel':''); b.textContent=sh[1]; b.setAttribute('aria-label','Forma '+sh[0]);
+  b.addEventListener('click',function(){
+    ttShape=sh[0]; for(var i=0;i<ttShapesEl.children.length;i++)ttShapesEl.children[i].classList.remove('sel'); b.classList.add('sel');
+    ttPreviewDraw(); ttDraw();
+  });
+  ttShapesEl.appendChild(b);
+});
+el('ttName').addEventListener('input',function(){
+  ttName=this.value.replace(/\s+/g,' ').slice(0,12)||'Tú';
+  if(ttEnts.length)ttEnts[0].name=ttName; ttPreviewDraw(); ttDraw();
+});
+function ttMakeEnt(id,name,color,hx,hy,hdx,hdy,isPlayer){
+  return {id:id, name:name, color:color, x:hx+0.5, y:hy+0.5, homeX:hx, homeY:hy, homeDX:hdx, homeDY:hdy,
+    dir:{x:hdx,y:hdy}, speed:isPlayer?7.4:6.3, trail:[], alive:true, respawn:0, isPlayer:!!isPlayer,
+    steps:0, target:8, mode:'out', shieldT:0, wideT:0};
+}
+function ttClaimBlock(cx,cy,id){
+  for(var y=cy-2;y<=cy+2;y++) for(var x=cx-2;x<=cx+2;x++){
+    if(x<0||y<0||x>=TT_C||y>=TT_R)continue; ttOwner[y*TT_C+x]=id;
+  }
+}
+function ttSetup(){
+  ttOwner=[]; ttTrailGrid=[]; for(var i=0;i<TT_N;i++){ ttOwner.push(-1); ttTrailGrid.push(-1); }
+  ttEnts=[];
+  ttEnts.push(ttMakeEnt(0,ttName,ttColor,4,TT_R-5,1,0,true)); ttClaimBlock(4,TT_R-5,0);
+  var spots=[[4,4,1,0],[TT_C-5,4,0,1],[TT_C-5,TT_R-5,-1,0]];
+  TT_BOTS.forEach(function(b,i){ var s=spots[i]; ttEnts.push(ttMakeEnt(i+1,b[0],b[1],s[0],s[1],s[2],s[3],false)); ttClaimBlock(s[0],s[1],i+1); });
+  ttItem=null; ttItemTimer=6; ttTimeLeft=90; ttLives=3; ttRight=0; ttWrong=0; ttWrongList=[]; ttUsedQ=[];
+  ttSpeedT=0; ttSlowT=0; ttInvertT=0; ttMsg=''; ttMsgT=0;
+}
+function ttPct(id){ var n=0; for(var i=0;i<TT_N;i++) if(ttOwner[i]===id)n++; return n/TT_N*100; }
+function ttHud(){
+  el('ttPct').textContent=ttPct(0).toFixed(1)+'%';
+  el('ttTime').textContent=Math.ceil(ttTimeLeft);
+  el('ttLives').textContent=ttLives; el('ttRight').textContent=ttRight; el('ttWrongN').textContent=ttWrong;
+}
+function ttBoard(){
+  var rows=ttEnts.map(function(e){ return {e:e, p:ttPct(e.id)}; }).sort(function(a,b){return b.p-a.p;});
+  el('ttBoard').innerHTML=rows.map(function(r){
+    return '<span><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:'+r.e.color+';vertical-align:-1px"></span> '+r.e.name+': <b>'+r.p.toFixed(1)+'%</b></span>';
+  }).join('');
+}
+function ttSetMsg(m){ ttMsg=m; ttMsgT=3.2; }
+function ttClearTrail(v){
+  for(var i=0;i<v.trail.length;i++) if(ttTrailGrid[v.trail[i]]===v.id) ttTrailGrid[v.trail[i]]=-1;
+  v.trail=[];
+}
+function ttRespawnPlayer(){
+  var p=ttEnts[0];
+  ttClearTrail(p);
+  p.x=p.homeX+0.5; p.y=p.homeY+0.5; p.dir={x:p.homeDX,y:p.homeDY};
+  ttClaimBlock(p.homeX,p.homeY,0); p.shieldT=2000;
+}
+function ttKill(v,killer){
+  if(!v.alive)return;
+  if(v.isPlayer && v.shieldT>0){ v.shieldT=0; ttSetMsg('🛡 ¡Tu escudo te salvó! Alguien cruzó tu estela pero sigues vivo.'); return; }
+  ttClearTrail(v);
+  if(v.isPlayer){
+    ttLives--; ttHud();
+    if(ttLives<=0){ ttGameOver('Te quedaste sin vidas: te cruzaron la estela demasiadas veces.'); return; }
+    ttSetMsg('💀 '+(killer? killer.name+' cruzó tu estela':'Cruzaste tu propia estela')+'. Mueres y pierdes una vida.');
+    ttRespawnPlayer();
+  } else {
+    for(var j=0;j<TT_N;j++) if(ttOwner[j]===v.id) ttOwner[j]=-1;
+    v.alive=false; v.respawn=2.5;
+    if(killer && killer.isPlayer) ttSetMsg('⚔️ ¡Eliminaste a '+v.name+' cruzando su estela! Muere y pierde todo su territorio.');
+    else if(killer) ttSetMsg('💀 '+killer.name+' eliminó a '+v.name+' cruzando su estela.');
+    else ttSetMsg('💀 '+v.name+' se cruzó su propia estela y murió.');
+    ttHud();
+  }
+}
+function ttClose(e){
+  var i, idx;
+  for(i=0;i<e.trail.length;i++){ idx=e.trail[i]; ttOwner[idx]=e.id; if(ttTrailGrid[idx]===e.id)ttTrailGrid[idx]=-1; }
+  e.trail=[];
+  var vis=new Uint8Array(TT_N), stack=[];
+  function pushB(x,y){ var id2=y*TT_C+x; if(!vis[id2]&&ttOwner[id2]!==e.id){ vis[id2]=1; stack.push(id2); } }
+  var x,y;
+  for(x=0;x<TT_C;x++){ pushB(x,0); pushB(x,TT_R-1); }
+  for(y=0;y<TT_R;y++){ pushB(0,y); pushB(TT_C-1,y); }
+  while(stack.length){
+    var cur=stack.pop(), cx=cur%TT_C, cy=(cur/TT_C)|0;
+    if(cx>0)pushB(cx-1,cy); if(cx<TT_C-1)pushB(cx+1,cy); if(cy>0)pushB(cx,cy-1); if(cy<TT_R-1)pushB(cx,cy+1);
+  }
+  for(i=0;i<TT_N;i++){
+    if(ttOwner[i]!==e.id && !vis[i]){
+      ttOwner[i]=e.id;
+      if(ttTrailGrid[i]>=0){
+        var v=ttEnts[ttTrailGrid[i]];
+        if(v && v.id!==e.id){ var ti=v.trail.indexOf(i); if(ti>=0)v.trail.splice(ti,1); }
+        ttTrailGrid[i]=-1;
+      }
+    }
+  }
+  ttHud();
+}
+function ttDistToOwn(id,x,y){
+  var bd=1e18;
+  for(var i=0;i<TT_N;i++) if(ttOwner[i]===id){ var dx=(i%TT_C)-x, dy=((i/TT_C)|0)-y, d=dx*dx+dy*dy; if(d<bd)bd=d; }
+  return bd;
+}
+function ttBotThink(e,cx,cy){
+  var dirs=[{x:1,y:0},{x:-1,y:0},{x:0,y:1},{x:0,y:-1}];
+  function okDir(d){
+    if(d.x===-e.dir.x&&d.y===-e.dir.y)return false;
+    var nx=cx+d.x, ny=cy+d.y;
+    if(nx<0||ny<0||nx>=TT_C||ny>=TT_R)return false;
+    if(ttTrailGrid[ny*TT_C+nx]===e.id)return false;
+    return true;
+  }
+  function pick(){ var o=dirs.filter(okDir); return o.length? o[Math.floor(Math.random()*o.length)] : null; }
+  var onOwn=ttOwner[cy*TT_C+cx]===e.id;
+  if(onOwn && !e.trail.length){ e.mode='out'; e.target=6+Math.floor(Math.random()*9); e.steps=0; }
+  if(e.mode==='out'){
+    e.steps++;
+    if(e.trail.length>=e.target){ e.mode='back'; }
+    else{
+      if(Math.random()<0.3 || !okDir(e.dir)){ var p=pick(); if(p)e.dir=p; }
+      return;
+    }
+  }
+  if(e.mode==='back'){
+    var best=null, bd=1e18;
+    dirs.forEach(function(d){ if(!okDir(d))return; var dist=ttDistToOwn(e.id,cx+d.x,cy+d.y); if(dist<bd){bd=dist;best=d;} });
+    if(best)e.dir=best; else { var p2=pick(); if(p2)e.dir=p2; }
+  }
+}
+function ttEnterCell(e,cx,cy){
+  var idx=cy*TT_C+cx;
+  var tg=ttTrailGrid[idx];
+  if(tg>=0 && tg!==e.id) ttKill(ttEnts[tg], e);
+  if(!e.alive || ttState!=='play')return;
+  if(ttOwner[idx]===e.id){ if(e.trail.length) ttClose(e); return; }
+  if(tg===e.id){
+    var L=e.trail.length;
+    if(e.trail[L-1]!==idx && e.trail[L-2]!==idx){ ttKill(e,null); return; }
+    return;
+  }
+  e.trail.push(idx); ttTrailGrid[idx]=e.id;
+  if(e.wideT>0){
+    var wx=e.dir.x!==0? cx : cx+1, wy=e.dir.x!==0? cy+1 : cy;
+    if(wx<TT_C && wy<TT_R){ var i2=wy*TT_C+wx; if(ttOwner[i2]!==e.id && ttTrailGrid[i2]<0){ e.trail.push(i2); ttTrailGrid[i2]=e.id; } }
+  }
+  if(e.isPlayer && ttItem && ttItem.x===cx && ttItem.y===cy){ var it=ttItem; ttItem=null; ttAskItem(it); return; }
+  if(!e.isPlayer) ttBotThink(e,cx,cy);
+}
+function ttMove(e,dt){
+  if(!e.alive)return;
+  var sp=e.speed;
+  if(e.isPlayer){ if(ttSpeedT>0)sp*=1.35; if(ttSlowT>0)sp*=0.62; }
+  if(e.shieldT>0)e.shieldT-=dt*1000;
+  if(e.wideT>0)e.wideT-=dt*1000;
+  var pcx=Math.floor(e.x), pcy=Math.floor(e.y);
+  e.x+=e.dir.x*sp*dt; e.y+=e.dir.y*sp*dt;
+  e.x=Math.max(0.5,Math.min(TT_C-0.5,e.x)); e.y=Math.max(0.5,Math.min(TT_R-0.5,e.y));
+  var ncx=Math.floor(e.x), ncy=Math.floor(e.y);
+  if(ncx!==pcx||ncy!==pcy) ttEnterCell(e,ncx,ncy);
+}
+function ttSpawnItem(){
+  for(var t=0;t<60;t++){
+    var x=2+Math.floor(Math.random()*(TT_C-4)), y=2+Math.floor(Math.random()*(TT_R-4)), idx=y*TT_C+x;
+    if(ttOwner[idx]===-1 && ttTrailGrid[idx]===-1){
+      var it=TT_ITEMS[Math.floor(Math.random()*TT_ITEMS.length)];
+      ttItem={x:x,y:y,type:it[0],label:it[1],emoji:it[2]}; return;
+    }
+  }
+}
+function ttApplyItem(type){
+  var p=ttEnts[0];
+  if(type==='bomb'){
+    var cx=Math.floor(p.x), cy=Math.floor(p.y);
+    for(var y=cy-5;y<=cy+5;y++) for(var x=cx-5;x<=cx+5;x++){
+      if(x<0||y<0||x>=TT_C||y>=TT_R)continue;
+      var dx=x-cx, dy=y-cy; if(dx*dx+dy*dy>25)continue;
+      var idx=y*TT_C+x;
+      if(ttTrailGrid[idx]>=0 && ttTrailGrid[idx]!==0){
+        var v=ttEnts[ttTrailGrid[idx]]; var ti=v.trail.indexOf(idx); if(ti>=0)v.trail.splice(ti,1);
+      }
+      if(ttTrailGrid[idx]===0) ttTrailGrid[idx]=-1;
+      ttOwner[idx]=0;
+    }
+    ttSetMsg('💣 ¡Bomba de pintura! Un círculo grande ahora es tuyo.');
+  }
+  else if(type==='speed'){ ttSpeedT=8000; ttSetMsg('⚡ ¡Velocidad por 8 segundos!'); }
+  else if(type==='shield'){ p.shieldT=10000; ttSetMsg('🛡 ¡Escudo! Te protege la estela por 10 segundos.'); }
+  else if(type==='wide'){ p.wideT=10000; ttSetMsg('↔ ¡Estela ancha por 10 segundos!'); }
+  ttHud();
+}
+function ttApplyPenalty(){
+  var n=['territory','invert','slow'][Math.floor(Math.random()*3)];
+  if(n==='territory'){
+    var cells=[]; for(var i=0;i<TT_N;i++) if(ttOwner[i]===0)cells.push(i);
+    var remove=Math.min(Math.max(0,cells.length-20), Math.round(TT_N*0.03));
+    var hx=ttEnts[0].homeX, hy=ttEnts[0].homeY;
+    cells.sort(function(a,b){
+      var ax=a%TT_C-hx, ay=((a/TT_C)|0)-hy, bx=b%TT_C-hx, by=((b/TT_C)|0)-hy;
+      return (bx*bx+by*by)-(ax*ax+ay*ay);
+    });
+    for(var k=0;k<remove;k++) ttOwner[cells[k]]=-1;
+    ttSetMsg('✗ Fallaste: pierdes un pedazo de tu territorio (−3%).');
+  }
+  else if(n==='invert'){ ttInvertT=6000; ttSetMsg('✗ Fallaste: 🔀 controles invertidos por 6 segundos.'); }
+  else { ttSlowT=6000; ttSetMsg('✗ Fallaste: 🐌 vas lento por 6 segundos.'); }
+  ttHud();
+  return n;
+}
+function ttAskItem(item){
+  ttState='quiz';
+  var q=gamePickQ(ttUsedQ);
+  gameAsk('tt', q, 'Ítem: '+item.label+' — contesta bien para quedártelo; si fallas, pierdes territorio o te cae un nerf.', function(ok){
+    if(ok){ ttRight++; ttApplyItem(item.type); }
+    else{ ttWrong++; ttWrongList.push(q); ttApplyPenalty(); }
+    ttHud();
+    if(ttState==='quiz') ttState='play';
+  });
+}
+function ttUpdate(dt){
+  ttTimeLeft-=dt;
+  if(ttTimeLeft<=0){ ttTimeLeft=0; ttHud(); ttGameOver('Se acabó el tiempo.'); return; }
+  if(ttSpeedT>0)ttSpeedT-=dt*1000;
+  if(ttSlowT>0)ttSlowT-=dt*1000;
+  if(ttInvertT>0)ttInvertT-=dt*1000;
+  if(ttMsgT>0)ttMsgT-=dt;
+  if(!ttItem){ ttItemTimer-=dt; if(ttItemTimer<=0){ ttSpawnItem(); ttItemTimer=9; } }
+  for(var i=0;i<ttEnts.length;i++){
+    var e=ttEnts[i];
+    if(!e.alive){ e.respawn-=dt; if(e.respawn<=0){ e.alive=true; e.x=e.homeX+0.5; e.y=e.homeY+0.5; e.dir={x:e.homeDX,y:e.homeDY}; e.trail=[]; e.mode='out'; ttClaimBlock(e.homeX,e.homeY,e.id); } continue; }
+    ttMove(e,dt);
+    if(ttState!=='play')return;
+  }
+  ttBoardT+=dt; if(ttBoardT>0.25){ ttBoardT=0; ttBoard(); }
+  ttHud();
+}
+function ttDraw(){
+  var x,y,i;
+  for(y=0;y<TT_R;y++) for(x=0;x<TT_C;x++){
+    ttCtx.fillStyle=(x+y)%2? '#e7dfca' : '#efe9db';
+    ttCtx.fillRect(x*TT_CELL,y*TT_CELL,TT_CELL,TT_CELL);
+  }
+  for(i=0;i<TT_N;i++){
+    if(ttOwner[i]>=0){
+      ttCtx.globalAlpha=0.5; ttCtx.fillStyle=ttEnts[ttOwner[i]].color;
+      ttCtx.fillRect((i%TT_C)*TT_CELL,((i/TT_C)|0)*TT_CELL,TT_CELL,TT_CELL);
+    }
+  }
+  ttCtx.globalAlpha=1;
+  for(i=0;i<TT_N;i++){
+    if(ttTrailGrid[i]>=0){
+      ttCtx.globalAlpha=0.95; ttCtx.fillStyle=ttEnts[ttTrailGrid[i]].color;
+      ttCtx.fillRect((i%TT_C)*TT_CELL+1,((i/TT_C)|0)*TT_CELL+1,TT_CELL-2,TT_CELL-2);
+    }
+  }
+  ttCtx.globalAlpha=1;
+  if(ttItem){
+    var ix=ttItem.x*TT_CELL+TT_CELL/2, iy=ttItem.y*TT_CELL+TT_CELL/2;
+    ttCtx.beginPath(); ttCtx.arc(ix,iy,12,0,Math.PI*2); ttCtx.fillStyle='#fffdf8'; ttCtx.fill(); ttCtx.strokeStyle='#c97b1e'; ttCtx.lineWidth=2; ttCtx.stroke();
+    ttCtx.font='15px sans-serif'; ttCtx.textAlign='center'; ttCtx.fillText(ttItem.emoji, ix, iy+5);
+  }
+  ttEnts.forEach(function(e){
+    if(!e.alive)return;
+    var hx=e.x*TT_CELL, hy=e.y*TT_CELL;
+    if(e.shieldT>0){ ttCtx.beginPath(); ttCtx.arc(hx,hy,14,0,Math.PI*2); ttCtx.strokeStyle='#1f6f8b'; ttCtx.lineWidth=2.5; ttCtx.stroke(); }
+    ttDrawShape(ttCtx,hx,hy,e.isPlayer?10:9,e.color,e.isPlayer?ttShape:'circle');
+    ttCtx.font='bold 11px "Public Sans",sans-serif'; ttCtx.textAlign='center';
+    ttCtx.lineWidth=3; ttCtx.strokeStyle='rgba(255,253,248,.9)';
+    ttCtx.strokeText(e.name,hx,hy-14); ttCtx.fillStyle='#1c2a26'; ttCtx.fillText(e.name,hx,hy-14);
+  });
+  if(ttInvertT>0 && ttState==='play'){ ttCtx.fillStyle='#b3402e'; ttCtx.font='bold 15px "Public Sans",sans-serif'; ttCtx.textAlign='left'; ttCtx.fillText('🔀 ¡Controles invertidos!',10,22); }
+  if(ttMsgT>0 && ttMsg){
+    ttCtx.font='bold 15px "Public Sans",sans-serif';
+    var w=ttCtx.measureText(ttMsg).width+28;
+    ttCtx.fillStyle='rgba(28,42,38,.85)'; ttCtx.fillRect((TT_W-w)/2,8,w,30);
+    ttCtx.fillStyle='#fff'; ttCtx.textAlign='center'; ttCtx.fillText(ttMsg,TT_W/2,28);
+  }
+  if(ttState==='idle'){ ttCtx.fillStyle='rgba(28,42,38,.72)'; ttCtx.fillRect(0,0,TT_W,TT_H); ttCtx.fillStyle='#fff'; ttCtx.font='bold 26px "Lora",serif'; ttCtx.textAlign='center'; ttCtx.fillText('Territorio de colores', TT_W/2, TT_H/2-8); ttCtx.font='17px "Public Sans",sans-serif'; ttCtx.fillText('Personaliza tu monito y pulsa ▶ Jugar', TT_W/2, TT_H/2+24); }
+  else if(ttState==='pause'){ ttCtx.fillStyle='rgba(28,42,38,.55)'; ttCtx.fillRect(0,0,TT_W,TT_H); ttCtx.fillStyle='#fff'; ttCtx.font='bold 24px "Lora",serif'; ttCtx.textAlign='center'; ttCtx.fillText('En pausa', TT_W/2, TT_H/2); }
+  else if(ttState==='quiz'){ ttCtx.fillStyle='rgba(28,42,38,.45)'; ttCtx.fillRect(0,0,TT_W,TT_H); ttCtx.fillStyle='#fff'; ttCtx.font='bold 22px "Lora",serif'; ttCtx.textAlign='center'; ttCtx.fillText('¡Ítem recogido! Contesta la pregunta 👇', TT_W/2, TT_H/2); }
+}
+function ttLoop(ts){
+  if(ttState==='idle'||ttState==='over')return;
+  var dt=Math.min(0.05, ttLast? (ts-ttLast)/1000 : 0); ttLast=ts;
+  if(ttState==='play') ttUpdate(dt);
+  ttDraw();
+  requestAnimationFrame(ttLoop);
+}
+function ttGameOver(reason){
+  if(ttState==='over')return;
+  ttState='over';
+  var rows=ttEnts.map(function(e){ return {e:e,p:ttPct(e.id)}; }).sort(function(a,b){return b.p-a.p;});
+  var pos=0; rows.forEach(function(r,i){ if(r.e.id===0)pos=i+1; });
+  var mine=ttPct(0);
+  el('ttScore').textContent=mine.toFixed(1)+'% de territorio · Lugar '+pos+' de 4';
+  el('ttMsg').textContent=reason+' Tabla final: '+rows.map(function(r){return r.e.name+' '+r.p.toFixed(1)+'%';}).join(' · ')+'. Aciertos: '+ttRight+' · Fallos: '+ttWrong+'. '+(pos===1&&ttLives>0?'🏆 ¡Ganaste! Pintaste más que todos los bots.':'La próxima partida pinta más y cuida tu estela.');
+  el('ttReview').innerHTML=gameReviewHTML(ttWrongList);
+  el('ttEnd').classList.remove('hidden');
+  el('ttPause').disabled=true; el('ttStart').textContent='↻ Jugar otra vez';
+  ttBoard(); ttDraw();
+}
+el('ttStart').addEventListener('click',function(){
+  ttSetup();
+  el('ttEnd').classList.add('hidden'); el('ttQuiz').classList.add('hidden');
+  ttState='play'; ttLast=0; ttHud(); ttBoard();
+  el('ttPause').disabled=false; el('ttPause').textContent='Pausar'; this.textContent='↻ Reiniciar';
+  requestAnimationFrame(ttLoop);
+});
+el('ttPause').addEventListener('click',function(){
+  if(ttState==='play'){ ttState='pause'; this.textContent='Seguir'; ttDraw(); }
+  else if(ttState==='pause'){ ttState='play'; this.textContent='Pausar'; }
+});
+function ttSetDir(x,y){
+  if(ttState!=='play'||!ttEnts.length)return;
+  var p=ttEnts[0];
+  if(ttInvertT>0){ x=-x; y=-y; }
+  if(x===-p.dir.x&&y===-p.dir.y)return;
+  p.dir={x:x,y:y};
+}
+document.addEventListener('keydown',function(e){
+  if(ttState!=='play')return;
+  var k=e.key;
+  if(k==='ArrowUp'||k==='w'||k==='W'){ ttSetDir(0,-1); e.preventDefault(); }
+  else if(k==='ArrowDown'||k==='s'||k==='S'){ ttSetDir(0,1); e.preventDefault(); }
+  else if(k==='ArrowLeft'||k==='a'||k==='A'){ ttSetDir(-1,0); e.preventDefault(); }
+  else if(k==='ArrowRight'||k==='d'||k==='D'){ ttSetDir(1,0); e.preventDefault(); }
+});
+[['ttUp',0,-1],['ttDown',0,1],['ttLeft',-1,0],['ttRight',1,0]].forEach(function(cfg){
+  el(cfg[0]).addEventListener('pointerdown',function(ev){ ev.preventDefault(); ttSetDir(cfg[1],cfg[2]); });
+});
+var ttTouch=null;
+ttCv.addEventListener('touchstart',function(e){ ttTouch={x:e.touches[0].clientX, y:e.touches[0].clientY}; },{passive:true});
+ttCv.addEventListener('touchend',function(e){
+  if(!ttTouch)return;
+  var dx=e.changedTouches[0].clientX-ttTouch.x, dy=e.changedTouches[0].clientY-ttTouch.y;
+  if(Math.abs(dx)>24||Math.abs(dy)>24){ if(Math.abs(dx)>Math.abs(dy)) ttSetDir(dx>0?1:-1,0); else ttSetDir(0,dy>0?1:-1); }
+  ttTouch=null;
+});
+ttSetup(); ttHud(); ttBoard(); ttPreviewDraw(); ttDraw();
 </script>
 </body>
 </html>
