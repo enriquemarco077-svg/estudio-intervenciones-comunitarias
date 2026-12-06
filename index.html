@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Estudio · Intervenciones Comunitarias y Laborales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f3ec; --surface:#fffdf8; --surface2:#efe9db; --ink:#1c2a26; --muted:#5b6b64;
+  --teal:#0d7377; --teal-dark:#095457; --teal-soft:#d9ecea; --amber:#c97b1e; --amber-soft:#f7e8d3;
+  --red:#b3402e; --red-soft:#f6ddd6; --green:#2e7d4f; --green-soft:#dcefe2;
+  --line:#ddd3bd; --shadow:0 6px 22px rgba(28,42,38,.10);
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121a17; --surface:#1b2622; --surface2:#24322d; --ink:#eef2ee; --muted:#a9bab2;
+    --teal:#3fb3b6; --teal-dark:#7fd1d3; --teal-soft:#1e3a3a; --amber:#e0a04a; --amber-soft:#3a2f1c;
+    --red:#e07a63; --red-soft:#3d2620; --green:#6fc48d; --green-soft:#1f3528; --line:#37473f;
+    --shadow:0 6px 22px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+h1,h2,h3{font-family:"Lora",Georgia,serif;line-height:1.2;margin:0}
+button,[role="button"],select,summary{ min-height:44px; }
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 64px}
+.hero{padding:28px 0 8px}
+.hero .kicker{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.hero h1{font-size:2rem;margin:8px 0 10px}
+.hero p{color:var(--muted);margin:0 0 6px;max-width:62ch}
+.sources{font-size:.85rem;background:var(--teal-soft);border-radius:10px;padding:10px 12px;margin-top:14px}
+.sources strong{color:var(--teal-dark)}
+nav.methods{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0 8px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+nav.methods a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem}
+nav.methods a:active{background:var(--teal-soft)}
+section{margin-top:36px;scroll-margin-top:76px}
+.sec-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head .num{font-family:"Lora",serif;font-size:1.6rem;color:var(--teal);font-weight:700}
+.sec-head h2{font-size:1.45rem}
+.sec-sub{color:var(--muted);margin:0 0 16px;max-width:66ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--teal);background:var(--teal);color:#fff;font-weight:700;font-size:.95rem}
+.btn.secondary{background:transparent;color:var(--teal-dark)}
+.btn.ghost{background:var(--surface2);border-color:var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--amber-soft);color:var(--amber);font-size:.75rem;font-weight:800;letter-spacing:.02em}
+select{font-family:inherit;font-size:.95rem;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+/* Temario */
+.temario{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:640px){.temario{grid-template-columns:1fr 1fr}}
+.temario details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 14px}
+.temario summary{font-weight:700;cursor:pointer;padding:10px 0;display:flex;align-items:center;min-height:44px}
+.temario ul{margin:0 0 12px;padding-left:20px;color:var(--muted);font-size:.92rem}
+/* Flashcards */
+.fc-scene{perspective:1200px}
+.fc{position:relative;width:100%;min-height:270px;cursor:pointer;transform-style:preserve-3d;transition:transform .5s}
+.fc.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;justify-content:center;overflow:auto}
+.fc-front{background:var(--teal);color:#fff}
+.fc-back{background:var(--surface);border:2px solid var(--teal);transform:rotateY(180deg);color:var(--ink)}
+.fc-face .tema{font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.85;margin-bottom:10px}
+.fc-front .q{font-family:"Lora",serif;font-size:1.35rem;font-weight:600}
+.fc-back .a{font-size:1rem}
+.fc-back .a ul{margin:6px 0;padding-left:20px}
+.fc-hint{font-size:.8rem;opacity:.8;margin-top:14px}
+.fc-meta{display:flex;justify-content:space-between;align-items:center;margin:12px 2px 0;font-size:.9rem;color:var(--muted);flex-wrap:wrap;gap:8px}
+.progressbar{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:8px}
+.progressbar>div{height:100%;background:var(--teal);transition:width .3s}
+/* Quiz */
+.quiz-q{font-family:"Lora",serif;font-size:1.2rem;font-weight:600;margin:6px 0 14px}
+.opt{display:block;width:100%;text-align:left;background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin:0 0 10px;font-size:1rem;color:var(--ink);min-height:48px}
+.opt.correct{background:var(--green-soft);border-color:var(--green);font-weight:700}
+.opt.wrong{background:var(--red-soft);border-color:var(--red)}
+.opt:disabled{cursor:default;opacity:1}
+.feedback{border-radius:12px;padding:12px 14px;margin-top:6px;font-size:.95rem;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--green-soft)}
+.feedback.bad{background:var(--red-soft)}
+.score-big{font-family:"Lora",serif;font-size:2.2rem;font-weight:700;color:var(--teal)}
+/* Ruleta */
+.wheel-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.wheel-box{position:relative;width:min(320px,86vw);height:min(320px,86vw)}
+.wheel-box canvas{width:100%;height:100%;transition:transform 4.2s cubic-bezier(.12,.8,.16,1)}
+.pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:22px solid var(--amber);z-index:2}
+.wheel-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--surface);border:2px solid var(--line);border-radius:50%;width:74px;height:74px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;text-align:center;color:var(--teal-dark);padding:4px}
+/* Podcast */
+audio{width:100%;min-height:48px}
+.chapters{list-style:none;margin:14px 0 0;padding:0}
+.chapters li{border-top:1px solid var(--line);padding:12px 2px;display:flex;gap:12px}
+.chapters .time{font-weight:800;color:var(--teal);white-space:nowrap;font-size:.9rem;padding-top:2px}
+.chapters p{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+/* Memorama */
+.memo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(min-width:640px){.memo-grid{grid-template-columns:repeat(4,1fr)}}
+.memo-cell{min-height:104px;border-radius:12px;border:1.5px solid var(--line);background:var(--teal);color:#fff;font-size:.82rem;font-weight:600;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;line-height:1.35}
+.memo-cell.open{background:var(--surface);color:var(--ink)}
+.memo-cell.done{background:var(--green-soft);color:var(--ink);border-color:var(--green);cursor:default}
+/* Casos */
+.caso{margin-bottom:16px}
+.caso h3{font-size:1.15rem;margin-bottom:6px}
+.caso .ctx{color:var(--muted);font-size:.95rem}
+.caso details{border-top:1px solid var(--line);margin-top:10px;padding-top:4px}
+.caso summary{font-weight:700;cursor:pointer;color:var(--teal-dark);display:flex;align-items:center}
+.caso details p{margin:6px 0 12px;font-size:.95rem}
+.caso details ul{margin:4px 0 12px;padding-left:20px;font-size:.95rem}
+/* Resumen */
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--teal-soft);color:var(--teal-dark)}
+.tbl-wrap{overflow-x:auto;border-radius:12px;margin-bottom:20px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.88rem}
+.stat{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:.92rem}
+.stat b{color:var(--teal-dark)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Enfermería comunitaria y salud laboral</div>
+  <h1>Planificación de intervenciones comunitarias y laborales</h1>
+  <p>Todo tu material de estudio en un solo lugar, con seis formas distintas de repasarlo. Cada método cubre el contenido completo: si lo dominas en uno, lo dominas en todos.</p>
+  <div class="sources"><strong>Fuentes (solo estas dos):</strong> el documento <em>Planificación de intervenciones comunitarias y laborales</em> y la presentación <em>Diseño de programa y plan de trabajo para el cuidado de la salud</em> (Mtra. Luz Alejandra Salmerón Guzmán · LEO. Adela Lezama Ruíz). Todas las preguntas, respuestas y definiciones están tomadas tal cual de ahí.</div>
+</header>
+
+<nav class="methods" aria-label="Métodos de estudio">
+  <a href="#temario">📋 Temario</a>
+  <a href="#tarjetas">🃏 Tarjetas</a>
+  <a href="#quiz">✅ Quiz</a>
+  <a href="#ruleta">🎡 Ruleta</a>
+  <a href="#podcast">🎧 Podcast</a>
+  <a href="#memorama">🧠 Memorama</a>
+  <a href="#casos">📂 Casos</a>
+  <a href="#resumen">⚡ Repaso final</a>
+</nav>
+
+<section id="temario">
+  <div class="sec-head"><span class="num">·</span><h2>Temario completo — verifica que no se te vaya nada</h2></div>
+  <p class="sec-sub">Toca cada tema para ver sus subtemas. Todo esto aparece en las tarjetas, el quiz, la ruleta, el podcast, el memorama y los casos.</p>
+  <div class="temario" id="temarioList"></div>
+</section>
+
+<section id="tarjetas">
+  <div class="sec-head"><span class="num">1</span><h2>Tarjetas de estudio</h2></div>
+  <p class="sec-sub">Toca la tarjeta para voltearla. Marca si ya la sabes o si necesitas repasarla; puedes filtrar por tema o ver solo las que te faltan.</p>
+  <div class="card">
+    <label for="fcFilter" style="font-weight:700;font-size:.9rem">Tema</label>
+    <select id="fcFilter" style="margin:6px 0 14px"></select>
+    <div class="fc-scene"><div class="fc" id="flashcard" role="button" tabindex="0" aria-label="Tarjeta, toca para voltear">
+      <div class="fc-face fc-front"><div class="tema" id="fcTemaF"></div><div class="q" id="fcFront"></div><div class="fc-hint">Toca para ver la respuesta ↻</div></div>
+      <div class="fc-face fc-back"><div class="tema" id="fcTemaB" style="color:var(--teal)"></div><div class="a" id="fcBack"></div><div class="fc-hint" style="color:var(--muted)">Toca para volver a la pregunta ↻</div></div>
+    </div></div>
+    <div class="fc-meta"><span id="fcCount"></span><span id="fcScore"></span></div>
+    <div class="progressbar"><div id="fcBar" style="width:0%"></div></div>
+    <div class="btn-row">
+      <button class="btn secondary" id="fcPrev">← Anterior</button>
+      <button class="btn secondary" id="fcShuffle">🔀 Mezclar</button>
+      <button class="btn" id="fcNext">Siguiente →</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn ghost" id="fcKnow">✓ Ya la sé</button>
+      <button class="btn ghost" id="fcDont">✗ Repasar</button>
+      <button class="btn ghost" id="fcOnlyHard">Ver solo “Repasar”</button>
+      <button class="btn ghost" id="fcResetMarks">Reiniciar marcas</button>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="sec-head"><span class="num">2</span><h2>Quiz completo</h2></div>
+  <p class="sec-sub">Preguntas de opción múltiple de todos los temas, con la explicación tal como viene en tus fuentes. Al final ves tu calificación y qué temas repasar.</p>
+  <div class="card" id="quizCard">
+    <div id="quizPlay">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><span class="chip" id="quizTema"></span><span style="font-size:.9rem;color:var(--muted)" id="quizProg"></span></div>
+      <div class="progressbar"><div id="quizBar" style="width:0%"></div></div>
+      <div class="quiz-q" id="quizQ"></div>
+      <div id="quizOpts"></div>
+      <div class="feedback" id="quizFb"></div>
+      <div class="btn-row"><button class="btn" id="quizNext" disabled>Siguiente →</button></div>
+    </div>
+    <div id="quizEnd" class="hidden">
+      <div class="score-big" id="quizScore"></div>
+      <p id="quizMsg"></p>
+      <div id="quizReview"></div>
+      <div class="btn-row"><button class="btn" id="quizRestart">↻ Repetir quiz (mezclado)</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="ruleta">
+  <div class="sec-head"><span class="num">3</span><h2>Ruleta de repaso</h2></div>
+  <p class="sec-sub">Gira la ruleta: cae en un tema y te lanza una pregunta de ese tema. Piensa tu respuesta y luego revélala. La ruleta incluye los 16 temas del temario.</p>
+  <div class="card">
+    <div class="wheel-wrap">
+      <div class="wheel-box"><div class="pointer"></div><canvas id="wheel" width="640" height="640"></canvas><div class="wheel-center">GIRA</div></div>
+      <button class="btn" id="spinBtn" style="min-width:200px">🎡 Girar la ruleta</button>
+      <div id="rouletteOut" style="width:100%"></div>
+    </div>
+  </div>
+</section>
+
+<section id="podcast">
+  <div class="sec-head"><span class="num">4</span><h2>Podcast de estudio</h2></div>
+  <p class="sec-sub">Escucha todo el contenido narrado, capítulo por capítulo, en el mismo orden del documento y la presentación. Ideal para repasar en el camión, en el trabajo o antes de dormir.</p>
+  <div class="card">
+    <audio id="podAudio" controls preload="metadata" src="podcast.mp3">Tu navegador no soporta audio.</audio>
+    <p style="font-size:.88rem;color:var(--muted);margin:10px 0 0">Si el reproductor marca error, es porque el archivo <strong>podcast.mp3</strong> aún no se ha subido junto a esta página. Mientras tanto, cada capítulo trae su resumen escrito completo aquí abajo — es el mismo contenido.</p>
+    <h3 style="margin-top:18px;font-size:1.1rem">Capítulos y temas que cubre</h3>
+    <ul class="chapters" id="chapterList"></ul>
+  </div>
+</section>
+
+<section id="memorama">
+  <div class="sec-head"><span class="num">5</span><h2>Memorama de conceptos</h2></div>
+  <p class="sec-sub">Encuentra los pares: cada concepto con su definición, tal cual viene en las fuentes. Son <strong>43 pares repartidos en rondas de 8</strong> que cubren los 16 temas del temario — al terminar todas las rondas repasaste todo. Toca dos cartas para voltearlas.</p>
+  <div class="card">
+    <div class="stat"><span id="memoRoundLabel">Ronda 1</span><span>Pares encontrados: <b id="memoFound">0 / 43</b></span><span>Intentos: <b id="memoTries">0</b></span></div>
+    <div class="memo-grid" id="memoGrid" style="margin-top:14px"></div>
+    <div class="btn-row"><button class="btn secondary" id="memoRestart">↻ Mezclar esta ronda</button><button class="btn" id="memoNextRound">Siguiente ronda →</button></div>
+    <p id="memoWin" class="hidden" style="font-weight:700;color:var(--green);margin-top:10px">🎉 ¡Completaste los 43 pares de todas las rondas! Repasaste las definiciones de todo el temario.</p>
+  </div>
+</section>
+
+<section id="casos">
+  <div class="sec-head"><span class="num">6</span><h2>Casos prácticos</h2></div>
+  <p class="sec-sub">Los 4 casos de tus fuentes: dos del documento (dengue y oficina) y dos de la presentación (diabetes tipo 2 y ergonomía en planta). Cada caso trae además una pregunta de <strong>“Aplica el temario”</strong> que ejercita los demás temas (enfoques, niveles de prevención, indicadores, difusión, ética y papel de enfermería) sobre ese mismo escenario, con respuestas tomadas de las listas del documento y la presentación. Responde mentalmente y luego despliega la respuesta.</p>
+  <div id="casosList"></div>
+</section>
+
+<section id="resumen">
+  <div class="sec-head"><span class="num">⚡</span><h2>Repaso final en tablas</h2></div>
+  <p class="sec-sub">Las tablas clave de ambas fuentes, juntas para el repaso de último minuto.</p>
+  <div id="resumenTablas"></div>
+</section>
+
+<footer>
+  <p><strong>Fuentes:</strong> Documento “Planificación de intervenciones comunitarias y laborales” (índice: introducción, objetivos, conceptos, promoción y prevención, enfoques, etapas, ámbitos comunitario y laboral, papel de enfermería, evaluación e indicadores, casos, ética, conclusiones y referencias: Carta de Ottawa OMS 1986; NOM-030-STPS-2009; Reglamento Federal de Seguridad y Salud en el Trabajo 2014; Ley Federal del Trabajo; Programas de Acción Específicos SSA 2020–2024; OPS) y presentación “Diseño de programa y plan de trabajo para el cuidado de la salud” (referencias: NIC Bulechek et al. 2018; Hernández Sampieri 2018; Kozier et al. 2013; Morales &amp; Rodríguez 2020; OMS 2020/2021; Pérez &amp; Gómez 2019). Nada de esta página viene de fuera de esos dos materiales.</p>
+</footer>
+</div>
+<script>
+/* ============ DATOS — solo del documento y la presentación ============ */
+var TEMARIO = [
+ ["1 · Conceptos fundamentales",["Planificación en salud","Intervención en salud","Diagnóstico de necesidades","Determinantes sociales de la salud","Participación social","Entorno saludable","Programa de salud (presentación)"]],
+ ["2 · Promoción de la salud",["Definición","Educación para la salud","Desarrollo de habilidades personales","Creación de entornos saludables","Reorientación de los servicios","Presentación: educación sanitaria, abogacía, alfabetización en salud y entornos favorables"]],
+ ["3 · Prevención en tres niveles",["Primaria: evitar que aparezca la enfermedad","Secundaria: detección temprana","Terciaria: reducir complicaciones y discapacidad"]],
+ ["4 · Enfoques de intervención",["Equidad","Intercultural","Intersectorial","Curso de vida","Basado en evidencia"]],
+ ["5 · Las 8 etapas de planificación",["1 Diagnóstico situacional","2 Priorización de problemas","3 Formulación de objetivos","4 Diseño de actividades","5 Organización de recursos","6 Cronograma y responsabilidades","7 Ejecución","8 Monitoreo y evaluación"]],
+ ["6 · Objetivos SMART",["Específico, Medible, Alcanzable, Relevante, con Tiempo","Ejemplo del documento (diabetes, 12 semanas, 70%)","Qué evitar: objetivos vagos"]],
+ ["7 · Planeación estratégica y operativa",["Estratégica: misión, visión, valores y FODA","Operativa: acciones cortas con recursos, cronograma y responsables"]],
+ ["8 · Árbol de problemas y de objetivos",["Problema central (tronco), causas (raíces: directas, intermedias, estructurales), efectos (ramas)","Árbol de objetivos: causas→medios, efectos→fines, problema→objetivo central","Ejemplo: sobrepeso y obesidad en primaria de Hermosillo, Sonora"]],
+ ["9 · Matriz de marco lógico",["Fin","Propósito","Componentes","Actividades","Indicadores y medios de verificación"]],
+ ["10 · Metas, objetivos y actividades",["Objetivos: qué, quién, dónde y para qué","Metas: cuantificación exacta en tiempo, cantidad y espacio","Actividades: tareas operativas secuenciales","Ejemplo: reducir 20% la incidencia de diabetes en 12 meses"]],
+ ["11 · Intervenciones comunitarias",["Cardiometabólicas","Vectores (dengue)","Vacunación","Salud sexual y reproductiva","Salud mental","Ejemplo completo: prevención de diabetes tipo 2 (8 semanas, 75%)"]],
+ ["12 · Intervenciones laborales",["Ergonómico y musculoesquelético","Físico, químico o biológico","Psicosocial y estrés","Enfermedades crónicas","Accidentes y emergencias","Ejemplo completo: sedentarismo en personal administrativo (10 semanas)"]],
+ ["13 · Papel del profesional de enfermería",["Las 8 funciones del documento"]],
+ ["14 · Evaluación e indicadores",["Estructura, proceso, cobertura, resultado inmediato e impacto (documento)","Estructura, proceso, resultados e impacto (presentación)"]],
+ ["15 · Difusión y participación comunitaria",["Comunicación educativa y masiva","Liderazgo y participación comunitaria","Intervenciones vivenciales: talleres, ferias y sociodramas"]],
+ ["16 · Los 4 casos y ética",["Caso A: dengue (documento)","Caso B: molestias musculoesqueléticas en oficina (documento)","Caso 1: diabetes tipo 2 en colonia periférica (presentación)","Caso 2: ergonomía en planta manufacturera (presentación)","Ética: participación informada, confidencialidad, no discriminación, pertinencia cultural, seguridad, continuidad y transparencia"]]
+];
+
+var FLASHCARDS = [
+ {t:"Conceptos",f:"¿Qué es la planificación en salud?",b:"Proceso sistemático para decidir <strong>qué problema atender, a quién, con qué objetivo, mediante qué actividades, con cuáles recursos, en qué plazo y cómo se evaluarán los resultados</strong>."},
+ {t:"Conceptos",f:"¿Qué es una intervención en salud?",b:"Conjunto organizado de acciones que busca <strong>modificar una situación que afecta la salud</strong> de una persona o población."},
+ {t:"Conceptos",f:"¿Qué es el diagnóstico de necesidades?",b:"Recopilación y análisis de información sobre el <strong>estado de salud, los riesgos, los recursos disponibles y las prioridades</strong> de una población."},
+ {t:"Conceptos",f:"¿Qué son los determinantes sociales de la salud?",b:"Las <strong>condiciones en que las personas nacen, crecen, viven, trabajan y envejecen</strong>, junto con las fuerzas sociales, económicas y políticas que influyen en esas condiciones."},
+ {t:"Conceptos",f:"¿Qué es la participación social?",b:"Involucramiento activo de las personas y organizaciones en la <strong>identificación de problemas, toma de decisiones, ejecución y evaluación</strong> de acciones."},
+ {t:"Conceptos",f:"¿Qué es un entorno saludable?",b:"Espacio <strong>físico, social y organizacional</strong> que favorece la seguridad, el bienestar y las oportunidades para mantener la salud."},
+ {t:"Conceptos",f:"Según la presentación, ¿qué es un programa de salud?",b:"El <strong>instrumento operativo</strong> que permite organizar, dirigir y evaluar los recursos y acciones en salud comunitaria y laboral. Responde a las <strong>necesidades prioritarias</strong> detectadas. Elementos clave: <strong>planeación, ejecución y evaluación</strong>."},
+ {t:"Promoción",f:"Define promoción de la salud",b:"Proceso que permite a las personas y comunidades <strong>incrementar el control sobre los factores que influyen en su salud y mejorarla</strong>. No se limita a transmitir información: desarrolla habilidades, fortalece redes de apoyo, facilita el acceso a servicios y crea ambientes para elegir opciones saludables."},
+ {t:"Promoción",f:"¿Cuáles son las 4 estrategias de promoción del documento?",b:"<ul><li><strong>Educación para la salud:</strong> talleres, consejería, materiales accesibles y comunicación clara.</li><li><strong>Desarrollo de habilidades personales:</strong> autocuidado, toma de decisiones, manejo del estrés y alimentación saludable.</li><li><strong>Creación de entornos saludables:</strong> espacios seguros para actividad física, agua potable, higiene y condiciones laborales adecuadas; participación de familias, escuelas, organizaciones y líderes locales.</li><li><strong>Reorientación de los servicios:</strong> integrar prevención, promoción, detección y continuidad del cuidado.</li></ul>"},
+ {t:"Promoción",f:"Según la presentación, ¿qué abarca la promoción de la salud?",b:"<strong>Educación sanitaria, abogacía, alfabetización en salud y creación de entornos favorables.</strong>"},
+ {t:"Prevención",f:"Prevención PRIMARIA: propósito y ejemplos",b:"<strong>Propósito:</strong> disminuir la exposición a factores de riesgo y evitar que aparezca la enfermedad.<br><strong>Ejemplos:</strong> vacunación; higiene de manos; actividad física; alimentación equilibrada; uso de equipo de protección. La presentación agrega: inmunizaciones, EPP y control de vectores."},
+ {t:"Prevención",f:"Prevención SECUNDARIA: propósito y ejemplos",b:"<strong>Propósito:</strong> detectar alteraciones o enfermedades de manera temprana y facilitar atención oportuna.<br><strong>Ejemplos:</strong> tamizajes indicados; medición de presión arterial; detección de glucosa según protocolos; búsqueda intencionada de riesgos."},
+ {t:"Prevención",f:"Prevención TERCIARIA: propósito y ejemplos",b:"<strong>Propósito:</strong> reducir complicaciones, discapacidad y pérdida de funcionalidad.<br><strong>Ejemplos:</strong> rehabilitación; adherencia terapéutica; educación para el autocuidado; seguimiento de enfermedades crónicas."},
+ {t:"Enfoques",f:"Explica los 5 enfoques de intervención",b:"<ul><li><strong>Curso de vida:</strong> necesidades de niñas y niños, adolescentes, personas adultas, personas mayores y etapas como embarazo y puerperio.</li><li><strong>Equidad:</strong> identifica barreras económicas, geográficas, culturales, lingüísticas, de género o discapacidad que dificultan el acceso.</li><li><strong>Intercultural:</strong> respeta saberes, prácticas, idioma y decisiones; promueve el diálogo y evita imponer acciones.</li><li><strong>Intersectorial:</strong> articula salud con educación, trabajo, servicios municipales, organizaciones civiles y otros sectores.</li><li><strong>Basado en evidencia:</strong> selecciona estrategias sustentadas en normas, guías y evidencia científica, y adapta su implementación al contexto.</li></ul>"},
+ {t:"Etapas",f:"Etapas 1 a 4 de la planificación",b:"<ul><li><strong>1. Diagnóstico situacional:</strong> describir población y contexto; revisar datos epidemiológicos; entrevistas, encuestas, observación y recorridos; reconocer riesgos, recursos y servicios.</li><li><strong>2. Priorización de problemas:</strong> magnitud, gravedad, vulnerabilidad, factibilidad, percepción comunitaria y posibilidad de reducir el daño; la prioridad se justifica y se acuerda con los actores involucrados.</li><li><strong>3. Formulación de objetivos:</strong> específicos, medibles, alcanzables, relevantes y delimitados en el tiempo (SMART); definir población, cambio esperado y plazo.</li><li><strong>4. Diseño de actividades:</strong> estrategias congruentes con el problema y el nivel preventivo; contenidos, modalidad, frecuencia, responsables y mecanismos de referencia.</li></ul>"},
+ {t:"Etapas",f:"Etapas 5 a 8 de la planificación",b:"<ul><li><strong>5. Organización de recursos:</strong> personal, materiales, equipo, espacios, transporte, presupuesto, tiempo y alianzas; prever accesibilidad y contingencias.</li><li><strong>6. Cronograma y responsabilidades:</strong> tareas, fechas de inicio y término, responsables y productos verificables.</li><li><strong>7. Ejecución:</strong> informar a la población, obtener consentimientos cuando corresponda, desarrollar actividades y registrar asistencia, incidencias y resultados.</li><li><strong>8. Monitoreo y evaluación:</strong> comparar lo planeado con lo realizado; analizar cobertura, calidad, resultados y dificultades; retroalimentar y ajustar el programa.</li></ul>"},
+ {t:"SMART",f:"¿Qué significa SMART? Pon el ejemplo del documento",b:"<strong>S</strong>pecífico, <strong>M</strong>edible, <strong>A</strong>lcanzable, <strong>R</strong>elevante y delimitado en el <strong>T</strong>iempo.<br>Ejemplo: <em>“Al finalizar 12 semanas, lograr que al menos 70% de las personas participantes identifique tres medidas para reducir el riesgo de diabetes, de acuerdo con una evaluación breve posterior al taller”.</em><br>Evitar objetivos vagos como “mejorar la salud de todos”: indicar quiénes, qué cambio, cuánto y en qué periodo."},
+ {t:"Planeación",f:"Planeación ESTRATÉGICA vs OPERATIVA (presentación)",b:"<strong>Estratégica:</strong> define la visión a mediano y largo plazo: <strong>misión, visión, valores y análisis FODA</strong>.<br><strong>Operativa:</strong> traduce esas metas en <strong>acciones concretas a corto plazo</strong> con recursos, cronograma y responsables asignados.<br>Ambas son complementarias para lograr impacto sostenible."},
+ {t:"Árboles",f:"¿Cómo se construye el ÁRBOL DE PROBLEMAS?",b:"Problema central → <strong>tronco</strong>; causas → <strong>raíces</strong>; efectos → <strong>ramas (consecuencias)</strong>. Las causas se ordenan en <strong>directas, intermedias y estructurales</strong>.<br>Ejemplo de la presentación: problema central <em>“Alta prevalencia de sobrepeso y obesidad en niños y niñas de 5–11 años, Escuela Primaria Heriberto Aja, Hermosillo, Sonora”</em>; causas: hábitos alimenticios inadecuados y sedentarismo (desinformación, ausencia de programas, infraestructura inadecuada); efectos: menor rendimiento escolar, violencia y acoso, baja autoestima, enfermedades mentales y metabólicas, costos elevados."},
+ {t:"Árboles",f:"¿Cómo se construye el ÁRBOL DE OBJETIVOS?",b:"Se obtiene del árbol de problemas <strong>cambiando la connotación negativa a positiva</strong>: causas → <strong>medios</strong> (directos, intermedios, estructurales = objetivos específicos / resultados); efectos → <strong>fines</strong> (objetivos de desarrollo); problema central → <strong>objetivo general (propósito)</strong>.<br>Ejemplo: “Alta prevalencia de diabetes” → “Estilos de vida saludables adoptados”."},
+ {t:"Marco lógico",f:"Matriz de marco lógico: los 4 niveles",b:"<ul><li><strong>Fin:</strong> impacto a largo plazo al que contribuye el programa.</li><li><strong>Propósito:</strong> resultado directo esperado al finalizar la intervención (cambio de comportamiento o reducción de riesgos en la población meta).</li><li><strong>Componentes:</strong> bienes o servicios concretos que entrega enfermería (talleres impartidos, consultas de prevención, vacunación aplicada).</li><li><strong>Actividades:</strong> tareas para lograr los componentes, con <strong>indicadores y medios de verificación</strong>.</li></ul>"},
+ {t:"Metas y objetivos",f:"Objetivos vs Metas vs Actividades (presentación)",b:"<ul><li><strong>Objetivos:</strong> qué, quién, dónde y para qué (claros, realistas y medibles).</li><li><strong>Metas:</strong> cuantificación exacta en <strong>tiempo, cantidad y espacio</strong>.</li><li><strong>Actividades:</strong> tareas operativas <strong>secuenciales</strong> para cumplir las metas.</li></ul>Ejemplo: <em>Reducir 20% la incidencia de diabetes en 12 meses mediante talleres mensuales.</em>"},
+ {t:"Comunitario",f:"Intervenciones comunitarias: enfermedades por VECTORES y VACUNACIÓN",b:"<strong>Vectores:</strong> identificación y eliminación de criaderos; educación sobre signos de alarma; coordinación con control vectorial y autoridades locales. Aliados: familias, municipio, salud pública, líderes vecinales.<br><strong>Baja cobertura de vacunación:</strong> revisión de esquemas; difusión de jornadas; orientación sobre beneficios y seguridad; referencia a unidades de vacunación. Aliados: unidades de salud, escuelas, cuidadores, promotores."},
+ {t:"Comunitario",f:"Intervenciones comunitarias: CARDIOMETABÓLICAS, SALUD SEXUAL y SALUD MENTAL",b:"<strong>Cardiometabólicas:</strong> educación alimentaria, actividad física, orientación sobre factores de riesgo, mediciones preventivas y canalización. Aliados: centro de salud, enfermería, nutrición, escuelas, espacios deportivos.<br><strong>Salud sexual y reproductiva:</strong> educación integral según la edad, orientación confidencial, prevención de infecciones, acceso y referencia. Aliados: servicios de salud, escuelas, organizaciones comunitarias.<br><strong>Salud mental:</strong> alfabetización en salud mental, redes de apoyo, identificación de señales de alarma, canalización. Aliados: atención primaria, escuelas, familias, servicios psicosociales."},
+ {t:"Comunitario",f:"Ejemplo completo del documento: prevención de diabetes tipo 2 en una colonia",b:"<strong>Población:</strong> personas adultas de la colonia, priorizando factores de riesgo. <strong>Objetivo general:</strong> fortalecer conocimientos y prácticas de autocuidado para prevención y detección oportuna. <strong>Objetivo específico:</strong> en <strong>8 semanas</strong>, que al menos <strong>75%</strong> de quienes completen el taller identifique tres acciones preventivas y sepa dónde solicitar valoración.<br><strong>Actividades:</strong> 1) diagnóstico breve participativo, 2) taller de alimentación y lectura de etiquetas, 3) caminatas comunitarias adaptadas, 4) orientación sobre factores de riesgo, 5) valoración/tamizaje solo bajo protocolos y con referencia, 6) seguimiento educativo.<br><strong>Responsables:</strong> enfermería coordina lo educativo; medicina y nutrición según disponibilidad; promotores y representantes comunitarios. <strong>Evaluación:</strong> asistencia, % que completa, cambio en conocimientos antes/después, personas orientadas y referidas, seguimiento de acuerdos."},
+ {t:"Laboral",f:"Intervenciones laborales: los 5 riesgos del documento",b:"<ul><li><strong>Ergonómico:</strong> evaluar puestos, ajustar mobiliario y herramientas, capacitar en ergonomía, alternar tareas y pausas.</li><li><strong>Físico, químico o biológico:</strong> identificar fuentes de exposición, controles técnicos y administrativos, procedimientos seguros, higiene y EPP según evaluación.</li><li><strong>Psicosocial:</strong> evaluar factores organizacionales, prevenir violencia y acoso, mejorar cargas y claridad de funciones, canales de apoyo.</li><li><strong>Crónicas:</strong> programas voluntarios de bienestar, educación, valoración y referencia, actividad física y alimentación saludable.</li><li><strong>Accidentes y emergencias:</strong> capacitación, señalización, simulacros, primeros auxilios, investigación de incidentes y acciones correctivas.</li></ul>Principio: priorizar la <strong>eliminación o reducción del riesgo en su origen</strong>."},
+ {t:"Laboral",f:"Ejemplo completo del documento: sedentarismo en personal administrativo",b:"<strong>Diagnóstico:</strong> encuesta voluntaria sobre hábitos, revisión de puestos y consulta con trabajadores; resguardar confidencialidad. <strong>Objetivo:</strong> durante <strong>10 semanas</strong>, facilitar oportunidades de movimiento y fortalecer conocimientos sobre actividad física y autocuidado. <strong>Actividades:</strong> pausas activas voluntarias y adaptables; información sobre movimiento en la jornada; revisión ergonómica; retos grupales no competitivos; orientación individual y canalización. <strong>Responsables:</strong> servicio preventivo de seguridad y salud en el trabajo, enfermería, recursos humanos, comisión de seguridad e higiene y representantes de trabajadores. <strong>Indicadores:</strong> % de áreas participantes, sesiones realizadas, participación, percepción de utilidad, recomendaciones ergonómicas atendidas."},
+ {t:"Enfermería",f:"Las 8 funciones del profesional de enfermería",b:"<ul><li>Participar en el diagnóstico de salud e identificación de factores de riesgo.</li><li>Analizar información y colaborar en la priorización de necesidades.</li><li>Diseñar y facilitar intervenciones educativas con lenguaje claro y culturalmente pertinente.</li><li>Promover vacunación, autocuidado y detección oportuna según normas y protocolos.</li><li>Reconocer signos de alarma y activar rutas de referencia y contrarreferencia.</li><li>Coordinarse con medicina, nutrición, psicología, trabajo social, seguridad e higiene y actores comunitarios.</li><li>Registrar las actividades y proteger la confidencialidad.</li><li>Evaluar resultados, comunicar hallazgos y proponer mejoras.</li></ul>En síntesis: educador, coordinador, facilitador del autocuidado y participante en vigilancia y evaluación."},
+ {t:"Indicadores",f:"Los 5 tipos de indicadores del documento",b:"<ul><li><strong>Estructura:</strong> disponibilidad de recursos y condiciones (personal asignado, materiales, espacios habilitados).</li><li><strong>Proceso:</strong> actividades realizadas y calidad (n.º de talleres, % de actividades realizadas, cumplimiento del cronograma).</li><li><strong>Cobertura:</strong> alcance = participantes / población objetivo.</li><li><strong>Resultado inmediato:</strong> cambios cercanos (% que mejora conocimientos; personas que identifican servicios de referencia).</li><li><strong>Impacto:</strong> cambios sostenidos en salud o factores de riesgo, interpretados con cautela y en periodos adecuados.</li></ul>Se establecen desde el diseño, con medición inicial cuando sea posible."},
+ {t:"Indicadores",f:"Los 4 tipos de evaluación de la presentación",b:"La evaluación es un proceso sistemático para determinar la <strong>relevancia, eficiencia y efectividad</strong> de un programa:<ul><li><strong>Estructura:</strong> disponibilidad de recursos humanos, materiales y financieros.</li><li><strong>Proceso:</strong> cumplimiento de actividades, cobertura y calidad de la atención.</li><li><strong>Resultados:</strong> logro inmediato de los objetivos planteados.</li><li><strong>Impacto:</strong> cambios a mediano y largo plazo en el estado de salud de la comunidad.</li></ul>"},
+ {t:"Difusión",f:"Estrategias de difusión y participación comunitaria (presentación)",b:"<ul><li><strong>Comunicación educativa y masiva:</strong> medios digitales, carteles, infografías.</li><li><strong>Liderazgo y participación comunitaria:</strong> líderes, comités, delegados.</li><li><strong>Intervenciones vivenciales:</strong> talleres, ferias y sociodramas.</li></ul>La difusión efectiva y la participación activa son claves para un impacto social sostenible."},
+ {t:"Casos",f:"CASO A (documento): prevención de DENGUE",b:"<strong>Diagnóstico:</strong> recorrido participativo, identificación de recipientes y revisión de información epidemiológica local. <strong>Prioridad:</strong> reducir criaderos y mejorar reconocimiento de signos de alarma. <strong>Objetivo:</strong> en <strong>seis semanas</strong>, involucrar a la mayoría de las viviendas de las manzanas priorizadas en acciones semanales de eliminación de criaderos. <strong>Actividades:</strong> demostraciones prácticas, jornadas de descacharrización con autoridades, difusión de signos de alarma y reporte de puntos de riesgo. <strong>Evaluación:</strong> viviendas visitadas, recipientes eliminados o tratados por personal autorizado, jornadas realizadas y conocimientos sobre signos de alarma."},
+ {t:"Casos",f:"CASO B (documento): molestias musculoesqueléticas en una OFICINA",b:"Reportes de molestias cervicales y lumbares. <strong>Diagnóstico:</strong> observación de tareas, consulta confidencial y revisión de incidentes/reportes. <strong>Prioridad:</strong> puestos con exposición repetida y mobiliario no ajustable. <strong>Objetivo:</strong> en <strong>tres meses</strong>, evaluar los puestos priorizados y atender las recomendaciones de mayor prioridad. <strong>Actividades:</strong> evaluación ergonómica competente, ajuste de estaciones, capacitación práctica, pausas organizadas y seguimiento. <strong>Evaluación:</strong> puestos evaluados, recomendaciones implementadas, participación y tendencia de reportes, <strong>sin atribuir causalidad sin evaluación adecuada</strong>."},
+ {t:"Casos",f:"CASO 1 (presentación): prevención de DIABETES TIPO 2 en colonia periférica",b:"<strong>Objetivo estratégico:</strong> reducir incidencia y complicaciones de DM2 (2026–2027). <strong>Acciones:</strong> tamizajes itinerantes de glucosa en zonas vulnerables; talleres mensuales de educación nutricional y actividad física; seguimiento de enfermería a pacientes con riesgo elevado.<br><strong>Árbol de problemas:</strong> problema central = alta prevalencia de DM2; causas raíz = sedentarismo, desconocimiento nutricional, apego irregular al tratamiento; efectos = pie diabético, insuficiencia renal, hospitalizaciones frecuentes. <strong>Árbol de objetivos:</strong> promover estilos de vida saludables y adherencia terapéutica; medios = educación nutricional, tamizajes itinerantes, seguimiento; fines = reducir complicaciones y urgencias. <strong>Marco lógico:</strong> Fin = disminuir incidencia y morbimortalidad; Propósito = población con control glucémico adecuado; Componentes = talleres, tamizajes, visitas domiciliarias; Actividades = sesiones mensuales, medición de glucosa, registro y seguimiento. <strong>Promoción:</strong> “Círculos de Salud”, alfabetización en salud y dietas saludables. <strong>Evaluación:</strong> estructura, proceso, resultados e impacto (reducción de urgencias hospitalarias)."},
+ {t:"Casos",f:"CASO 2 (presentación): trastornos musculoesqueléticos en PLANTA MANUFACTURERA",b:"<strong>Objetivo estratégico:</strong> fortalecer la cultura ergonómica para reducir el ausentismo por lumbalgia y trastornos musculoesqueléticos (2026–2027). <strong>Acciones:</strong> pausas activas programadas; capacitación biomecánica para levantamiento correcto de cargas; valoraciones posturales trimestrales por enfermería laboral.<br><strong>Árbol de problemas:</strong> problema central = ausentismo laboral por lumbalgia crónica; causas = malas posturas prolongadas y levantamiento incorrecto de cargas; efectos = incapacidades, baja productividad y costos elevados. <strong>Árbol de objetivos:</strong> educación postural y pausas activas; higiene de columna y técnicas de levantamiento seguro. <strong>Marco lógico:</strong> Fin = reducir ausentismo por trastornos musculoesqueléticos; Propósito = trabajadores con cultura ergonómica activa; Componentes = capacitaciones biomecánicas y valoraciones posturales; Actividades = talleres, supervisión de estaciones y seguimiento trimestral. <strong>Promoción:</strong> estilos de vida activos, hidratación y reporte temprano de molestias. <strong>Prevención:</strong> supervisión postural, tamizajes, reubicación y rehabilitación. <strong>Evaluación:</strong> disminución de incapacidades y ausentismo por lumbalgia."},
+ {t:"Ética",f:"Las 7 consideraciones éticas y de calidad",b:"<ul><li><strong>Participación informada:</strong> explicar propósito, actividades, beneficios, posibles molestias y carácter voluntario.</li><li><strong>Confidencialidad:</strong> proteger datos personales y de salud; compartir solo lo necesario con personal autorizado.</li><li><strong>No discriminación:</strong> trato digno y accesibilidad, sin excluir por edad, género, discapacidad, origen, condición económica o estado de salud.</li><li><strong>Pertinencia cultural:</strong> adaptar lenguaje, horarios y materiales; consultar preferencias.</li><li><strong>Seguridad:</strong> no actuar fuera de competencia; equipos adecuados; rutas de atención y referencia.</li><li><strong>Continuidad:</strong> responsables de seguimiento; evitar campañas aisladas sin conexión con servicios.</li><li><strong>Transparencia:</strong> comunicar resultados y limitaciones; no prometer lo que no puede garantizarse.</li></ul>"},
+ {t:"Introducción",f:"¿Qué debe incluir toda intervención? (introducción del documento)",b:"Diagnóstico, objetivos, actividades, recursos, responsables, cronograma e indicadores de seguimiento. Planificar es pasar de la identificación de un problema a una respuesta <strong>estructurada, viable, participativa y evaluable</strong>. En lo comunitario las acciones van a personas, familias y grupos que comparten territorio o condiciones de vida; en lo laboral, a prevenir daños del trabajo y promover condiciones seguras y saludables."}
+];
+</script>
+<script>
+var QUIZ = [
+ {t:"Conceptos",q:"La planificación en salud es el proceso sistemático para decidir…",o:["Solo qué actividades hacer en una jornada","Qué problema atender, a quién, con qué objetivo, con qué actividades y recursos, en qué plazo y cómo se evaluará","Únicamente el presupuesto de un programa","Qué personal contratar en una unidad"],c:1,e:"Definición del documento: decidir qué problema atender, a quién, con qué objetivo, mediante qué actividades, con cuáles recursos, en qué plazo y cómo se evaluarán los resultados."},
+ {t:"Conceptos",q:"Recopilación y análisis de información sobre el estado de salud, los riesgos, los recursos y las prioridades de una población. Es la definición de:",o:["Intervención en salud","Participación social","Diagnóstico de necesidades","Entorno saludable"],c:2,e:"Es la definición textual de diagnóstico de necesidades del documento."},
+ {t:"Conceptos",q:"Las condiciones en que las personas nacen, crecen, viven, trabajan y envejecen corresponden a:",o:["Los determinantes sociales de la salud","La participación social","El entorno saludable","La reorientación de servicios"],c:0,e:"Determinantes sociales de la salud: condiciones de nacimiento, crecimiento, vida, trabajo y envejecimiento, más las fuerzas sociales, económicas y políticas."},
+ {t:"Conceptos",q:"Según la presentación, un programa de salud es:",o:["Una lista de actividades sueltas","El instrumento operativo que organiza, dirige y evalúa recursos y acciones, respondiendo a necesidades prioritarias","Solo un documento administrativo","Un formato de registro de asistencia"],c:1,e:"Presentación: instrumento operativo; elementos clave: planeación, ejecución y evaluación."},
+ {t:"Promoción",q:"La promoción de la salud permite a las personas y comunidades…",o:["Recibir información únicamente","Incrementar el control sobre los factores que influyen en su salud y mejorarla","Sustituir los servicios de salud","Detectar enfermedades en fase inicial"],c:1,e:"Definición del documento. Además desarrolla habilidades, redes de apoyo, acceso a servicios y ambientes saludables."},
+ {t:"Promoción",q:"¿Cuál es una estrategia de promoción según el documento?",o:["Tamizaje de glucosa","Rehabilitación","Reorientación de los servicios: integrar prevención, promoción, detección y continuidad del cuidado","Uso de equipo de protección"],c:2,e:"Las 4 estrategias: educación para la salud, desarrollo de habilidades personales, creación de entornos saludables y reorientación de los servicios."},
+ {t:"Promoción",q:"Según la presentación, la promoción de la salud abarca:",o:["Solo carteles informativos","Educación sanitaria, abogacía, alfabetización en salud y creación de entornos favorables","Únicamente vacunación","Rehabilitación y adherencia"],c:1,e:"Texto de la diapositiva de promoción y prevención de la presentación."},
+ {t:"Prevención",q:"Vacunación, higiene de manos, actividad física y uso de EPP son ejemplos de prevención:",o:["Secundaria","Terciaria","Primaria","De impacto"],c:2,e:"Primaria: disminuye la exposición a factores de riesgo y evita que aparezca la enfermedad."},
+ {t:"Prevención",q:"Medición de presión arterial y detección de glucosa según protocolos corresponden a prevención:",o:["Primaria","Secundaria","Terciaria","Estructural"],c:1,e:"Secundaria: detectar alteraciones o enfermedades de manera temprana y facilitar atención oportuna (tamizajes indicados)."},
+ {t:"Prevención",q:"Rehabilitación, adherencia terapéutica y seguimiento de enfermedades crónicas son prevención:",o:["Primaria","Secundaria","Terciaria","Intersectorial"],c:2,e:"Terciaria: reduce complicaciones, discapacidad y pérdida de funcionalidad."},
+ {t:"Enfoques",q:"El enfoque que articula salud con educación, trabajo y servicios municipales es el:",o:["Intercultural","De equidad","Intersectorial","De curso de vida"],c:2,e:"Intersectorial: articula salud con educación, trabajo, servicios municipales, organizaciones civiles y otros sectores."},
+ {t:"Enfoques",q:"Respetar saberes, prácticas, idioma y decisiones de la población, sin imponer acciones, es el enfoque:",o:["Basado en evidencia","Intercultural","De equidad","Intersectorial"],c:1,e:"Enfoque intercultural del documento."},
+ {t:"Enfoques",q:"Identificar barreras económicas, geográficas, culturales, lingüísticas, de género o discapacidad es tarea del enfoque de:",o:["Curso de vida","Equidad","Evidencia","Participación"],c:1,e:"Equidad: identifica las barreras que dificultan el acceso a oportunidades de salud."},
+ {t:"Etapas",q:"¿Cuál es el orden correcto de las primeras 4 etapas?",o:["Objetivos → diagnóstico → actividades → recursos","Diagnóstico situacional → priorización → formulación de objetivos → diseño de actividades","Ejecución → diagnóstico → cronograma → evaluación","Priorización → ejecución → diagnóstico → objetivos"],c:1,e:"Etapas 1–4 del documento, en ese orden."},
+ {t:"Etapas",q:"En la priorización de problemas se consideran criterios como:",o:["Solo el costo","Magnitud, gravedad, vulnerabilidad, factibilidad, percepción comunitaria y posibilidad de reducir el daño","La antigüedad del personal","El número de carteles impresos"],c:1,e:"Criterios textuales de la etapa 2; la prioridad debe justificarse y acordarse con los actores involucrados."},
+ {t:"Etapas",q:"Comparar lo planeado con lo realizado, analizar cobertura y calidad y ajustar el programa corresponde a:",o:["Ejecución","Organización de recursos","Monitoreo y evaluación","Cronograma"],c:2,e:"Etapa 8: monitoreo y evaluación."},
+ {t:"SMART",q:"Un objetivo SMART debe ser:",o:["General, amplio y sin plazo","Específico, medible, alcanzable, relevante y delimitado en el tiempo","Corto y sin población definida","Solo cualitativo"],c:1,e:"Definición del apartado 6.1 del documento."},
+ {t:"SMART",q:"¿Cuál de estos SÍ es un objetivo bien redactado según el documento?",o:["“Mejorar la salud de todos”","“Al finalizar 12 semanas, lograr que al menos 70% de los participantes identifique tres medidas para reducir el riesgo de diabetes”","“Hacer más talleres”","“Que la comunidad esté sana pronto”"],c:1,e:"Es el ejemplo textual del documento; el vago “mejorar la salud de todos” es justo lo que se pide evitar."},
+ {t:"Planeación",q:"La planeación estratégica define:",o:["Las actividades de la semana","La visión a mediano y largo plazo: misión, visión, valores y análisis FODA","Solo el cronograma","La lista de materiales"],c:1,e:"Diapositiva de planeación estratégica y operativa de la presentación."},
+ {t:"Planeación",q:"La planeación operativa se caracteriza por:",o:["Definir la misión institucional","Traducir las metas en acciones concretas a corto plazo, con recursos, cronograma y responsables","Evaluar el impacto a 10 años","Hacer el análisis FODA"],c:1,e:"Presentación: la operativa traduce metas en acciones cortas y concretas."},
+ {t:"Árboles",q:"En el árbol de problemas, las causas van en ___ y los efectos en ___:",o:["El tronco / las raíces","Las raíces / las ramas","Las ramas / las raíces","Las hojas / el tronco"],c:1,e:"Problema central = tronco; causas = raíces (directas, intermedias y estructurales); efectos = ramas."},
+ {t:"Árboles",q:"El árbol de objetivos se construye:",o:["Inventando problemas nuevos","Cambiando la connotación negativa a positiva: causas→medios, efectos→fines, problema→objetivo central","Eliminando las causas estructurales","Copiando el marco lógico"],c:1,e:"Transformación textual de la presentación."},
+ {t:"Árboles",q:"En el ejemplo de la presentación (primaria Heriberto Aja, Hermosillo), el problema central es:",o:["Alta prevalencia de diabetes en adultos","Alta prevalencia de sobrepeso y obesidad en niños y niñas de 5–11 años","Ausentismo por lumbalgia","Baja cobertura de vacunación"],c:1,e:"Ejemplo del árbol de problemas de la presentación; causas: hábitos alimenticios inadecuados y sedentarismo."},
+ {t:"Marco lógico",q:"En la matriz de marco lógico, el FIN es:",o:["Una actividad mensual","El impacto a largo plazo al que contribuye el programa","Los talleres impartidos","El resultado directo al terminar"],c:1,e:"Fin = impacto a largo plazo. El resultado directo es el Propósito; los bienes/servicios entregados son los Componentes."},
+ {t:"Marco lógico",q:"“Talleres impartidos, consultas de prevención realizadas, vacunación aplicada” son ejemplos de:",o:["Fin","Propósito","Componentes","Efectos"],c:2,e:"Componentes: bienes o servicios concretos que el equipo de enfermería entrega."},
+ {t:"Metas y objetivos",q:"Según la presentación, las METAS son:",o:["Las tareas diarias del personal","La cuantificación exacta en tiempo, cantidad y espacio","El qué, quién, dónde y para qué","Solo enunciados cualitativos"],c:1,e:"Objetivos = qué, quién, dónde y para qué; metas = cuantificación exacta; actividades = tareas operativas secuenciales."},
+ {t:"Comunitario",q:"Ante baja cobertura de vacunación, la intervención comunitaria incluye:",o:["Solo sancionar a las familias","Revisión de esquemas, difusión de jornadas, orientación sobre beneficios y seguridad y referencia a unidades de vacunación","Únicamente carteles","Cerrar las escuelas"],c:1,e:"Tabla de intervenciones comunitarias del documento."},
+ {t:"Comunitario",q:"En el ejemplo de diabetes del documento, el objetivo específico pide que en 8 semanas al menos ___ de quienes completen el taller identifique tres acciones preventivas:",o:["50%","70%","75%","90%"],c:2,e:"75% en 8 semanas (documento, apartado 7.1). Ojo: el ejemplo SMART de 70% es en 12 semanas; son ejemplos distintos."},
+ {t:"Laboral",q:"En el ámbito laboral, las medidas deben priorizar:",o:["Solo capacitar al trabajador","La eliminación o reducción del riesgo en su origen, además de capacitación y vigilancia de la salud","Únicamente entregar EPP","Sancionar los incidentes"],c:1,e:"Apartado 8 del documento."},
+ {t:"Laboral",q:"Prevenir violencia y acoso, mejorar cargas y claridad de funciones corresponde al riesgo:",o:["Ergonómico","Físico-químico","Psicosocial y estrés laboral","Biológico"],c:2,e:"Tabla de intervenciones laborales del documento."},
+ {t:"Laboral",q:"El ejemplo de sedentarismo en personal administrativo del documento dura:",o:["6 semanas","8 semanas","10 semanas","12 semanas"],c:2,e:"10 semanas, con pausas activas voluntarias, revisión ergonómica y retos grupales no competitivos."},
+ {t:"Enfermería",q:"¿Cuál es función del profesional de enfermería según el documento?",o:["Trabajar aislado del equipo","Reconocer signos de alarma y activar rutas de referencia y contrarreferencia","No registrar actividades","Prometer resultados garantizados"],c:1,e:"Una de las 8 funciones listadas; también diseña educación, promueve vacunación y detección, se coordina interprofesionalmente y evalúa."},
+ {t:"Indicadores",q:"“Participantes / población objetivo” es el indicador de:",o:["Estructura","Proceso","Cobertura","Impacto"],c:2,e:"Cobertura: alcance respecto de la población objetivo."},
+ {t:"Indicadores",q:"Personal asignado, materiales disponibles y espacios habilitados son indicadores de:",o:["Estructura","Resultado inmediato","Impacto","Cobertura"],c:0,e:"Estructura: disponibilidad de recursos y condiciones para ejecutar."},
+ {t:"Indicadores",q:"Según la presentación, la evaluación de IMPACTO analiza:",o:["Los recursos disponibles","El cumplimiento de actividades","Cambios a mediano y largo plazo en el estado de salud de la comunidad","El logro inmediato de objetivos"],c:2,e:"Presentación: estructura = recursos; proceso = actividades/cobertura/calidad; resultados = logro inmediato; impacto = cambios a mediano y largo plazo."},
+ {t:"Difusión",q:"Talleres, ferias y sociodramas son estrategias de:",o:["Comunicación masiva","Intervenciones vivenciales","Liderazgo comunitario","Evaluación de impacto"],c:1,e:"Diapositiva de difusión y participación: comunicación educativa y masiva; liderazgo y participación (líderes, comités, delegados); intervenciones vivenciales."},
+ {t:"Casos",q:"Caso A (dengue): el objetivo es involucrar a la mayoría de las viviendas de las manzanas priorizadas en acciones semanales de eliminación de criaderos en:",o:["3 meses","6 semanas","8 semanas","12 meses"],c:1,e:"Seis semanas, caso A del documento."},
+ {t:"Casos",q:"Caso 1 de la presentación (DM2): son efectos del problema central:",o:["Sedentarismo y desconocimiento nutricional","Pie diabético, insuficiencia renal y hospitalizaciones frecuentes","Talleres y tamizajes","Control glucémico adecuado"],c:1,e:"Causas raíz: sedentarismo, desconocimiento nutricional y apego irregular al tratamiento. Efectos: pie diabético, insuficiencia renal, hospitalizaciones."},
+ {t:"Casos",q:"Caso 2 de la presentación (planta manufacturera): el problema central es:",o:["Sedentarismo en administrativos","Ausentismo laboral por lumbalgia crónica","Alta prevalencia de DM2","Criaderos de dengue"],c:1,e:"Causas: malas posturas prolongadas y levantamiento incorrecto de cargas. Evaluación: disminución de incapacidades y ausentismo."},
+ {t:"Ética",q:"¿Cuál es una consideración ética correcta según el documento?",o:["Compartir datos de salud con cualquier persona","No prometer resultados que no pueden garantizarse (transparencia)","Excluir a personas con discapacidad por logística","Hacer campañas aisladas sin seguimiento"],c:1,e:"Transparencia; además: participación informada, confidencialidad, no discriminación, pertinencia cultural, seguridad y continuidad."}
+];
+
+var MEMO = [
+ ["Planificación en salud","Decidir qué problema atender, a quién, con qué objetivo, actividades, recursos, plazo y cómo evaluar"],
+ ["Intervención en salud","Conjunto organizado de acciones que busca modificar una situación que afecta la salud"],
+ ["Diagnóstico de necesidades","Información sobre estado de salud, riesgos, recursos y prioridades de la población"],
+ ["Determinantes sociales","Condiciones en que las personas nacen, crecen, viven, trabajan y envejecen"],
+ ["Participación social","Involucrarse en identificar problemas, decidir, ejecutar y evaluar"],
+ ["Entorno saludable","Espacio físico, social y organizacional que favorece seguridad, bienestar y salud"],
+ ["Programa de salud","Instrumento operativo que organiza, dirige y evalúa recursos y acciones según necesidades prioritarias"],
+ ["Promoción de la salud","Incrementar el control de las personas sobre los factores que influyen en su salud y mejorarla"],
+ ["Educación para la salud","Talleres, consejería, materiales accesibles y comunicación clara"],
+ ["Reorientación de servicios","Integrar prevención, promoción, detección y continuidad del cuidado"],
+ ["Promoción (presentación)","Educación sanitaria, abogacía, alfabetización en salud y entornos favorables"],
+ ["Prevención primaria","Evitar que aparezca la enfermedad: vacunación, higiene de manos, EPP"],
+ ["Prevención secundaria","Detección temprana: tamizajes, presión arterial, glucosa"],
+ ["Prevención terciaria","Reducir complicaciones y discapacidad: rehabilitación, adherencia, autocuidado"],
+ ["Enfoque de equidad","Identificar barreras económicas, geográficas, culturales, lingüísticas, de género o discapacidad"],
+ ["Enfoque intercultural","Respetar saberes, prácticas, idioma y decisiones; dialogar sin imponer"],
+ ["Enfoque intersectorial","Articular salud con educación, trabajo, municipio y organizaciones civiles"],
+ ["Enfoque de curso de vida","Necesidades según etapa: niñez, adolescencia, adultez, vejez, embarazo y puerperio"],
+ ["Etapa 2 · Priorización","Magnitud, gravedad, vulnerabilidad, factibilidad, percepción comunitaria y reducir el daño"],
+ ["Etapa 8 · Monitoreo y evaluación","Comparar lo planeado con lo realizado; analizar cobertura, calidad y resultados; ajustar"],
+ ["Objetivo SMART","Específico, Medible, Alcanzable, Relevante y con Tiempo definido"],
+ ["Planeación estratégica","Visión a mediano y largo plazo: misión, visión, valores y FODA"],
+ ["Planeación operativa","Acciones concretas a corto plazo con recursos, cronograma y responsables"],
+ ["Árbol de problemas","Tronco = problema central; raíces = causas; ramas = efectos"],
+ ["Árbol de objetivos","Causas→medios, efectos→fines, problema→objetivo central (todo en positivo)"],
+ ["Marco lógico: Fin","Impacto a largo plazo al que contribuye el programa"],
+ ["Marco lógico: Propósito","Resultado directo al finalizar: cambio de comportamiento o reducción de riesgos"],
+ ["Marco lógico: Componentes","Bienes o servicios entregados: talleres, consultas de prevención, vacunación"],
+ ["Meta","Cuantificación exacta en tiempo, cantidad y espacio"],
+ ["Actividad","Tarea operativa secuencial para cumplir las metas"],
+ ["Indicador de cobertura","Participantes / población objetivo"],
+ ["Indicador de estructura","Disponibilidad de recursos: personal, materiales y espacios habilitados"],
+ ["Indicador de impacto","Cambios sostenidos en salud o factores de riesgo, en periodos adecuados"],
+ ["Difusión vivencial","Talleres, ferias y sociodramas"],
+ ["Difusión masiva","Medios digitales, carteles e infografías"],
+ ["Enfermería: referencia","Reconocer signos de alarma y activar referencia y contrarreferencia"],
+ ["Ética: confidencialidad","Proteger datos personales y de salud; compartir solo lo necesario con personal autorizado"],
+ ["Ética: transparencia","Comunicar resultados y limitaciones; no prometer lo que no puede garantizarse"],
+ ["Caso dengue: objetivo","En 6 semanas, la mayoría de las viviendas priorizadas elimina criaderos cada semana"],
+ ["Caso DM2: efectos","Pie diabético, insuficiencia renal y hospitalizaciones frecuentes"],
+ ["Caso planta: causas","Malas posturas prolongadas y levantamiento incorrecto de cargas"],
+ ["Intervención: vacunación","Revisar esquemas, difundir jornadas, orientar sobre beneficios y seguridad, referir"],
+ ["Riesgo psicosocial","Prevenir violencia y acoso; mejorar cargas y claridad de funciones; canales de apoyo"]
+];
+
+var CASOS = [
+ {n:"Caso A · Documento",tags:"Diagnóstico · Priorización · Objetivo con plazo · Prevención primaria (vectores) · Participación social · Evaluación",h:"Prevención de dengue en una localidad",ctx:"Se reportan condiciones que favorecen la acumulación de agua en recipientes y preocupación vecinal por dengue. El equipo de salud convoca a representantes comunitarios para reconocer zonas prioritarias y diseñar acciones.",qs:[
+  ["¿Cómo se hizo el diagnóstico?","Recorrido participativo, identificación de recipientes y revisión de la información epidemiológica local."],
+  ["¿Cuál fue la prioridad y el objetivo?","Prioridad: reducir criaderos y mejorar el reconocimiento de signos de alarma. Objetivo: en seis semanas, involucrar a la mayoría de las viviendas de las manzanas priorizadas en acciones semanales de eliminación de criaderos."],
+  ["¿Qué actividades y cómo se evaluó?","Actividades: demostraciones prácticas, jornadas de descacharrización coordinadas con autoridades, difusión de signos de alarma y reporte de puntos de riesgo. Evaluación: viviendas visitadas, recipientes eliminados o tratados por personal autorizado, jornadas realizadas y conocimientos sobre signos de alarma."],
+  ["Aplica el temario: enfoques, difusión y ética en este caso","Enfoque intersectorial: se coordina con control vectorial y autoridades locales/municipio, además de familias y líderes vecinales. Participación social: la población se involucra en identificar recipientes y zonas prioritarias. Difusión: educación sobre signos de alarma y demostraciones prácticas (intervención vivencial). Ética: participación informada y pertinencia cultural al entrar a las viviendas; es prevención primaria (eliminar criaderos = evitar que aparezca la enfermedad)."]]},
+ {n:"Caso B · Documento",tags:"Diagnóstico laboral · Riesgo ergonómico · Priorización · Objetivo con plazo · Evaluación sin atribuir causalidad",h:"Prevención de molestias musculoesqueléticas en una oficina",ctx:"Se reciben reportes de molestias cervicales y lumbares. Se propone una intervención que combine evaluación ergonómica, participación de trabajadores y ajustes en el entorno.",qs:[
+  ["¿Cómo se hizo el diagnóstico y qué se priorizó?","Diagnóstico: observación de tareas, consulta confidencial y revisión de incidentes o reportes disponibles. Prioridad: puestos con exposición repetida y mobiliario no ajustable."],
+  ["¿Cuál fue el objetivo y las actividades?","Objetivo: en tres meses, evaluar los puestos priorizados y atender las recomendaciones de mayor prioridad conforme a recursos y controles. Actividades: evaluación ergonómica competente, ajuste de estaciones, capacitación práctica, pausas organizadas y seguimiento."],
+  ["¿Cómo se evaluó?","Puestos evaluados, recomendaciones implementadas, participación y tendencia de reportes, sin atribuir causalidad sin evaluación adecuada."],
+  ["Aplica el temario: riesgo, prevención, indicadores y ética en este caso","Es el riesgo ergonómico y musculoesquelético del ámbito laboral: la primera medida es reducir el riesgo en su origen (ajustar mobiliario y estaciones), además de capacitar. Indicadores: de proceso (puestos evaluados, participación en capacitación) y de resultado (recomendaciones implementadas, tendencia de reportes). Ética: la consulta a trabajadores es confidencial y se protege su información, como pide el documento."]]},
+ {n:"Caso 1 · Presentación",tags:"Árbol de problemas · Árbol de objetivos · Marco lógico · Promoción · Prevención en 3 niveles · Evaluación en 4 tipos",h:"Prevención de Diabetes Mellitus Tipo 2 en colonia periférica",ctx:"Programa comunitario en una colonia periférica con alta prevalencia de diabetes, para reducir incidencia y complicaciones durante 2026–2027. Objetivo estratégico: reducir incidencia y complicaciones de DM2.",qs:[
+  ["¿Cuáles son las acciones principales?","Tamizajes itinerantes de glucosa en zonas de alta vulnerabilidad; talleres mensuales de educación nutricional y actividad física; seguimiento de enfermería a pacientes con riesgo elevado."],
+  ["Arma su árbol de problemas y de objetivos","Problemas — problema central: alta prevalencia de DM2; causas raíz: sedentarismo, desconocimiento nutricional, apego irregular al tratamiento; efectos: pie diabético, insuficiencia renal, hospitalizaciones frecuentes. Objetivos — promover estilos de vida saludables y adherencia terapéutica; medios: educación nutricional, tamizajes itinerantes, seguimiento de enfermería; fines: reducir complicaciones y urgencias hospitalarias."],
+  ["¿Cómo queda su marco lógico y su evaluación?","Fin: disminuir incidencia y morbimortalidad por DM2. Propósito: población con control glucémico adecuado. Componentes: talleres, tamizajes, visitas domiciliarias. Actividades: sesiones mensuales, medición de glucosa, registro y seguimiento. Promoción: “Círculos de Salud”, alfabetización en salud y dietas saludables; prevención primaria, secundaria y terciaria (campañas, tamizajes y talleres para evitar amputaciones). Evaluación: estructura, proceso, resultados e impacto (reducción de urgencias hospitalarias)."],
+  ["Aplica el temario: enfermería, difusión y niveles de prevención en este caso","Papel de enfermería: seguimiento a pacientes con riesgo elevado, educación nutricional y registro/seguimiento (coordinación educativa). Difusión y participación: los “Círculos de Salud” y los talleres mensuales son intervenciones vivenciales y de alfabetización en salud. Niveles: primaria = campañas y educación para evitar la enfermedad; secundaria = tamizajes itinerantes de glucosa (detección temprana); terciaria = talleres y seguimiento para evitar complicaciones como amputaciones."]]},
+ {n:"Caso 2 · Presentación",tags:"Árbol de problemas · Árbol de objetivos · Marco lógico · Promoción laboral · Prevención y rehabilitación · Evaluación",h:"Prevención de trastornos musculoesqueléticos en planta manufacturera",ctx:"Programa laboral de ergonomía. Objetivo estratégico: fortalecer la cultura ergonómica para reducir el ausentismo por lumbalgia y trastornos musculoesqueléticos en el entorno industrial (2026–2027).",qs:[
+  ["¿Cuáles son las acciones principales?","Pausas activas programadas durante la jornada; capacitación biomecánica para levantamiento correcto de cargas; valoraciones posturales trimestrales por enfermería laboral. Meta: reducción de ausentismo e incapacidades por lumbalgia."],
+  ["Arma su árbol de problemas y de objetivos","Problemas — problema central: ausentismo laboral por lumbalgia crónica; causas: malas posturas prolongadas y levantamiento incorrecto de cargas; efectos: incapacidades, baja productividad y costos elevados. Objetivos: educación postural y pausas activas; higiene de columna y técnicas de levantamiento seguro."],
+  ["¿Cómo queda su marco lógico, promoción, prevención y evaluación?","Marco lógico — Fin: reducir ausentismo por trastornos musculoesqueléticos; Propósito: trabajadores con cultura ergonómica activa; Componentes: capacitaciones biomecánicas y valoraciones posturales; Actividades: talleres, supervisión de estaciones y seguimiento trimestral. Promoción: estilos de vida activos, hidratación y reporte temprano de molestias. Prevención: supervisión postural, tamizajes, reubicación y rehabilitación. Evaluación: disminución de incapacidades y ausentismo por lumbalgia."],
+  ["Aplica el temario: objetivo, meta, actividades e indicadores en este caso","Objetivo (qué, quién, dónde, para qué): fortalecer la cultura ergonómica en la planta para reducir el ausentismo por lumbalgia, 2026–2027. Meta (cuantificación): reducción del ausentismo e incapacidades por lumbalgia. Actividades (tareas secuenciales): pausas activas programadas, capacitación biomecánica de levantamiento de cargas y valoraciones posturales trimestrales. Indicadores: proceso = capacitaciones y valoraciones realizadas; impacto = disminución de incapacidades y ausentismo. Enfermería laboral hace las valoraciones posturales y el seguimiento."]]}
+];
+
+var CHAPTERS = [
+ ["00:00","Capítulo 1 · Introducción y conceptos","Por qué planificar es pasar del problema a una respuesta estructurada, viable, participativa y evaluable; ámbito comunitario vs laboral; y las 6 definiciones: planificación, intervención, diagnóstico de necesidades, determinantes sociales, participación social y entorno saludable. Incluye la definición de programa de salud de la presentación."],
+ ["—","Capítulo 2 · Promoción de la salud","Definición completa y sus estrategias: educación para la salud, desarrollo de habilidades personales, entornos saludables y reorientación de servicios; más la versión de la presentación: educación sanitaria, abogacía, alfabetización en salud y entornos favorables."],
+ ["—","Capítulo 3 · Prevención en tres niveles","Primaria, secundaria y terciaria con propósito y ejemplos de ambas fuentes: vacunación, higiene de manos, EPP, control de vectores, tamizajes, presión arterial, glucosa, rehabilitación y adherencia."],
+ ["—","Capítulo 4 · Enfoques y las 8 etapas","Equidad, intercultural, intersectorial, curso de vida y evidencia; y las 8 etapas paso a paso, con los criterios de priorización y el objetivo SMART del documento (12 semanas, 70%, diabetes)."],
+ ["—","Capítulo 5 · Herramientas de la presentación","Planeación estratégica (misión, visión, valores, FODA) vs operativa; árbol de problemas y de objetivos con el ejemplo de sobrepeso en Hermosillo; matriz de marco lógico (fin, propósito, componentes, actividades); y metas, objetivos y actividades con el ejemplo del 20% en 12 meses."],
+ ["—","Capítulo 6 · Ámbitos comunitario y laboral","Las tablas completas de intervenciones: cardiometabólicas, vectores, vacunación, salud sexual, salud mental; y riesgos ergonómico, físico-químico-biológico, psicosocial, crónicas y emergencias. Con los dos ejemplos desarrollados: diabetes en colonia (8 semanas, 75%) y sedentarismo administrativo (10 semanas)."],
+ ["—","Capítulo 7 · Enfermería, indicadores y difusión","Las 8 funciones de enfermería; indicadores de estructura, proceso, cobertura, resultado e impacto (y los 4 tipos de evaluación de la presentación); y difusión: comunicación masiva, liderazgo comunitario e intervenciones vivenciales."],
+ ["—","Capítulo 8 · Los 4 casos y ética","Dengue (6 semanas), oficina musculoesquelética (3 meses), DM2 en colonia periférica y ergonomía en planta manufacturera, con sus árboles y marcos lógicos; y cierre con las 7 consideraciones éticas y las conclusiones del documento."]
+];
+
+var RESUMEN = [
+ ["Las 8 etapas de planificación",[["1. Diagnóstico situacional","Población y contexto, datos epidemiológicos, entrevistas, encuestas, observación, recorridos; riesgos, recursos y servicios."],["2. Priorización","Magnitud, gravedad, vulnerabilidad, factibilidad, percepción comunitaria y posibilidad de reducir el daño; se justifica y se acuerda."],["3. Objetivos","SMART: población, cambio esperado y plazo."],["4. Diseño de actividades","Congruentes con el problema y el nivel preventivo; contenidos, modalidad, frecuencia, responsables, referencia."],["5. Recursos","Personal, materiales, equipo, espacios, transporte, presupuesto, tiempo, alianzas; accesibilidad y contingencias."],["6. Cronograma","Tareas, fechas, responsables y productos verificables."],["7. Ejecución","Informar, consentimientos, actividades; registrar asistencia, incidencias y resultados."],["8. Monitoreo y evaluación","Planeado vs realizado; cobertura, calidad, resultados y dificultades; retroalimentar y ajustar."]]],
+ ["Prevención en tres niveles",[["Primaria","Evitar que aparezca: vacunación, higiene de manos, actividad física, alimentación equilibrada, EPP, control de vectores."],["Secundaria","Detección temprana: tamizajes, presión arterial, glucosa según protocolos, búsqueda intencionada de riesgos."],["Terciaria","Limitar daño: rehabilitación, adherencia terapéutica, autocuidado, seguimiento de crónicas."]]],
+ ["Indicadores (documento) y evaluación (presentación)",[["Estructura","Recursos y condiciones: personal, materiales, espacios / recursos humanos, materiales y financieros."],["Proceso","Talleres impartidos, % de actividades, cronograma / cumplimiento, cobertura y calidad."],["Cobertura","Participantes / población objetivo."],["Resultado (inmediato)","% que mejora conocimientos; logro inmediato de los objetivos."],["Impacto","Cambios sostenidos / cambios a mediano y largo plazo en la salud de la comunidad."]]],
+ ["Marco lógico",[["Fin","Impacto a largo plazo al que contribuye el programa."],["Propósito","Resultado directo al finalizar: cambio de comportamiento o reducción de riesgos."],["Componentes","Bienes/servicios entregados: talleres, consultas de prevención, vacunación."],["Actividades","Tareas con indicadores y medios de verificación."]]],
+ ["Planeación y tríada de la presentación",[["Estratégica","Mediano/largo plazo: misión, visión, valores, FODA."],["Operativa","Corto plazo: acciones concretas con recursos, cronograma y responsables."],["Objetivos","Qué, quién, dónde y para qué; claros, realistas y medibles."],["Metas","Cuantificación exacta en tiempo, cantidad y espacio."],["Actividades","Tareas operativas secuenciales para cumplir las metas."]]]
+];
+</script>
+<script>
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function el(id){return document.getElementById(id);}
+
+/* Temario */
+el('temarioList').innerHTML = TEMARIO.map(function(x){return '<details><summary>'+x[0]+'</summary><ul>'+x[1].map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul></details>';}).join('');
+
+/* ===== Tarjetas ===== */
+var fcDeck = FLASHCARDS.slice(), fcIdx = 0, fcFlipped = false, fcMarks = {}, fcHardOnly = false;
+var temas = ['Todos los temas'].concat(FLASHCARDS.map(function(c){return c.t;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+el('fcFilter').innerHTML = temas.map(function(t){return '<option>'+t+'</option>';}).join('');
+function fcCurrentList(){
+  var f = el('fcFilter').value;
+  var list = fcDeck.filter(function(c){return f==='Todos los temas'||c.t===f;});
+  if(fcHardOnly) list = list.filter(function(c){return fcMarks[FLASHCARDS.indexOf(c)]==='hard';});
+  return list;
+}
+function fcRender(){
+  var list = fcCurrentList();
+  if(!list.length){ el('fcFront').textContent='No hay tarjetas en esta vista. Cambia el filtro o reinicia las marcas.'; el('fcBack').textContent='—'; el('fcTemaF').textContent=''; el('fcTemaB').textContent=''; el('fcCount').textContent='0 tarjetas'; return; }
+  if(fcIdx>=list.length) fcIdx=0;
+  var c = list[fcIdx];
+  el('fcTemaF').textContent = c.t; el('fcTemaB').textContent = c.t;
+  el('fcFront').textContent = c.f; el('fcBack').innerHTML = c.b;
+  el('flashcard').classList.toggle('flipped', fcFlipped);
+  el('fcCount').textContent = 'Tarjeta '+(fcIdx+1)+' de '+list.length+' · Total del mazo: '+FLASHCARDS.length;
+  var known = Object.keys(fcMarks).filter(function(k){return fcMarks[k]==='know';}).length;
+  var hard = Object.keys(fcMarks).filter(function(k){return fcMarks[k]==='hard';}).length;
+  el('fcScore').textContent = '✓ Sé: '+known+' · ✗ Repasar: '+hard;
+  el('fcBar').style.width = (FLASHCARDS.length? (known+hard)/FLASHCARDS.length*100 : 0)+'%';
+}
+el('flashcard').addEventListener('click',function(){fcFlipped=!fcFlipped;fcRender();});
+el('flashcard').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fcFlipped=!fcFlipped;fcRender();}});
+el('fcNext').addEventListener('click',function(){var l=fcCurrentList();if(l.length){fcIdx=(fcIdx+1)%l.length;fcFlipped=false;fcRender();}});
+el('fcPrev').addEventListener('click',function(){var l=fcCurrentList();if(l.length){fcIdx=(fcIdx-1+l.length)%l.length;fcFlipped=false;fcRender();}});
+el('fcShuffle').addEventListener('click',function(){shuffle(fcDeck);fcIdx=0;fcFlipped=false;fcRender();});
+el('fcFilter').addEventListener('change',function(){fcIdx=0;fcFlipped=false;fcRender();});
+function fcMark(kind){var l=fcCurrentList();if(!l.length)return;fcMarks[FLASHCARDS.indexOf(l[fcIdx])]=kind;var ll=fcCurrentList();if(ll.length&&fcIdx>=ll.length)fcIdx=0;else if(ll.length)fcIdx=Math.min(fcIdx+ (fcHardOnly&&kind==='know'?0:1), ll.length-1);if(!fcHardOnly)fcIdx=Math.min(fcIdx,fcCurrentList().length-1);fcFlipped=false;fcRender();}
+el('fcKnow').addEventListener('click',function(){fcMark('know');});
+el('fcDont').addEventListener('click',function(){fcMark('hard');});
+el('fcOnlyHard').addEventListener('click',function(){fcHardOnly=!fcHardOnly;this.textContent=fcHardOnly?'Ver todas':'Ver solo “Repasar”';fcIdx=0;fcFlipped=false;fcRender();});
+el('fcResetMarks').addEventListener('click',function(){fcMarks={};fcRender();});
+fcRender();
+
+/* ===== Quiz ===== */
+var qOrder = shuffle(QUIZ.map(function(_,i){return i;})), qPos=0, qScore=0, qAnswered=false, qWrong=[];
+function quizRender(){
+  var qi = QUIZ[qOrder[qPos]];
+  el('quizTema').textContent = qi.t;
+  el('quizProg').textContent = 'Pregunta '+(qPos+1)+' de '+QUIZ.length+' · Aciertos: '+qScore;
+  el('quizBar').style.width = (qPos/QUIZ.length*100)+'%';
+  el('quizQ').textContent = qi.q;
+  el('quizFb').className='feedback'; el('quizFb').innerHTML='';
+  el('quizNext').disabled = true; qAnswered=false;
+  var opts = qi.o.map(function(txt,i){return {txt:txt,ok:i===qi.c};});
+  shuffle(opts);
+  el('quizOpts').innerHTML='';
+  opts.forEach(function(op){
+    var b=document.createElement('button'); b.className='opt'; b.textContent=op.txt;
+    b.addEventListener('click',function(){
+      if(qAnswered)return; qAnswered=true;
+      var all=el('quizOpts').querySelectorAll('.opt');
+      all.forEach(function(x){x.disabled=true;});
+      if(op.ok){b.classList.add('correct');qScore++;}
+      else{b.classList.add('wrong');all.forEach(function(x){if(x.textContent===qi.o[qi.c])x.classList.add('correct');});qWrong.push(qi);}
+      var fb=el('quizFb'); fb.className='feedback show '+(op.ok?'ok':'bad');
+      fb.innerHTML='<strong>'+(op.ok?'✓ Correcto. ':'✗ No exactamente. ')+'</strong>'+qi.e;
+      el('quizNext').disabled=false;
+      el('quizNext').textContent = (qPos===QUIZ.length-1)?'Ver mi resultado →':'Siguiente →';
+    });
+    el('quizOpts').appendChild(b);
+  });
+}
+el('quizNext').addEventListener('click',function(){
+  if(qPos<QUIZ.length-1){qPos++;quizRender();}
+  else{
+    el('quizPlay').classList.add('hidden'); el('quizEnd').classList.remove('hidden');
+    var pct=Math.round(qScore/QUIZ.length*100);
+    el('quizScore').textContent=qScore+' / '+QUIZ.length+' · '+pct+'%';
+    el('quizMsg').textContent = pct>=90?'¡Excelente! Dominas el contenido de ambas fuentes.':pct>=70?'Muy bien. Repasa los temas de abajo y quedas listo/a.':pct>=50?'Vas a la mitad: vuelve a las tarjetas de los temas de abajo y reintenta.':'A repasar: empieza por las tarjetas y el podcast, y vuelve a intentarlo.';
+    if(qWrong.length){
+      var byTema={}; qWrong.forEach(function(w){byTema[w.t]=(byTema[w.t]||0)+1;});
+      el('quizReview').innerHTML='<p><strong>Temas a repasar:</strong> '+Object.keys(byTema).map(function(k){return k+' ('+byTema[k]+')';}).join(' · ')+'</p>'+qWrong.map(function(w){return '<p style="border-top:1px solid var(--line);padding-top:8px"><strong>'+w.q+'</strong><br><span style="color:var(--muted)">Respuesta correcta: '+w.o[w.c]+'. '+w.e+'</span></p>';}).join('');
+    } else el('quizReview').innerHTML='<p>Sin errores. 🎉</p>';
+  }
+});
+el('quizRestart').addEventListener('click',function(){
+  qOrder=shuffle(QUIZ.map(function(_,i){return i;}));qPos=0;qScore=0;qWrong=[];
+  el('quizEnd').classList.add('hidden');el('quizPlay').classList.remove('hidden');quizRender();
+});
+quizRender();
+
+/* ===== Ruleta ===== */
+var wheelTemas = TEMARIO.map(function(x){return x[0].replace(/^[0-9]+ · /,'');});
+var wheelColors = ['#0d7377','#c97b1e','#2e7d4f','#7a4a8c','#b3402e','#1f6f8b','#8a6d1e','#3f7a4e','#a04a6d','#4a6fa0','#6d8a1e','#8c5a2e','#2e6d7a','#9c3d54','#557a2e','#6b4a8c'];
+var cv = el('wheel'), ctx = cv.getContext('2d'), spinning=false, wheelAngle=0;
+function drawWheel(){
+  var n=wheelTemas.length, R=320, cx=320, cy=320;
+  ctx.clearRect(0,0,640,640);
+  for(var i=0;i<n;i++){
+    var a0=(i/n)*Math.PI*2 - Math.PI/2, a1=((i+1)/n)*Math.PI*2 - Math.PI/2;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R,a0,a1);ctx.closePath();
+    ctx.fillStyle=wheelColors[i%wheelColors.length];ctx.fill();
+    ctx.strokeStyle='#fffdf8';ctx.lineWidth=3;ctx.stroke();
+    ctx.save();ctx.translate(cx,cy);ctx.rotate((a0+a1)/2);ctx.textAlign='right';ctx.fillStyle='#fff';
+    ctx.font='bold 25px "Public Sans", sans-serif';
+    var label=wheelTemas[i]; if(label.length>22)label=label.slice(0,21)+'…';
+    ctx.fillText(label,R-18,9);ctx.restore();
+  }
+}
+drawWheel();
+el('spinBtn').addEventListener('click',function(){
+  if(spinning)return; spinning=true; el('spinBtn').disabled=true; el('rouletteOut').innerHTML='';
+  var idx=Math.floor(Math.random()*wheelTemas.length);
+  var n=wheelTemas.length, seg=360/n;
+  var target = 360*6 + (360 - (idx*seg + seg/2));
+  wheelAngle += target;
+  cv.style.transform='rotate('+wheelAngle+'deg)';
+  setTimeout(function(){
+    spinning=false; el('spinBtn').disabled=false;
+    var temaNombre = wheelTemas[idx];
+    var KEYS = [["Conceptos"],["Promoción"],["Prevención"],["Enfoques"],["Etapas"],["SMART"],["Planeación"],["Árboles"],["Marco lógico"],["Metas y objetivos"],["Comunitario"],["Laboral"],["Enfermería"],["Indicadores"],["Difusión"],["Casos","Ética"]];
+    var keys = KEYS[idx]||[];
+    var preguntas = QUIZ.filter(function(q){return keys.indexOf(q.t)>=0;});
+    if(!preguntas.length){
+      var cards = FLASHCARDS.filter(function(c){return keys.indexOf(c.t)>=0;});
+      if(cards.length){ var c=cards[Math.floor(Math.random()*cards.length)];
+        el('rouletteOut').innerHTML='<div style="text-align:left"><span class="chip">'+c.t+'</span><p class="quiz-q">'+c.f+'</p><button class="btn secondary" id="rShow">Ver respuesta</button><div class="feedback" id="rFb">'+c.b+'</div></div>';
+      } else {
+        el('rouletteOut').innerHTML='<div style="text-align:left"><span class="chip">'+temaNombre+'</span><p class="quiz-q">Tema: '+temaNombre+'</p><p style="color:var(--muted)">Repásalo en las tarjetas y en el temario: todo su contenido está ahí, tal cual viene en tus fuentes.</p></div>'; return;
+      }
+    } else {
+      var q=preguntas[Math.floor(Math.random()*preguntas.length)];
+      el('rouletteOut').innerHTML='<div style="text-align:left"><span class="chip">'+q.t+'</span><p class="quiz-q">'+q.q+'</p><button class="btn secondary" id="rShow">Ver respuesta</button><div class="feedback" id="rFb"><strong>Respuesta correcta: '+q.o[q.c]+'.</strong><br>'+q.e+'</div></div>';
+    }
+    var btn=el('rShow'); if(btn)btn.addEventListener('click',function(){el('rFb').classList.add('show');this.disabled=true;});
+  },4400);
+});
+
+/* ===== Podcast capítulos ===== */
+el('chapterList').innerHTML = CHAPTERS.map(function(c){return '<li><span class="time">'+c[0]+'</span><div><strong>'+c[1]+'</strong><p>'+c[2]+'</p></div></li>';}).join('');
+
+/* ===== Memorama (43 pares, rondas de 8: cubre los 16 temas) ===== */
+var MEMO_PER_ROUND = 8;
+var memoRounds = Math.ceil(MEMO.length / MEMO_PER_ROUND);
+var memoRound = 0, memoCards = [], memoOpen = [], memoLock = false, memoTriesN = 0, memoDoneTotal = 0, memoRoundFound = 0;
+function memoBuild(){
+  var slice = MEMO.slice(memoRound*MEMO_PER_ROUND, memoRound*MEMO_PER_ROUND + MEMO_PER_ROUND);
+  el('memoRoundLabel').textContent = 'Ronda '+(memoRound+1)+' de '+memoRounds;
+  el('memoFound').textContent = memoDoneTotal+' / '+MEMO.length;
+  el('memoNextRound').textContent = (memoRound===memoRounds-1) ? '↻ Volver a la ronda 1' : 'Siguiente ronda →';
+  memoCards=[]; slice.forEach(function(p,i){ memoCards.push({pair:i,txt:p[0]}); memoCards.push({pair:i,txt:p[1]}); });
+  shuffle(memoCards); memoOpen=[]; memoLock=false; memoRoundFound=0;
+  var g=el('memoGrid'); g.innerHTML='';
+  memoCards.forEach(function(card,i){
+    var d=document.createElement('div'); d.className='memo-cell'; d.textContent='❓'; d.setAttribute('role','button'); d.setAttribute('tabindex','0');
+    function flip(){
+      if(memoLock||card.done||memoOpen.indexOf(i)>=0)return;
+      d.classList.add('open'); d.textContent=card.txt; memoOpen.push(i);
+      if(memoOpen.length===2){
+        memoTriesN++; el('memoTries').textContent=memoTriesN; memoLock=true;
+        var a=memoCards[memoOpen[0]], b=memoCards[memoOpen[1]], cells=g.children;
+        if(a.pair===b.pair){ setTimeout(function(){ [memoOpen[0],memoOpen[1]].forEach(function(k){cells[k].classList.add('done');memoCards[k].done=true;}); memoOpen=[]; memoLock=false; memoRoundFound++; memoDoneTotal++; el('memoFound').textContent=memoDoneTotal+' / '+MEMO.length; if(memoDoneTotal===MEMO.length)el('memoWin').classList.remove('hidden'); },450); }
+        else{ setTimeout(function(){ [memoOpen[0],memoOpen[1]].forEach(function(k){cells[k].classList.remove('open');cells[k].textContent='❓';}); memoOpen=[]; memoLock=false; },950); }
+      }
+    }
+    d.addEventListener('click',flip);
+    d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
+    g.appendChild(d);
+  });
+}
+el('memoRestart').addEventListener('click',function(){ memoDoneTotal -= memoRoundFound; memoBuild(); });
+el('memoNextRound').addEventListener('click',function(){ memoRound = (memoRound+1)%memoRounds; if(memoRound===0){memoDoneTotal=0;el('memoWin').classList.add('hidden');} memoBuild(); });
+memoBuild();
+
+/* ===== Casos ===== */
+el('casosList').innerHTML = CASOS.map(function(c){
+  return '<div class="card caso"><span class="chip">'+c.n+'</span><h3 style="margin-top:8px">'+c.h+'</h3><p style="font-size:.85rem;color:var(--teal-dark);margin:0 0 6px"><strong>Practicas:</strong> '+c.tags+'</p><p class="ctx">'+c.ctx+'</p>'+
+  c.qs.map(function(q){return '<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>';}).join('')+'</div>';
+}).join('');
+
+/* ===== Resumen ===== */
+el('resumenTablas').innerHTML = RESUMEN.map(function(tb){
+  return '<h3 style="margin:18px 0 8px;font-size:1.08rem">'+tb[0]+'</h3><div class="tbl-wrap"><table><tbody>'+
+  tb[1].map(function(r){return '<tr><th style="width:34%">'+r[0]+'</th><td>'+r[1]+'</td></tr>';}).join('')+'</tbody></table></div>';
+}).join('');
+</script>
+</body>
+</html>
