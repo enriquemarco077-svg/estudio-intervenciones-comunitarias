@@ -121,6 +121,8 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:v
 /* Juegos (canvas) */
 .game-wrap{position:relative}
 canvas.game{display:block;width:100%;height:auto;background:var(--surface2);border:1px solid var(--line);border-radius:12px;touch-action:none}
+.tt-mini{position:absolute;top:8px;right:8px;width:150px;height:112px;border:2px solid rgba(28,42,38,.55);border-radius:8px;background:#efe9db;z-index:6;box-shadow:var(--shadow)}
+@media(max-width:480px){.tt-mini{width:118px;height:88px}}
 .game-hud{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 10px;font-size:.92rem}
 .game-hud b{color:var(--teal-dark)}
 .dpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,52px);gap:6px;justify-content:center;margin-top:12px}
@@ -290,7 +292,7 @@ canvas.game{display:block;width:100%;height:auto;background:var(--surface2);bord
 
 <section id="territorio">
   <div class="sec-head"><span class="num">8</span><h2>Territorio de colores</h2></div>
-  <p class="sec-sub">Pinta y roba territorio estilo paper.io: sales de tu zona dejando una estela, y al regresar todo lo que encierres se vuelve tuyo. La regla de oro es la estela: si un bot cruza tu estela antes de que cierres el territorio, <strong>mueres y pierdes una vida</strong> — y tú puedes hacer exactamente lo mismo: cruza la estela de un bot y <strong>el bot muere y pierde todo su territorio</strong>. Pero ojo: chocar <strong>tu propia estela ya no te mata</strong> — al contrario, cierras el lazo y <strong>todo lo que quede dentro se pinta de tu color</strong>. El mapa ahora es más grande que la pantalla y <strong>la cámara te sigue</strong> mientras te mueves. Y cada bot juega a su manera, como los fantasmas de Pac-Man: <strong>Dengue es el cazador</strong> y va tras de ti y de tu estela; <strong>Estrés es el expansionista</strong>, se aleja mucho para robar zonas grandes; y <strong>Sedentarismo es el casero</strong>, se queda cerca de su zona y regresa pronto. Ninguno se queda atorado contra las paredes: si se topa con una, gira y sigue pintando. Cada cierto tiempo aparece un ítem en el mapa: al recogerlo te sale una pregunta del temario — si aciertas te llevas el poder (💣 bomba de pintura, ⚡ velocidad, 🛡 escudo, ↔ estela ancha, ❤ vida extra, ❄️ bots congelados, 🌱 expansión o 🌀 teletransporte); si fallas, pierdes un pedazo de tu territorio o te cae un nerf. Antes de jugar, personaliza tu monito: nombre, color y forma. Gana quien tenga más territorio cuando se acabe el tiempo.</p>
+  <p class="sec-sub">Pinta y roba territorio estilo paper.io: sales de tu zona dejando una estela, y al regresar todo lo que encierres se vuelve tuyo. La regla de oro es la estela: si un bot cruza tu estela antes de que cierres el territorio, <strong>mueres y pierdes una vida</strong> — y tú puedes hacer exactamente lo mismo: cruza la estela de un bot y <strong>el bot muere y pierde todo su territorio</strong>. Pero ojo: chocar <strong>tu propia estela ya no te mata</strong> — al contrario, cierras el lazo y <strong>todo lo que quede dentro se pinta de tu color</strong>. El mapa es <strong>mucho más grande</strong> que la pantalla y <strong>la cámara te sigue</strong> mientras te mueves; en la esquina del tablero tienes un <strong>minimapa</strong> donde se ven el territorio y la posición de todos en todo momento, con un recuadro que marca lo que la cámara está mostrando. Y cada bot juega a su manera, como los fantasmas de Pac-Man: <strong>Dengue es el cazador</strong> y va tras de ti y de tu estela; <strong>Estrés es el expansionista</strong>, se aleja mucho para robar zonas grandes; y <strong>Sedentarismo es el casero</strong>, se queda cerca de su zona y regresa pronto. Ahora son <strong>cinco bots</strong>: se suman <strong>Chikungunya, el explorador</strong>, que cruza el mapa entero hacia metas lejanas para abrir territorio nuevo, e <strong>Insomnio</strong>, un segundo cazador que también va tras de ti. Todos hacen vueltas largas por todo el mapa para encerrar zonas grandes, y ninguno se queda atorado contra las paredes: si se topa con una, gira y sigue pintando. Cada cierto tiempo aparece un ítem en el mapa: al recogerlo te sale una pregunta del temario — si aciertas te llevas el poder (💣 bomba de pintura, ⚡ velocidad, 🛡 escudo, ↔ estela ancha, ❤ vida extra, ❄️ bots congelados, 🌱 expansión o 🌀 teletransporte); si fallas, pierdes un pedazo de tu territorio o te cae un nerf. Antes de jugar, personaliza tu monito: nombre, color y forma. Gana quien tenga más territorio cuando se acabe el tiempo.</p>
   <div class="card">
     <div style="border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px;background:var(--surface2)">
       <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
@@ -308,7 +310,7 @@ canvas.game{display:block;width:100%;height:auto;background:var(--surface2);bord
     <div class="fs-zone" id="ttStage">
     <div class="game-hud"><span>Tu territorio: <b id="ttPct">0%</b></span><span>Tiempo: <b id="ttTime">90</b></span><span>Vidas: <b id="ttLives">3</b></span><span>Aciertos: <b id="ttRight">0</b></span><span>Fallos: <b id="ttWrongN">0</b></span></div>
     <div class="game-hud" id="ttBoard" style="margin-top:-4px"></div>
-    <div class="game-wrap"><canvas class="game" id="ttCanvas" width="720" height="540"></canvas></div>
+    <div class="game-wrap"><canvas class="game" id="ttCanvas" width="720" height="540"></canvas><canvas id="ttMini" class="tt-mini" width="240" height="180" role="img" aria-label="Minimapa: territorio y posición de todos los jugadores"></canvas></div>
     <div class="tt-controls">
       <div>
         <div class="joy" id="ttJoy" role="application" aria-label="Joystick: arrastra para mover a tu monito"><div class="joy-knob" id="ttJoyKnob"></div></div>
@@ -1017,7 +1019,7 @@ document.addEventListener('keyup',function(e){
 bkBuildLevel(); bkHud(); bkDraw();
 
 /* ===== Juego 8: Territorio de colores ===== */
-var TT_C=72, TT_R=54, TT_CELL=15, TT_W=720, TT_H=540, TT_N=TT_C*TT_R;
+var TT_C=120, TT_R=90, TT_CELL=15, TT_W=720, TT_H=540, TT_N=TT_C*TT_R;
 var ttCamX=0, ttCamY=0;
 var ttCv=el('ttCanvas'), ttCtx=ttCv.getContext('2d');
 var ttState='idle', ttOwner=[], ttTrailGrid=[], ttEnts=[], ttItem=null, ttItemTimer=6;
@@ -1028,7 +1030,7 @@ var ttColor='#0d7377', ttShape='circle', ttName='Tú';
 var TT_COLORS=[['#0d7377','Turquesa'],['#1f6f8b','Azul'],['#2e7d4f','Verde'],['#c2517f','Rosa'],['#35507a','Marino'],['#4a5aa0','Índigo']];
 var TT_SHAPES=[['circle','●'],['square','■'],['triangle','▲'],['diamond','◆'],['star','★']];
 /* Cada bot juega a su manera, como los fantasmas de Pac-Man: Dengue caza, Estrés se expande, Sedentarismo se queda en casa */
-var TT_BOTS=[['Dengue','#b3402e','cazador'],['Estrés','#c97b1e','expansionista'],['Sedentarismo','#6d8a1e','casero']];
+var TT_BOTS=[['Dengue','#b3402e','cazador'],['Estrés','#c97b1e','expansionista'],['Sedentarismo','#6d8a1e','casero'],['Chikungunya','#7a4a9e','explorador'],['Insomnio','#2a7f8f','cazador']];
 var TT_ITEMS=[['bomb','💣 Bomba de pintura','💣'],['speed','⚡ Velocidad','⚡'],['shield','🛡 Escudo de estela','🛡'],['wide','↔ Estela ancha','↔'],['life','❤ Vida extra','❤'],['freeze','❄️ Bots congelados','❄️'],['expand','🌱 Expansión','🌱'],['tele','🌀 Teletransporte','🌀']];
 function ttDrawShape(c,x,y,r,color,shape){
   c.beginPath();
@@ -1074,10 +1076,10 @@ el('ttName').addEventListener('input',function(){
 });
 function ttMakeEnt(id,name,color,hx,hy,hdx,hdy,isPlayer,style){
   var sp=7.4;
-  if(!isPlayer){ sp = style==='cazador'? 6.7 : style==='casero'? 5.9 : 6.4; }
+  if(!isPlayer){ sp = style==='cazador'? 7.0 : style==='casero'? 6.3 : 6.9; }
   return {id:id, name:name, color:color, x:hx+0.5, y:hy+0.5, homeX:hx, homeY:hy, homeDX:hdx, homeDY:hdy,
     dir:{x:hdx,y:hdy}, speed:sp, trail:[], alive:true, respawn:0, isPlayer:!!isPlayer, style:style||'',
-    steps:0, target:8, mode:'out', shieldT:0, wideT:0, lcx:hx, lcy:hy, stuckT:0};
+    steps:0, target:8, mode:'out', shieldT:0, wideT:0, lcx:hx, lcy:hy, stuckT:0, goalX:-1, goalY:-1, backSteps:0};
 }
 function ttClaimBlock(cx,cy,id){
   for(var y=cy-2;y<=cy+2;y++) for(var x=cx-2;x<=cx+2;x++){
@@ -1088,7 +1090,8 @@ function ttSetup(){
   ttOwner=[]; ttTrailGrid=[]; for(var i=0;i<TT_N;i++){ ttOwner.push(-1); ttTrailGrid.push(-1); }
   ttEnts=[];
   ttEnts.push(ttMakeEnt(0,ttName,ttColor,4,TT_R-5,1,0,true)); ttClaimBlock(4,TT_R-5,0);
-  var spots=[[4,4,1,0],[TT_C-5,4,0,1],[TT_C-5,TT_R-5,-1,0]];
+  var midX=(TT_C/2)|0;
+  var spots=[[4,4,1,0],[TT_C-5,4,0,1],[TT_C-5,TT_R-5,-1,0],[midX,4,0,1],[midX,TT_R-5,0,-1]];
   TT_BOTS.forEach(function(b,i){ var s=spots[i]; ttEnts.push(ttMakeEnt(i+1,b[0],b[1],s[0],s[1],s[2],s[3],false,b[2])); ttClaimBlock(s[0],s[1],i+1); });
   ttCamX=Math.max(0,Math.min(TT_C*TT_CELL-TT_W, ttEnts[0].x*TT_CELL-TT_W/2));
   ttCamY=Math.max(0,Math.min(TT_R*TT_CELL-TT_H, ttEnts[0].y*TT_CELL-TT_H/2));
@@ -1182,13 +1185,22 @@ function ttBotDirs(e,cx,cy,allowReverse){
   });
 }
 function ttBotThink(e,cx,cy){
-  var onOwn=ttOwner[cy*TT_C+cx]===e.id;
-  if(onOwn && !e.trail.length){
-    e.mode='out'; e.steps=0;
-    if(e.style==='cazador') e.target=9+Math.floor(Math.random()*7);
-    else if(e.style==='expansionista') e.target=15+Math.floor(Math.random()*10);
-    else if(e.style==='casero') e.target=4+Math.floor(Math.random()*4);
-    else e.target=6+Math.floor(Math.random()*9);
+  if(e.mode!=='out' && !e.trail.length){
+    e.mode='out'; e.steps=0; e.backSteps=0;
+    if(e.style==='cazador') e.target=16+Math.floor(Math.random()*11);
+    else if(e.style==='expansionista') e.target=30+Math.floor(Math.random()*19);
+    else if(e.style==='explorador') e.target=22+Math.floor(Math.random()*15);
+    else if(e.style==='casero') e.target=6+Math.floor(Math.random()*6);
+    else e.target=10+Math.floor(Math.random()*10);
+    if(e.style==='explorador'){
+      /* Chikungunya elige una meta lejana (a más de 30 celdas) y cruza el mapa hacia ella */
+      e.goalX=cx; e.goalY=cy;
+      for(var gt=0;gt<24;gt++){
+        var gx=3+Math.floor(Math.random()*(TT_C-6)), gy=3+Math.floor(Math.random()*(TT_R-6));
+        e.goalX=gx; e.goalY=gy;
+        if((gx-cx)*(gx-cx)+(gy-cy)*(gy-cy)>900) break;
+      }
+    }
   }
   var opts=ttBotDirs(e,cx,cy,false);
   if(!opts.length) opts=ttBotDirs(e,cx,cy,true);
@@ -1203,7 +1215,7 @@ function ttBotThink(e,cx,cy){
     var wantBack=e.trail.length>=e.target;
     if(e.style==='casero'){
       var dhx=cx-e.homeX, dhy=cy-e.homeY;
-      if(dhx*dhx+dhy*dhy>49) wantBack=true; /* el casero no se aleja más de ~7 celdas de su zona */
+      if(dhx*dhx+dhy*dhy>144) wantBack=true; /* el casero no se aleja más de ~12 celdas de su zona */
     }
     if(!wantBack){
       var pick=null;
@@ -1217,6 +1229,10 @@ function ttBotThink(e,cx,cy){
       } else if(e.style==='expansionista'){
         /* Estrés se aleja lo más posible de su territorio para robar zonas grandes */
         pick=choose(function(d){ var nx=cx+d.x, ny=cy+d.y; return Math.sqrt(ttDistToOwn(e.id,nx,ny)) + ((d.x===e.dir.x&&d.y===e.dir.y)?3:0); });
+      } else if(e.style==='explorador'){
+        /* Chikungunya cruza el mapa hacia su meta lejana; al llegar elige otra y sigue abriendo territorio */
+        if(e.goalX<0 || ((cx-e.goalX)*(cx-e.goalX)+(cy-e.goalY)*(cy-e.goalY))<9){ e.goalX=3+Math.floor(Math.random()*(TT_C-6)); e.goalY=3+Math.floor(Math.random()*(TT_R-6)); }
+        pick=choose(function(d){ var nx=cx+d.x, ny=cy+d.y; return -((nx-e.goalX)*(nx-e.goalX)+(ny-e.goalY)*(ny-e.goalY))*0.6 + ((d.x===e.dir.x&&d.y===e.dir.y)?2:0); });
       } else if(e.style==='casero'){
         /* Sedentarismo deambula, pero siempre cerca de su casa */
         pick=choose(function(d){ var nx=cx+d.x, ny=cy+d.y; var dd=(nx-e.homeX)*(nx-e.homeX)+(ny-e.homeY)*(ny-e.homeY); return -dd*0.15 + ((d.x===e.dir.x&&d.y===e.dir.y)?1.5:0); });
@@ -1226,11 +1242,16 @@ function ttBotThink(e,cx,cy){
       if(pick) e.dir=pick;
       return;
     }
-    e.mode='back';
+    e.mode='back'; e.backSteps=0;
   }
   if(e.mode==='back'){
+    e.backSteps++;
+    if(e.backSteps>70){
+      /* Lleva demasiado tiempo regresando (posible oscilación entre dos celdas): gira a una dirección válida al azar para destrabarse */
+      e.dir=opts[Math.floor(Math.random()*opts.length)]; e.backSteps=0; return;
+    }
     var best=null, bd=1e18;
-    opts.forEach(function(d){ var dist=ttDistToOwn(e.id,cx+d.x,cy+d.y); if(dist<bd){ bd=dist; best=d; } });
+    opts.forEach(function(d){ var dist=ttDistToOwn(e.id,cx+d.x,cy+d.y)+Math.random()*6; if(dist<bd){ bd=dist; best=d; } });
     if(best) e.dir=best;
   }
 }
@@ -1239,7 +1260,11 @@ function ttEnterCell(e,cx,cy){
   var tg=ttTrailGrid[idx];
   if(tg>=0 && tg!==e.id) ttKill(ttEnts[tg], e);
   if(!e.alive || ttState!=='play')return;
-  if(ttOwner[idx]===e.id){ if(e.trail.length) ttClose(e); return; }
+  if(ttOwner[idx]===e.id){
+    if(e.trail.length) ttClose(e);
+    else if(!e.isPlayer && e.mode!=='out') ttBotThink(e,cx,cy); /* ya cerró su vuelta y está en casa sin estela: que decida la siguiente salida en vez de quedarse pegado a su zona */
+    return;
+  }
   if(tg===e.id){
     var L=e.trail.length;
     if(e.trail[L-1]===idx || e.trail[L-2]===idx) return; /* es la celda de la que viene, no cuenta */
@@ -1399,7 +1424,7 @@ function ttUpdate(dt){
   if(!ttItem){ ttItemTimer-=dt; if(ttItemTimer<=0){ ttSpawnItem(); ttItemTimer=9; } }
   for(var i=0;i<ttEnts.length;i++){
     var e=ttEnts[i];
-    if(!e.alive){ e.respawn-=dt; if(e.respawn<=0){ e.alive=true; e.x=e.homeX+0.5; e.y=e.homeY+0.5; e.dir={x:e.homeDX,y:e.homeDY}; e.trail=[]; e.mode='out'; e.lcx=e.homeX; e.lcy=e.homeY; e.stuckT=0; ttClaimBlock(e.homeX,e.homeY,e.id); } continue; }
+    if(!e.alive){ e.respawn-=dt; if(e.respawn<=0){ e.alive=true; e.x=e.homeX+0.5; e.y=e.homeY+0.5; e.dir={x:e.homeDX,y:e.homeDY}; e.trail=[]; e.mode='out'; e.backSteps=0; e.goalX=-1; e.goalY=-1; e.lcx=e.homeX; e.lcy=e.homeY; e.stuckT=0; ttClaimBlock(e.homeX,e.homeY,e.id); } continue; }
     if(!e.isPlayer && ttFreezeT>0) continue;
     if(e.isPlayer && ttFrozenT>0) continue;
     ttMove(e,dt);
@@ -1492,6 +1517,28 @@ function ttDraw(){
   if(ttState==='idle'){ ttCtx.fillStyle='rgba(28,42,38,.72)'; ttCtx.fillRect(0,0,TT_W,TT_H); ttCtx.fillStyle='#fff'; ttCtx.font='bold 26px "Lora",serif'; ttCtx.textAlign='center'; ttCtx.fillText('Territorio de colores', TT_W/2, TT_H/2-8); ttCtx.font='17px "Public Sans",sans-serif'; ttCtx.fillText('Personaliza tu monito y pulsa ▶ Jugar', TT_W/2, TT_H/2+24); }
   else if(ttState==='pause'){ ttCtx.fillStyle='rgba(28,42,38,.55)'; ttCtx.fillRect(0,0,TT_W,TT_H); ttCtx.fillStyle='#fff'; ttCtx.font='bold 24px "Lora",serif'; ttCtx.textAlign='center'; ttCtx.fillText('En pausa', TT_W/2, TT_H/2); }
   else if(ttState==='quiz'){ ttCtx.fillStyle='rgba(28,42,38,.45)'; ttCtx.fillRect(0,0,TT_W,TT_H); ttCtx.fillStyle='#fff'; ttCtx.font='bold 22px "Lora",serif'; ttCtx.textAlign='center'; ttCtx.fillText('¡Ítem recogido! Contesta la pregunta 👇', TT_W/2, TT_H/2); }
+  ttDrawMini();
+}
+/* Minimapa: todo el territorio, las estelas, el ítem, la posición de cada jugador y el recuadro de la cámara */
+var ttMiniCtx=el('ttMini').getContext('2d');
+function ttDrawMini(){
+  if(!ttEnts.length) return;
+  var c=ttMiniCtx, sx=240/TT_C, sy=180/TT_R, x, y, i;
+  c.fillStyle='#efe9db'; c.fillRect(0,0,240,180);
+  for(y=0;y<TT_R;y++) for(x=0;x<TT_C;x++){
+    i=y*TT_C+x;
+    if(ttOwner[i]>=0 && ttEnts[ttOwner[i]]){ c.globalAlpha=0.6; c.fillStyle=ttEnts[ttOwner[i]].color; c.fillRect(x*sx,y*sy,sx+0.6,sy+0.6); }
+    else if(ttTrailGrid[i]>=0 && ttEnts[ttTrailGrid[i]]){ c.globalAlpha=1; c.fillStyle=ttEnts[ttTrailGrid[i]].color; c.fillRect(x*sx,y*sy,sx+0.6,sy+0.6); }
+  }
+  c.globalAlpha=1;
+  if(ttItem){ c.fillStyle='#c97b1e'; c.beginPath(); c.arc(ttItem.x*sx+sx/2, ttItem.y*sy+sy/2, 3.5, 0, Math.PI*2); c.fill(); }
+  c.strokeStyle='rgba(28,42,38,.6)'; c.lineWidth=1.5;
+  c.strokeRect(ttCamX/TT_CELL*sx, ttCamY/TT_CELL*sy, TT_W/TT_CELL*sx, TT_H/TT_CELL*sy);
+  ttEnts.forEach(function(e){
+    if(!e.alive)return;
+    c.beginPath(); c.arc(e.x*sx, e.y*sy, e.isPlayer?5:4, 0, Math.PI*2);
+    c.fillStyle=e.color; c.fill(); c.strokeStyle='#fff'; c.lineWidth=2; c.stroke();
+  });
 }
 function ttLoop(ts){
   if(ttState==='idle'||ttState==='over')return;
@@ -1506,7 +1553,7 @@ function ttGameOver(reason){
   var rows=ttEnts.map(function(e){ return {e:e,p:ttPct(e.id)}; }).sort(function(a,b){return b.p-a.p;});
   var pos=0; rows.forEach(function(r,i){ if(r.e.id===0)pos=i+1; });
   var mine=ttPct(0);
-  el('ttScore').textContent=mine.toFixed(1)+'% de territorio · Lugar '+pos+' de 4';
+  el('ttScore').textContent=mine.toFixed(1)+'% de territorio · Lugar '+pos+' de '+ttEnts.length;
   el('ttMsg').textContent=reason+' Tabla final: '+rows.map(function(r){return r.e.name+' '+r.p.toFixed(1)+'%';}).join(' · ')+'. Aciertos: '+ttRight+' · Fallos: '+ttWrong+'. '+(pos===1&&ttLives>0?'🏆 ¡Ganaste! Pintaste más que todos los bots.':'La próxima partida pinta más y cuida tu estela.');
   el('ttReview').innerHTML=gameReviewHTML(ttWrongList);
   el('ttEnd').classList.remove('hidden');
