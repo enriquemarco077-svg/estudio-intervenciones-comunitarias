@@ -133,12 +133,10 @@ canvas.game{display:block;width:100%;height:auto;background:var(--surface2);bord
 .joy-knob{position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;background:var(--teal);transform:translate(-50%,-50%);box-shadow:var(--shadow);pointer-events:none}
 .fx-banner{margin-top:10px;padding:11px 12px;border-radius:10px;font-weight:800;font-size:1.05rem;text-align:center;background:var(--surface);border:2px solid currentColor}
 .fs-zone{border-radius:12px}
-.fs-zone:fullscreen{background:var(--bg);padding:14px;overflow:auto}
-#bkStage:fullscreen canvas.game{width:min(97vw,118vh);margin:0 auto}
-#ttStage:fullscreen canvas.game{width:min(97vw,100vh);margin:0 auto}
-.fs-zone.fakefs{position:fixed;inset:0;z-index:80;background:var(--bg);padding:12px;overflow:auto}
-#bkStage.fakefs canvas.game{width:min(97vw,118vh);margin:0 auto}
-#ttStage.fakefs canvas.game{width:min(97vw,100vh);margin:0 auto}
+.fs-zone:fullscreen,.fs-zone:-webkit-full-screen{background:var(--bg);padding:12px;overflow:auto;display:flex;flex-direction:column}
+.fs-zone.fakefs{position:fixed;inset:0;height:100dvh;z-index:200;background:var(--bg);padding:12px;overflow:auto;display:flex;flex-direction:column;border-radius:0}
+.fs-zone:fullscreen .game-wrap,.fs-zone:-webkit-full-screen .game-wrap,.fs-zone.fakefs .game-wrap{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+.fs-zone:fullscreen canvas.game,.fs-zone:-webkit-full-screen canvas.game,.fs-zone.fakefs canvas.game{width:100%;height:100%;object-fit:contain}
 .sw{width:44px;height:44px;min-height:44px;border-radius:50%;border:3px solid var(--line);padding:0;cursor:pointer}
 .sw.sel{border-color:var(--ink)}
 .shp{width:48px;height:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.2rem;padding:0;cursor:pointer}
@@ -246,12 +244,12 @@ canvas.game{display:block;width:100%;height:auto;background:var(--surface2);bord
 
 <section id="memorama">
   <div class="sec-head"><span class="num">5</span><h2>Memorama de conceptos</h2></div>
-  <p class="sec-sub">Encuentra los pares: cada concepto con su definición, tal cual viene en las fuentes. Son <strong>43 pares repartidos en rondas de 8</strong> que cubren los 16 temas del temario — al terminar todas las rondas repasaste todo. Toca dos cartas para voltearlas.</p>
+  <p class="sec-sub">Encuentra los pares: cada concepto con su definición, tal cual viene en las fuentes. Son <strong>40 pares repartidos en rondas de 8</strong> que cubren los 16 temas del temario — al terminar todas las rondas repasaste todo. Toca dos cartas para voltearlas.</p>
   <div class="card">
-    <div class="stat"><span id="memoRoundLabel">Ronda 1</span><span>Pares encontrados: <b id="memoFound">0 / 43</b></span><span>Intentos: <b id="memoTries">0</b></span></div>
+    <div class="stat"><span id="memoRoundLabel">Ronda 1</span><span>Pares encontrados: <b id="memoFound">0 / 40</b></span><span>Intentos: <b id="memoTries">0</b></span></div>
     <div class="memo-grid" id="memoGrid" style="margin-top:14px"></div>
     <div class="btn-row"><button class="btn secondary" id="memoRestart">↻ Mezclar esta ronda</button><button class="btn" id="memoNextRound">Siguiente ronda →</button></div>
-    <p id="memoWin" class="hidden" style="font-weight:700;color:var(--green);margin-top:10px">🎉 ¡Completaste los 43 pares de todas las rondas! Repasaste las definiciones de todo el temario.</p>
+    <p id="memoWin" class="hidden" style="font-weight:700;color:var(--green);margin-top:10px">🎉 ¡Completaste los 40 pares de todas las rondas! Repasaste las definiciones de todo el temario.</p>
   </div>
 </section>
 
@@ -292,7 +290,7 @@ canvas.game{display:block;width:100%;height:auto;background:var(--surface2);bord
 
 <section id="territorio">
   <div class="sec-head"><span class="num">8</span><h2>Territorio de colores</h2></div>
-  <p class="sec-sub">Pinta y roba territorio estilo paper.io: sales de tu zona dejando una estela, y al regresar todo lo que encierres se vuelve tuyo. La regla de oro es la estela: si un bot cruza tu estela antes de que cierres el territorio, <strong>mueres y pierdes una vida</strong> — y tú puedes hacer exactamente lo mismo: cruza la estela de un bot y <strong>el bot muere y pierde todo su territorio</strong>. Los 3 bots también pintan, te roban zonas y te pueden matar así, no solo quitarte pintura. Cada cierto tiempo aparece un ítem en el mapa: al recogerlo te sale una pregunta del temario — si aciertas te llevas el poder (💣 bomba de pintura, ⚡ velocidad, 🛡 escudo, ↔ estela ancha, ❤ vida extra, ❄️ bots congelados, 🌱 expansión o 🌀 teletransporte); si fallas, pierdes un pedazo de tu territorio o te cae un nerf. Antes de jugar, personaliza tu monito: nombre, color y forma. Gana quien tenga más territorio cuando se acabe el tiempo.</p>
+  <p class="sec-sub">Pinta y roba territorio estilo paper.io: sales de tu zona dejando una estela, y al regresar todo lo que encierres se vuelve tuyo. La regla de oro es la estela: si un bot cruza tu estela antes de que cierres el territorio, <strong>mueres y pierdes una vida</strong> — y tú puedes hacer exactamente lo mismo: cruza la estela de un bot y <strong>el bot muere y pierde todo su territorio</strong>. Pero ojo: chocar <strong>tu propia estela ya no te mata</strong> — al contrario, cierras el lazo y <strong>todo lo que quede dentro se pinta de tu color</strong>. El mapa ahora es más grande que la pantalla y <strong>la cámara te sigue</strong> mientras te mueves. Y cada bot juega a su manera, como los fantasmas de Pac-Man: <strong>Dengue es el cazador</strong> y va tras de ti y de tu estela; <strong>Estrés es el expansionista</strong>, se aleja mucho para robar zonas grandes; y <strong>Sedentarismo es el casero</strong>, se queda cerca de su zona y regresa pronto. Ninguno se queda atorado contra las paredes: si se topa con una, gira y sigue pintando. Cada cierto tiempo aparece un ítem en el mapa: al recogerlo te sale una pregunta del temario — si aciertas te llevas el poder (💣 bomba de pintura, ⚡ velocidad, 🛡 escudo, ↔ estela ancha, ❤ vida extra, ❄️ bots congelados, 🌱 expansión o 🌀 teletransporte); si fallas, pierdes un pedazo de tu territorio o te cae un nerf. Antes de jugar, personaliza tu monito: nombre, color y forma. Gana quien tenga más territorio cuando se acabe el tiempo.</p>
   <div class="card">
     <div style="border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px;background:var(--surface2)">
       <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
@@ -341,7 +339,7 @@ canvas.game{display:block;width:100%;height:auto;background:var(--surface2);bord
       <button class="btn ghost" id="ttFs">⛶ Pantalla completa</button>
     </div>
     </div>
-    <p style="font-size:.88rem;color:var(--muted);margin:12px 0 0">Controles: el <strong>joystick</strong> (arrastra con el dedo o el ratón), flechas del teclado, WASD, deslizar el dedo sobre el tablero o los botones de dirección. <strong>Poderes:</strong> 💣 bomba que pinta un círculo grande de tu color · ⚡ velocidad · 🛡 escudo que te protege la estela · ↔ estela ancha que pinta el doble · ❤ vida extra · ❄️ bots congelados · 🌱 expansión que pinta todo el borde de tu territorio · 🌀 teletransporte a una zona libre con territorio nuevo. <strong>Si fallas:</strong> pierdes 3% de tu territorio, o te cae un nerf: lento 🐌, controles invertidos 🔀, congelado 🧊 por unos segundos, bots veloces 😈 u estela borrada ✂️. Ojo: los controles invertidos son un nerf que dura 6 segundos y la pantalla te lo avisa en grande — no es un error del juego. Cuando contestes, antes de seguir jugando la pantalla te dice qué poder ganaste o qué nerf te cayó. Y recuerda la regla de la estela: si un bot te la cruza mueres tú; si tú cruzas la de un bot, muere él y pierde todo su territorio.</p>
+    <p style="font-size:.88rem;color:var(--muted);margin:12px 0 0">Controles: el <strong>joystick</strong> (arrastra con el dedo o el ratón), flechas del teclado, WASD, deslizar el dedo sobre el tablero o los botones de dirección. <strong>Poderes:</strong> 💣 bomba que pinta un círculo grande de tu color · ⚡ velocidad · 🛡 escudo que te protege la estela · ↔ estela ancha que pinta el doble · ❤ vida extra · ❄️ bots congelados · 🌱 expansión que pinta todo el borde de tu territorio · 🌀 teletransporte a una zona libre con territorio nuevo. <strong>Si fallas:</strong> pierdes 3% de tu territorio, o te cae un nerf: lento 🐌, controles invertidos 🔀, congelado 🧊 por unos segundos, bots veloces 😈 u estela borrada ✂️. Ojo: los controles invertidos son un nerf que dura 6 segundos y la pantalla te lo avisa en grande — no es un error del juego. Cuando contestes, antes de seguir jugando la pantalla te dice qué poder ganaste o qué nerf te cayó. Y recuerda la regla de la estela: si un bot te la cruza mueres tú; si tú cruzas la de un bot, muere él y pierde todo su territorio; y si chocas tu propia estela no mueres: cierras el lazo y todo lo que quede dentro se vuelve tuyo.</p>
   </div>
 </section>
 
@@ -440,23 +438,17 @@ var QUIZ = [
  {t:"Planeación",q:"La planeación operativa se caracteriza por:",o:["Definir la misión institucional","Traducir las metas en acciones concretas a corto plazo, con recursos, cronograma y responsables","Evaluar el impacto a 10 años","Hacer el análisis FODA"],c:1,e:"Presentación: la operativa traduce metas en acciones cortas y concretas."},
  {t:"Árboles",q:"En el árbol de problemas, las causas van en ___ y los efectos en ___:",o:["El tronco / las raíces","Las raíces / las ramas","Las ramas / las raíces","Las hojas / el tronco"],c:1,e:"Problema central = tronco; causas = raíces (directas, intermedias y estructurales); efectos = ramas."},
  {t:"Árboles",q:"El árbol de objetivos se construye:",o:["Inventando problemas nuevos","Cambiando la connotación negativa a positiva: causas→medios, efectos→fines, problema→objetivo central","Eliminando las causas estructurales","Copiando el marco lógico"],c:1,e:"Transformación textual de la presentación."},
- {t:"Árboles",q:"En el ejemplo de la presentación (primaria Heriberto Aja, Hermosillo), el problema central es:",o:["Alta prevalencia de diabetes en adultos","Alta prevalencia de sobrepeso y obesidad en niños y niñas de 5–11 años","Ausentismo por lumbalgia","Baja cobertura de vacunación"],c:1,e:"Ejemplo del árbol de problemas de la presentación; causas: hábitos alimenticios inadecuados y sedentarismo."},
  {t:"Marco lógico",q:"En la matriz de marco lógico, el FIN es:",o:["Una actividad mensual","El impacto a largo plazo al que contribuye el programa","Los talleres impartidos","El resultado directo al terminar"],c:1,e:"Fin = impacto a largo plazo. El resultado directo es el Propósito; los bienes/servicios entregados son los Componentes."},
  {t:"Marco lógico",q:"“Talleres impartidos, consultas de prevención realizadas, vacunación aplicada” son ejemplos de:",o:["Fin","Propósito","Componentes","Efectos"],c:2,e:"Componentes: bienes o servicios concretos que el equipo de enfermería entrega."},
  {t:"Metas y objetivos",q:"Según la presentación, las METAS son:",o:["Las tareas diarias del personal","La cuantificación exacta en tiempo, cantidad y espacio","El qué, quién, dónde y para qué","Solo enunciados cualitativos"],c:1,e:"Objetivos = qué, quién, dónde y para qué; metas = cuantificación exacta; actividades = tareas operativas secuenciales."},
  {t:"Comunitario",q:"Ante baja cobertura de vacunación, la intervención comunitaria incluye:",o:["Solo sancionar a las familias","Revisión de esquemas, difusión de jornadas, orientación sobre beneficios y seguridad y referencia a unidades de vacunación","Únicamente carteles","Cerrar las escuelas"],c:1,e:"Tabla de intervenciones comunitarias del documento."},
- {t:"Comunitario",q:"En el ejemplo de diabetes del documento, el objetivo específico pide que en 8 semanas al menos ___ de quienes completen el taller identifique tres acciones preventivas:",o:["50%","70%","75%","90%"],c:2,e:"75% en 8 semanas (documento, apartado 7.1). Ojo: el ejemplo SMART de 70% es en 12 semanas; son ejemplos distintos."},
  {t:"Laboral",q:"En el ámbito laboral, las medidas deben priorizar:",o:["Solo capacitar al trabajador","La eliminación o reducción del riesgo en su origen, además de capacitación y vigilancia de la salud","Únicamente entregar EPP","Sancionar los incidentes"],c:1,e:"Apartado 8 del documento."},
  {t:"Laboral",q:"Prevenir violencia y acoso, mejorar cargas y claridad de funciones corresponde al riesgo:",o:["Ergonómico","Físico-químico","Psicosocial y estrés laboral","Biológico"],c:2,e:"Tabla de intervenciones laborales del documento."},
- {t:"Laboral",q:"El ejemplo de sedentarismo en personal administrativo del documento dura:",o:["6 semanas","8 semanas","10 semanas","12 semanas"],c:2,e:"10 semanas, con pausas activas voluntarias, revisión ergonómica y retos grupales no competitivos."},
  {t:"Enfermería",q:"¿Cuál es función del profesional de enfermería según el documento?",o:["Trabajar aislado del equipo","Reconocer signos de alarma y activar rutas de referencia y contrarreferencia","No registrar actividades","Prometer resultados garantizados"],c:1,e:"Una de las 8 funciones listadas; también diseña educación, promueve vacunación y detección, se coordina interprofesionalmente y evalúa."},
  {t:"Indicadores",q:"“Participantes / población objetivo” es el indicador de:",o:["Estructura","Proceso","Cobertura","Impacto"],c:2,e:"Cobertura: alcance respecto de la población objetivo."},
  {t:"Indicadores",q:"Personal asignado, materiales disponibles y espacios habilitados son indicadores de:",o:["Estructura","Resultado inmediato","Impacto","Cobertura"],c:0,e:"Estructura: disponibilidad de recursos y condiciones para ejecutar."},
  {t:"Indicadores",q:"Según la presentación, la evaluación de IMPACTO analiza:",o:["Los recursos disponibles","El cumplimiento de actividades","Cambios a mediano y largo plazo en el estado de salud de la comunidad","El logro inmediato de objetivos"],c:2,e:"Presentación: estructura = recursos; proceso = actividades/cobertura/calidad; resultados = logro inmediato; impacto = cambios a mediano y largo plazo."},
  {t:"Difusión",q:"Talleres, ferias y sociodramas son estrategias de:",o:["Comunicación masiva","Intervenciones vivenciales","Liderazgo comunitario","Evaluación de impacto"],c:1,e:"Diapositiva de difusión y participación: comunicación educativa y masiva; liderazgo y participación (líderes, comités, delegados); intervenciones vivenciales."},
- {t:"Casos",q:"Caso A (dengue): el objetivo es involucrar a la mayoría de las viviendas de las manzanas priorizadas en acciones semanales de eliminación de criaderos en:",o:["3 meses","6 semanas","8 semanas","12 meses"],c:1,e:"Seis semanas, caso A del documento."},
- {t:"Casos",q:"Caso 1 de la presentación (DM2): son efectos del problema central:",o:["Sedentarismo y desconocimiento nutricional","Pie diabético, insuficiencia renal y hospitalizaciones frecuentes","Talleres y tamizajes","Control glucémico adecuado"],c:1,e:"Causas raíz: sedentarismo, desconocimiento nutricional y apego irregular al tratamiento. Efectos: pie diabético, insuficiencia renal, hospitalizaciones."},
- {t:"Casos",q:"Caso 2 de la presentación (planta manufacturera): el problema central es:",o:["Sedentarismo en administrativos","Ausentismo laboral por lumbalgia crónica","Alta prevalencia de DM2","Criaderos de dengue"],c:1,e:"Causas: malas posturas prolongadas y levantamiento incorrecto de cargas. Evaluación: disminución de incapacidades y ausentismo."},
  {t:"Ética",q:"¿Cuál es una consideración ética correcta según el documento?",o:["Compartir datos de salud con cualquier persona","No prometer resultados que no pueden garantizarse (transparencia)","Excluir a personas con discapacidad por logística","Hacer campañas aisladas sin seguimiento"],c:1,e:"Transparencia; además: participación informada, confidencialidad, no discriminación, pertinencia cultural, seguridad y continuidad."}
 ];
 
@@ -499,9 +491,6 @@ var MEMO = [
  ["Enfermería: referencia","Reconocer signos de alarma y activar referencia y contrarreferencia"],
  ["Ética: confidencialidad","Proteger datos personales y de salud; compartir solo lo necesario con personal autorizado"],
  ["Ética: transparencia","Comunicar resultados y limitaciones; no prometer lo que no puede garantizarse"],
- ["Caso dengue: objetivo","En 6 semanas, la mayoría de las viviendas priorizadas elimina criaderos cada semana"],
- ["Caso DM2: efectos","Pie diabético, insuficiencia renal y hospitalizaciones frecuentes"],
- ["Caso planta: causas","Malas posturas prolongadas y levantamiento incorrecto de cargas"],
  ["Intervención: vacunación","Revisar esquemas, difundir jornadas, orientar sobre beneficios y seguridad, referir"],
  ["Riesgo psicosocial","Prevenir violencia y acoso; mejorar cargas y claridad de funciones; canales de apoyo"]
 ];
@@ -690,7 +679,7 @@ el('spinBtn').addEventListener('click',function(){
 /* ===== Podcast capítulos ===== */
 el('chapterList').innerHTML = CHAPTERS.map(function(c){return '<li><span class="time">'+c[0]+'</span><div><strong>'+c[1]+'</strong><p>'+c[2]+'</p></div></li>';}).join('');
 
-/* ===== Memorama (43 pares, rondas de 8: cubre los 16 temas) ===== */
+/* ===== Memorama (40 pares, rondas de 8: cubre los temas generales) ===== */
 var MEMO_PER_ROUND = 8;
 var memoRounds = Math.ceil(MEMO.length / MEMO_PER_ROUND);
 var memoRound = 0, memoCards = [], memoOpen = [], memoLock = false, memoTriesN = 0, memoDoneTotal = 0, memoRoundFound = 0;
@@ -1008,7 +997,9 @@ el('bkPause').addEventListener('click',function(){
 });
 function bkPointer(clientX){
   var r=bkCv.getBoundingClientRect();
-  bkPaddle.x=Math.max(bkPaddle.w/2, Math.min(BK_W-bkPaddle.w/2, (clientX-r.left)/r.width*BK_W));
+  /* Con object-fit:contain el dibujo puede ir centrado con bandas; se descuentan para que la paleta siga al dedo */
+  var sc=Math.min(r.width/BK_W, r.height/BK_H), offX=(r.width-BK_W*sc)/2;
+  bkPaddle.x=Math.max(bkPaddle.w/2, Math.min(BK_W-bkPaddle.w/2, (clientX-r.left-offX)/sc));
 }
 bkCv.addEventListener('mousemove',function(e){ bkPointer(e.clientX); });
 bkCv.addEventListener('touchmove',function(e){ bkPointer(e.touches[0].clientX); e.preventDefault(); },{passive:false});
@@ -1026,7 +1017,8 @@ document.addEventListener('keyup',function(e){
 bkBuildLevel(); bkHud(); bkDraw();
 
 /* ===== Juego 8: Territorio de colores ===== */
-var TT_C=48, TT_R=36, TT_CELL=15, TT_W=720, TT_H=540, TT_N=TT_C*TT_R;
+var TT_C=72, TT_R=54, TT_CELL=15, TT_W=720, TT_H=540, TT_N=TT_C*TT_R;
+var ttCamX=0, ttCamY=0;
 var ttCv=el('ttCanvas'), ttCtx=ttCv.getContext('2d');
 var ttState='idle', ttOwner=[], ttTrailGrid=[], ttEnts=[], ttItem=null, ttItemTimer=6;
 var ttTimeLeft=90, ttLives=3, ttRight=0, ttWrong=0, ttWrongList=[], ttUsedQ=[];
@@ -1035,7 +1027,8 @@ var ttFreezeT=0, ttFrozenT=0, ttBotsFastT=0;
 var ttColor='#0d7377', ttShape='circle', ttName='Tú';
 var TT_COLORS=[['#0d7377','Turquesa'],['#1f6f8b','Azul'],['#2e7d4f','Verde'],['#c2517f','Rosa'],['#35507a','Marino'],['#4a5aa0','Índigo']];
 var TT_SHAPES=[['circle','●'],['square','■'],['triangle','▲'],['diamond','◆'],['star','★']];
-var TT_BOTS=[['Dengue','#b3402e'],['Estrés','#c97b1e'],['Sedentarismo','#6d8a1e']];
+/* Cada bot juega a su manera, como los fantasmas de Pac-Man: Dengue caza, Estrés se expande, Sedentarismo se queda en casa */
+var TT_BOTS=[['Dengue','#b3402e','cazador'],['Estrés','#c97b1e','expansionista'],['Sedentarismo','#6d8a1e','casero']];
 var TT_ITEMS=[['bomb','💣 Bomba de pintura','💣'],['speed','⚡ Velocidad','⚡'],['shield','🛡 Escudo de estela','🛡'],['wide','↔ Estela ancha','↔'],['life','❤ Vida extra','❤'],['freeze','❄️ Bots congelados','❄️'],['expand','🌱 Expansión','🌱'],['tele','🌀 Teletransporte','🌀']];
 function ttDrawShape(c,x,y,r,color,shape){
   c.beginPath();
@@ -1079,10 +1072,12 @@ el('ttName').addEventListener('input',function(){
   ttName=this.value.replace(/\s+/g,' ').slice(0,12)||'Tú';
   if(ttEnts.length)ttEnts[0].name=ttName; ttPreviewDraw(); ttDraw();
 });
-function ttMakeEnt(id,name,color,hx,hy,hdx,hdy,isPlayer){
+function ttMakeEnt(id,name,color,hx,hy,hdx,hdy,isPlayer,style){
+  var sp=7.4;
+  if(!isPlayer){ sp = style==='cazador'? 6.7 : style==='casero'? 5.9 : 6.4; }
   return {id:id, name:name, color:color, x:hx+0.5, y:hy+0.5, homeX:hx, homeY:hy, homeDX:hdx, homeDY:hdy,
-    dir:{x:hdx,y:hdy}, speed:isPlayer?7.4:6.3, trail:[], alive:true, respawn:0, isPlayer:!!isPlayer,
-    steps:0, target:8, mode:'out', shieldT:0, wideT:0};
+    dir:{x:hdx,y:hdy}, speed:sp, trail:[], alive:true, respawn:0, isPlayer:!!isPlayer, style:style||'',
+    steps:0, target:8, mode:'out', shieldT:0, wideT:0, lcx:hx, lcy:hy, stuckT:0};
 }
 function ttClaimBlock(cx,cy,id){
   for(var y=cy-2;y<=cy+2;y++) for(var x=cx-2;x<=cx+2;x++){
@@ -1094,7 +1089,9 @@ function ttSetup(){
   ttEnts=[];
   ttEnts.push(ttMakeEnt(0,ttName,ttColor,4,TT_R-5,1,0,true)); ttClaimBlock(4,TT_R-5,0);
   var spots=[[4,4,1,0],[TT_C-5,4,0,1],[TT_C-5,TT_R-5,-1,0]];
-  TT_BOTS.forEach(function(b,i){ var s=spots[i]; ttEnts.push(ttMakeEnt(i+1,b[0],b[1],s[0],s[1],s[2],s[3],false)); ttClaimBlock(s[0],s[1],i+1); });
+  TT_BOTS.forEach(function(b,i){ var s=spots[i]; ttEnts.push(ttMakeEnt(i+1,b[0],b[1],s[0],s[1],s[2],s[3],false,b[2])); ttClaimBlock(s[0],s[1],i+1); });
+  ttCamX=Math.max(0,Math.min(TT_C*TT_CELL-TT_W, ttEnts[0].x*TT_CELL-TT_W/2));
+  ttCamY=Math.max(0,Math.min(TT_R*TT_CELL-TT_H, ttEnts[0].y*TT_CELL-TT_H/2));
   ttItem=null; ttItemTimer=6; ttTimeLeft=90; ttLives=3; ttRight=0; ttWrong=0; ttWrongList=[]; ttUsedQ=[];
   ttSpeedT=0; ttSlowT=0; ttInvertT=0; ttMsg=''; ttMsgT=0; ttFreezeT=0; ttFrozenT=0; ttBotsFastT=0;
 }
@@ -1169,30 +1166,72 @@ function ttDistToOwn(id,x,y){
   for(var i=0;i<TT_N;i++) if(ttOwner[i]===id){ var dx=(i%TT_C)-x, dy=((i/TT_C)|0)-y, d=dx*dx+dy*dy; if(d<bd)bd=d; }
   return bd;
 }
-function ttBotThink(e,cx,cy){
+function ttBotDirs(e,cx,cy,allowReverse){
   var dirs=[{x:1,y:0},{x:-1,y:0},{x:0,y:1},{x:0,y:-1}];
-  function okDir(d){
-    if(d.x===-e.dir.x&&d.y===-e.dir.y)return false;
+  return dirs.filter(function(d){
+    if(!allowReverse && d.x===-e.dir.x && d.y===-e.dir.y) return false;
     var nx=cx+d.x, ny=cy+d.y;
-    if(nx<0||ny<0||nx>=TT_C||ny>=TT_R)return false;
-    if(ttTrailGrid[ny*TT_C+nx]===e.id)return false;
+    if(nx<0||ny<0||nx>=TT_C||ny>=TT_R) return false;
+    var ti=ny*TT_C+nx;
+    if(ttTrailGrid[ti]===e.id){
+      /* Sobre su propia estela solo puede retroceder a la última celda; las demás cerrarían el lazo */
+      if(!allowReverse) return false;
+      if(e.trail[e.trail.length-1]!==ti) return false;
+    }
     return true;
-  }
-  function pick(){ var o=dirs.filter(okDir); return o.length? o[Math.floor(Math.random()*o.length)] : null; }
+  });
+}
+function ttBotThink(e,cx,cy){
   var onOwn=ttOwner[cy*TT_C+cx]===e.id;
-  if(onOwn && !e.trail.length){ e.mode='out'; e.target=6+Math.floor(Math.random()*9); e.steps=0; }
+  if(onOwn && !e.trail.length){
+    e.mode='out'; e.steps=0;
+    if(e.style==='cazador') e.target=9+Math.floor(Math.random()*7);
+    else if(e.style==='expansionista') e.target=15+Math.floor(Math.random()*10);
+    else if(e.style==='casero') e.target=4+Math.floor(Math.random()*4);
+    else e.target=6+Math.floor(Math.random()*9);
+  }
+  var opts=ttBotDirs(e,cx,cy,false);
+  if(!opts.length) opts=ttBotDirs(e,cx,cy,true);
+  if(!opts.length) return;
+  function choose(scoreFn){
+    var best=null, bs=-1e18;
+    opts.forEach(function(d){ var s=scoreFn(d)+Math.random()*0.7; if(s>bs){ bs=s; best=d; } });
+    return best;
+  }
   if(e.mode==='out'){
     e.steps++;
-    if(e.trail.length>=e.target){ e.mode='back'; }
-    else{
-      if(Math.random()<0.3 || !okDir(e.dir)){ var p=pick(); if(p)e.dir=p; }
+    var wantBack=e.trail.length>=e.target;
+    if(e.style==='casero'){
+      var dhx=cx-e.homeX, dhy=cy-e.homeY;
+      if(dhx*dhx+dhy*dhy>49) wantBack=true; /* el casero no se aleja más de ~7 celdas de su zona */
+    }
+    if(!wantBack){
+      var pick=null;
+      if(e.style==='cazador'){
+        /* Dengue va por el jugador: persigue su estela si la tiene fuera; si no, va directo por él */
+        var p=ttEnts[0], tx=Math.floor(p.x), ty=Math.floor(p.y), bd2=1e18, i2, px, py, dd;
+        if(p.alive && p.trail.length){
+          for(i2=0;i2<p.trail.length;i2++){ px=p.trail[i2]%TT_C; py=(p.trail[i2]/TT_C)|0; dd=(px-cx)*(px-cx)+(py-cy)*(py-cy); if(dd<bd2){ bd2=dd; tx=px; ty=py; } }
+        }
+        pick=choose(function(d){ var nx=cx+d.x, ny=cy+d.y; return -((nx-tx)*(nx-tx)+(ny-ty)*(ny-ty)) + ((d.x===e.dir.x&&d.y===e.dir.y)?2:0); });
+      } else if(e.style==='expansionista'){
+        /* Estrés se aleja lo más posible de su territorio para robar zonas grandes */
+        pick=choose(function(d){ var nx=cx+d.x, ny=cy+d.y; return Math.sqrt(ttDistToOwn(e.id,nx,ny)) + ((d.x===e.dir.x&&d.y===e.dir.y)?3:0); });
+      } else if(e.style==='casero'){
+        /* Sedentarismo deambula, pero siempre cerca de su casa */
+        pick=choose(function(d){ var nx=cx+d.x, ny=cy+d.y; var dd=(nx-e.homeX)*(nx-e.homeX)+(ny-e.homeY)*(ny-e.homeY); return -dd*0.15 + ((d.x===e.dir.x&&d.y===e.dir.y)?1.5:0); });
+      } else {
+        pick=choose(function(d){ return (d.x===e.dir.x&&d.y===e.dir.y)?2:0; });
+      }
+      if(pick) e.dir=pick;
       return;
     }
+    e.mode='back';
   }
   if(e.mode==='back'){
     var best=null, bd=1e18;
-    dirs.forEach(function(d){ if(!okDir(d))return; var dist=ttDistToOwn(e.id,cx+d.x,cy+d.y); if(dist<bd){bd=dist;best=d;} });
-    if(best)e.dir=best; else { var p2=pick(); if(p2)e.dir=p2; }
+    opts.forEach(function(d){ var dist=ttDistToOwn(e.id,cx+d.x,cy+d.y); if(dist<bd){ bd=dist; best=d; } });
+    if(best) e.dir=best;
   }
 }
 function ttEnterCell(e,cx,cy){
@@ -1203,7 +1242,10 @@ function ttEnterCell(e,cx,cy){
   if(ttOwner[idx]===e.id){ if(e.trail.length) ttClose(e); return; }
   if(tg===e.id){
     var L=e.trail.length;
-    if(e.trail[L-1]!==idx && e.trail[L-2]!==idx){ ttKill(e,null); return; }
+    if(e.trail[L-1]===idx || e.trail[L-2]===idx) return; /* es la celda de la que viene, no cuenta */
+    /* Chocar tu propia estela ya NO te mata: cierras el lazo y todo lo que quede dentro se pinta de tu color */
+    ttClose(e);
+    if(e.isPlayer) ttSetMsg('🔁 ¡Cerraste tu propia estela! Todo lo que quedó dentro ahora es tu territorio.');
     return;
   }
   e.trail.push(idx); ttTrailGrid[idx]=e.id;
@@ -1226,6 +1268,19 @@ function ttMove(e,dt){
   e.x=Math.max(0.5,Math.min(TT_C-0.5,e.x)); e.y=Math.max(0.5,Math.min(TT_R-0.5,e.y));
   var ncx=Math.floor(e.x), ncy=Math.floor(e.y);
   if(ncx!==pcx||ncy!==pcy) ttEnterCell(e,ncx,ncy);
+  if(!e.isPlayer){
+    /* Anti-atoro: si un bot lleva demasiado tiempo sin cambiar de celda (p. ej. empujando una pared), gira a la fuerza */
+    if(ncx===e.lcx && ncy===e.lcy) e.stuckT+=dt; else { e.lcx=ncx; e.lcy=ncy; e.stuckT=0; }
+    if(e.stuckT>0.35){
+      e.stuckT=0;
+      var opts=ttBotDirs(e,ncx,ncy,true);
+      if(opts.length){
+        var best=opts[0], bd=1e18;
+        opts.forEach(function(d){ var dist=ttDistToOwn(e.id,ncx+d.x,ncy+d.y); if(dist<bd){ bd=dist; best=d; } });
+        e.dir=best;
+      }
+    }
+  }
 }
 function ttSpawnItem(){
   for(var t=0;t<60;t++){
@@ -1344,7 +1399,7 @@ function ttUpdate(dt){
   if(!ttItem){ ttItemTimer-=dt; if(ttItemTimer<=0){ ttSpawnItem(); ttItemTimer=9; } }
   for(var i=0;i<ttEnts.length;i++){
     var e=ttEnts[i];
-    if(!e.alive){ e.respawn-=dt; if(e.respawn<=0){ e.alive=true; e.x=e.homeX+0.5; e.y=e.homeY+0.5; e.dir={x:e.homeDX,y:e.homeDY}; e.trail=[]; e.mode='out'; ttClaimBlock(e.homeX,e.homeY,e.id); } continue; }
+    if(!e.alive){ e.respawn-=dt; if(e.respawn<=0){ e.alive=true; e.x=e.homeX+0.5; e.y=e.homeY+0.5; e.dir={x:e.homeDX,y:e.homeDY}; e.trail=[]; e.mode='out'; e.lcx=e.homeX; e.lcy=e.homeY; e.stuckT=0; ttClaimBlock(e.homeX,e.homeY,e.id); } continue; }
     if(!e.isPlayer && ttFreezeT>0) continue;
     if(e.isPlayer && ttFrozenT>0) continue;
     ttMove(e,dt);
@@ -1355,24 +1410,40 @@ function ttUpdate(dt){
 }
 function ttDraw(){
   var x,y,i;
-  for(y=0;y<TT_R;y++) for(x=0;x<TT_C;x++){
+  /* Cámara: el mapa es más grande que la pantalla y la vista sigue al jugador */
+  var pl=ttEnts[0];
+  var maxCamX=TT_C*TT_CELL-TT_W, maxCamY=TT_R*TT_CELL-TT_H;
+  var tcx=0, tcy=0;
+  if(pl){ tcx=Math.max(0,Math.min(maxCamX, pl.x*TT_CELL-TT_W/2)); tcy=Math.max(0,Math.min(maxCamY, pl.y*TT_CELL-TT_H/2)); }
+  if(Math.abs(tcx-ttCamX)>280) ttCamX=tcx; else ttCamX+=(tcx-ttCamX)*0.2;
+  if(Math.abs(tcy-ttCamY)>280) ttCamY=tcy; else ttCamY+=(tcy-ttCamY)*0.2;
+  var camX=Math.round(ttCamX), camY=Math.round(ttCamY);
+  var x0=Math.max(0,Math.floor(camX/TT_CELL)), x1=Math.min(TT_C-1,Math.floor((camX+TT_W)/TT_CELL));
+  var y0=Math.max(0,Math.floor(camY/TT_CELL)), y1=Math.min(TT_R-1,Math.floor((camY+TT_H)/TT_CELL));
+  ttCtx.save();
+  ttCtx.translate(-camX,-camY);
+  for(y=y0;y<=y1;y++) for(x=x0;x<=x1;x++){
     ttCtx.fillStyle=(x+y)%2? '#e7dfca' : '#efe9db';
     ttCtx.fillRect(x*TT_CELL,y*TT_CELL,TT_CELL,TT_CELL);
   }
-  for(i=0;i<TT_N;i++){
+  for(y=y0;y<=y1;y++) for(x=x0;x<=x1;x++){
+    i=y*TT_C+x;
     if(ttOwner[i]>=0){
       ttCtx.globalAlpha=0.5; ttCtx.fillStyle=ttEnts[ttOwner[i]].color;
-      ttCtx.fillRect((i%TT_C)*TT_CELL,((i/TT_C)|0)*TT_CELL,TT_CELL,TT_CELL);
+      ttCtx.fillRect(x*TT_CELL,y*TT_CELL,TT_CELL,TT_CELL);
     }
   }
   ttCtx.globalAlpha=1;
-  for(i=0;i<TT_N;i++){
+  for(y=y0;y<=y1;y++) for(x=x0;x<=x1;x++){
+    i=y*TT_C+x;
     if(ttTrailGrid[i]>=0){
       ttCtx.globalAlpha=0.95; ttCtx.fillStyle=ttEnts[ttTrailGrid[i]].color;
-      ttCtx.fillRect((i%TT_C)*TT_CELL+1,((i/TT_C)|0)*TT_CELL+1,TT_CELL-2,TT_CELL-2);
+      ttCtx.fillRect(x*TT_CELL+1,y*TT_CELL+1,TT_CELL-2,TT_CELL-2);
     }
   }
   ttCtx.globalAlpha=1;
+  ttCtx.strokeStyle='rgba(28,42,38,.35)'; ttCtx.lineWidth=3;
+  ttCtx.strokeRect(1,1,TT_C*TT_CELL-2,TT_R*TT_CELL-2);
   if(ttItem){
     var ix=ttItem.x*TT_CELL+TT_CELL/2, iy=ttItem.y*TT_CELL+TT_CELL/2;
     ttCtx.beginPath(); ttCtx.arc(ix,iy,12,0,Math.PI*2); ttCtx.fillStyle='#fffdf8'; ttCtx.fill(); ttCtx.strokeStyle='#c97b1e'; ttCtx.lineWidth=2; ttCtx.stroke();
@@ -1389,6 +1460,7 @@ function ttDraw(){
     if(!e.isPlayer&&ttFreezeT>0){ ttCtx.font='13px sans-serif'; ttCtx.fillText('❄️',hx+13,hy-9); }
     if(e.isPlayer&&ttFrozenT>0){ ttCtx.font='16px sans-serif'; ttCtx.fillText('🧊',hx,hy-27); }
   });
+  ttCtx.restore();
   if(ttInvertT>0 && ttState==='play'){
     ttCtx.font='bold 15px "Public Sans",sans-serif'; ttCtx.textAlign='center';
     var iw=ttCtx.measureText('🔀 ¡CONTROLES INVERTIDOS!').width+26;
@@ -1497,20 +1569,48 @@ ttCv.addEventListener('touchend',function(e){
   if(Math.abs(dx)>24||Math.abs(dy)>24){ if(Math.abs(dx)>Math.abs(dy)) ttSetDir(dx>0?1:-1,0); else ttSetDir(0,dy>0?1:-1); }
   ttTouch=null;
 });
-/* Pantalla completa para los dos juegos (con respaldo si el navegador la bloquea) */
+/* Pantalla completa para los dos juegos: API con prefijos, manejo de errores y verificación;
+   si el navegador del teléfono o de la app la bloquea o la ignora, entra el respaldo CSS (fakefs) que llena toda la pantalla */
+var fsPendingTimer=null;
+function fsElement(){
+  return document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement || null;
+}
+function fsEnterFake(zone){
+  zone.classList.add('fakefs');
+  document.body.style.overflow='hidden';
+}
+function fsExitFake(zone){
+  zone.classList.remove('fakefs');
+  document.body.style.overflow='';
+}
 function fsToggle(zone, btn){
   if(btn) btn.blur();
-  if(document.fullscreenElement){ document.exitFullscreen(); return; }
-  if(zone.classList.contains('fakefs')){ zone.classList.remove('fakefs'); return; }
-  if(zone.requestFullscreen){
-    var p=zone.requestFullscreen();
-    if(p&&p.catch) p.catch(function(){ zone.classList.add('fakefs'); });
-  } else { zone.classList.add('fakefs'); }
+  if(fsPendingTimer){ clearTimeout(fsPendingTimer); fsPendingTimer=null; }
+  if(zone.classList.contains('fakefs')){ fsExitFake(zone); return; }
+  if(fsElement()){
+    var ex=document.exitFullscreen || document.webkitExitFullscreen || document.webkitCancelFullScreen || document.mozCancelFullScreen || document.msExitFullscreen;
+    if(ex) ex.call(document);
+    return;
+  }
+  var req=zone.requestFullscreen || zone.webkitRequestFullscreen || zone.webkitRequestFullScreen || zone.mozRequestFullScreen || zone.msRequestFullscreen;
+  if(!req){ fsEnterFake(zone); return; }
+  var fellBack=false;
+  function fallback(){ if(!fellBack){ fellBack=true; if(!fsElement()) fsEnterFake(zone); } }
+  try{
+    var p=req.call(zone);
+    if(p && p.catch) p.catch(function(){ fallback(); });
+  }catch(err){ fallback(); return; }
+  /* Hay navegadores dentro de apps que aceptan la llamada y no hacen nada (ni error ni pantalla completa):
+     a los 600 ms se verifica y, si no entró, se aplica el respaldo */
+  fsPendingTimer=setTimeout(function(){ fsPendingTimer=null; fallback(); }, 600);
 }
+function fsClearPending(){ if(fsElement() && fsPendingTimer){ clearTimeout(fsPendingTimer); fsPendingTimer=null; } }
+document.addEventListener('fullscreenchange',fsClearPending);
+document.addEventListener('webkitfullscreenchange',fsClearPending);
 el('bkFs').addEventListener('click',function(){ fsToggle(el('bkStage'), this); });
 el('ttFs').addEventListener('click',function(){ fsToggle(el('ttStage'), this); });
 document.addEventListener('keydown',function(e){
-  if(e.key==='Escape'){ var f=document.querySelector('.fs-zone.fakefs'); if(f) f.classList.remove('fakefs'); }
+  if(e.key==='Escape'){ var f=document.querySelector('.fs-zone.fakefs'); if(f) fsExitFake(f); }
 });
 ttSetup(); ttHud(); ttBoard(); ttPreviewDraw(); ttDraw();
 </script>
